@@ -34,7 +34,7 @@ catalog:
   fflate: "^0.8.3"
   lucide-react: "^1.75.0"
   oxc-parser: "0.159.0"
-  oxlint: "1.94.0"
+  oxlint: "1.95.0"
   pg-boss: "^12.38.2"
   postgres: "^4.1.1"
   react: "^19.3.1"
