@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CircleAlertIcon } from "lucide-react";
 import { useMemo } from "react";
 
+import { ScrollArea } from "#ui/components/scroll-area";
 import { useLiveWorkCase } from "@/domains/cases/hooks/use-live-work-case";
 import type { CaseRecord } from "@/domains/cases/types";
 import {
@@ -247,8 +248,8 @@ function ClaimsActive({ active, search, onSearchChange }: ClaimsActiveProps) {
         />
         <ListBody list={list} skeleton={null}>
           {(rows) => (
-            // The list scrolls inside the page so the footer under it never covers a row.
-            <div className="min-h-0 flex-1 overflow-y-auto">
+            // The list scrolls inside the page (keyboard included) so the footer never covers a row.
+            <ScrollArea className="min-h-0 flex-1">
               <ul className="border-border flex flex-col rounded-lg border">
                 {rows.map((row) => (
                   <ClaimRow
@@ -258,7 +259,7 @@ function ClaimsActive({ active, search, onSearchChange }: ClaimsActiveProps) {
                   />
                 ))}
               </ul>
-            </div>
+            </ScrollArea>
           )}
         </ListBody>
       </div>
