@@ -29,8 +29,11 @@
   --wd-gray-6: oklch(0.8 0 0);
   --wd-gray-7: oklch(0.7 0 0);
   --wd-gray-8: oklch(0.48 0 0);
-  --wd-gray-9: oklch(0.45 0 0);
+  --wd-gray-9: oklch(0.4 0 0);
   --wd-gray-10: oklch(0.2 0 0);
+  /* App chrome (the sidebar): a step off the canvas in light so the working area reads as the
+     page; the canvas itself in dark, where the hairline is enough. */
+  --wd-chrome: oklch(0.975 0 0);
   /* Interaction overlays: laid over whatever surface the row or control sits on. */
   --wd-overlay-1: oklch(0 0 0 / 4%);
   --wd-overlay-2: oklch(0 0 0 / 7%);
@@ -64,7 +67,8 @@
   --wd-cyan-11: oklch(0.42 0.065 205);
 
   /* --- Tier 2: semantic roles (shared by light and dark) --- */
-  --canvas: var(--wd-gray-1); /* page, sidebar, reading pane */
+  --canvas: var(--wd-gray-1); /* page, reading pane */
+  --chrome: var(--wd-chrome); /* sidebar */
   --surface: var(--wd-gray-2); /* lists, tables, cards */
   --raised: var(--wd-gray-3); /* menus, popovers, dialogs */
   --field: var(--wd-gray-1); /* input background */
@@ -122,7 +126,7 @@
   --chart-4: var(--wd-cyan-9);
   --chart-5: var(--wd-red-9);
   --radius: 0.375rem;
-  --sidebar: var(--canvas);
+  --sidebar: var(--chrome);
   --sidebar-foreground: var(--fg);
   --sidebar-primary: var(--solid);
   --sidebar-primary-foreground: var(--on-solid);
@@ -198,22 +202,22 @@
   /* Kind accents: a categorical set for EntityKind, EvidenceKind, IdentifierType and ClaimClass glyphs */
   --kind-person: oklch(0.52 0.12 250);
   --kind-org: oklch(0.5 0.1 230);
-  --kind-infra: oklch(0.5 0.09 200);
+  --kind-infra: oklch(0.5 0.084 200);
   --kind-email: oklch(0.55 0.12 55);
   --kind-handle: oklch(0.52 0.1 250);
   --kind-phone: oklch(0.55 0.12 130);
-  --kind-crypto: oklch(0.55 0.12 75);
+  --kind-crypto: oklch(0.55 0.115 75);
   --kind-pgp: oklch(0.5 0.1 300);
   --kind-url: oklch(0.5 0.1 280);
-  --kind-domain: oklch(0.5 0.09 200);
-  --kind-ip: oklch(0.5 0.1 190);
+  --kind-domain: oklch(0.5 0.084 200);
+  --kind-ip: oklch(0.5 0.085 190);
   --kind-credential: oklch(0.52 0.14 15);
   --kind-file: var(--fg-tertiary);
   --kind-url_archive: var(--kind-url);
   --kind-attestation: oklch(0.52 0.1 55);
   --kind-other: var(--kind-unknown);
   --kind-observation: oklch(0.52 0.1 55);
-  --kind-assessment: oklch(0.52 0.1 220);
+  --kind-assessment: oklch(0.52 0.093 220);
   --kind-allegation: oklch(0.52 0.16 25);
   --kind-unknown: var(--fg-tertiary);
 

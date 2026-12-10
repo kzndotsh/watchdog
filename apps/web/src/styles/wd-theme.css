@@ -10,6 +10,7 @@
      The solid, focus and status roles are not repeated here: they are reached through
      primary, ring, signal, success, destructive and the status-* tokens below. */
   --color-canvas: var(--canvas);
+  --color-chrome: var(--chrome);
   --color-surface: var(--surface);
   --color-raised: var(--raised);
   --color-field: var(--field);
