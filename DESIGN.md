@@ -97,7 +97,7 @@ rounded:
 # END GENERATED design tokens
 omitted:
   - section: spacing
-    reason: "Tailwind's 0.25rem spacing scale, scaled by --wd-display-scale; no custom steps, so there is no CSS source to mirror"
+    reason: "Tailwind's 0.25rem spacing scale, scaled by --wd-display-scale. The two named steps in wd-theme.css (inset, tabs-inset) are layout lines described under Layout, not a scale to mirror"
 components:
   # Colour pairs the UI renders, so the linter's contrast-ratio rule checks them (a *-mark has a fill and no text pair). Dark first, then the light-* equivalents. Light text on `muted` (`light-text-on-muted`), `text-signal` and `text-success` are included: their light tokens were darkened to pass AA (see Colors).
   surface:

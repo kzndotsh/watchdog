@@ -27,7 +27,7 @@ describe("QueueRow", () => {
     expect(screen.getByText("Queued")).toBeInTheDocument();
   });
 
-  it("puts the summary on the meta line when one is given", () => {
+  it("puts the summary on the meta line beside the time when one is given", () => {
     render(
       <QueueRowInstantMeta
         value="2026-01-15T12:00:00.000Z"
@@ -35,6 +35,18 @@ describe("QueueRow", () => {
       />
     );
 
-    expect(screen.getByText("2 Claims")).toBeInTheDocument();
+    const meta = screen
+      .getByText("2 Claims")
+      .closest("[data-slot=queue-row-meta]");
+    expect(meta?.querySelector("time")).not.toBeNull();
+  });
+
+  it("shows the time alone when there is no summary", () => {
+    const { container } = render(
+      <QueueRowInstantMeta value="2026-01-15T12:00:00.000Z" summary={null} />
+    );
+
+    expect(container.querySelector("time")).not.toBeNull();
+    expect(screen.queryByText("·")).not.toBeInTheDocument();
   });
 });
