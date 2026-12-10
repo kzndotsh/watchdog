@@ -226,7 +226,8 @@ Sizes are rem, so every size here scales with `--wd-display-scale` (the `typogra
 
 - Panel-first: Queue + Detail splits, tables, stacks. Homogeneous work lists are `divide-y` Queue rows, not Card-per-row. No nested cards, no floating section cards. Cases are a small set of containers, so a card grid is fine there.
 - Stable dimensions: headers, rows, and controls do not change size when labels, counts, or loading states change. (At the default display scale of 1.1 the page header is 45px and nav rows ~35px; those are outputs of the scale, not constants.)
-- Spacing is Tailwind's 0.25rem scale with no custom steps, so the front matter omits `spacing` with a reason instead of copying it.
+- Spacing is Tailwind's 0.25rem scale, so the front matter omits `spacing` with a reason instead of copying it. The two named steps are layout lines, not extra sizes.
+- **One inset per container** (`px-inset`, 0.75rem, in `wd-theme.css`). The page, its header and toolbar, Queue rows and headers, Detail headers, bodies and footers, and board column headers all start on it, so text and box edges share one line down each column. A boxed control or card sits on the line and its own label sits inside it. A line-tab strip uses `px-tabs-inset` so the first tab's label, not its hit area, lands on the line. Never give a chrome container its own `px-2` / `px-3` / `px-4`; change the token if the line should move (set 2026-12-10).
 - Everything scales from `--wd-display-scale` (rem-based, presets 1.1 / 1.2 / 1.35 in Settings → Appearance); never hard-code px for type or spacing.
 - Below 768px a split shows one column at a time (Queue, then Detail with a back control). Coarse pointers get larger targets; desktop density does not change for them.
 

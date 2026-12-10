@@ -14,7 +14,7 @@ export function DetailContextHeader({
   return (
     <div
       className={cn(
-        "border-border flex h-10 shrink-0 items-center border-b px-3",
+        "border-border px-inset flex h-10 shrink-0 items-center border-b",
         className
       )}
     >

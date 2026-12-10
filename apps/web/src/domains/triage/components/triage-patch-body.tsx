@@ -133,7 +133,7 @@ export function TriagePatchBody({
     <>
       <div
         className={cn(
-          "min-h-0 flex-1 overflow-y-auto px-4 py-3",
+          "px-inset min-h-0 flex-1 overflow-y-auto py-3",
           placeholderDeemphasisClass(isEvidencePlaceholder)
         )}
       >

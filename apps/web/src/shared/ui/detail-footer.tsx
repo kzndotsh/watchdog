@@ -20,7 +20,7 @@ export function DetailFooter({
     <footer
       data-slot="detail-footer"
       className={cn(
-        "border-border bg-background flex shrink-0 flex-wrap items-center gap-2 border-t px-4 py-2",
+        "border-border bg-background px-inset flex shrink-0 flex-wrap items-center gap-2 border-t py-2",
         leading === undefined ? "justify-end" : "justify-between",
         className
       )}

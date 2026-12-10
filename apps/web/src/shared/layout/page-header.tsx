@@ -38,11 +38,11 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "border-border bg-background sticky top-0 z-20 -mx-3 flex shrink-0 flex-col border-b sm:-mx-4",
+        "border-border bg-background -mx-inset sticky top-0 z-20 flex shrink-0 flex-col border-b",
         className
       )}
     >
-      <div className="flex h-10 items-center gap-2 pr-3 pl-2 sm:pr-4">
+      <div className="pr-inset flex h-10 items-center gap-2 pl-2">
         <SidebarTrigger className="-ml-0.5 shrink-0" />
 
         <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -59,7 +59,9 @@ export function PageHeader({
         ) : null}
       </div>
 
-      {below === undefined ? null : <div className="px-2 pb-0">{below}</div>}
+      {below === undefined ? null : (
+        <div className="px-tabs-inset pb-0">{below}</div>
+      )}
     </div>
   );
 }

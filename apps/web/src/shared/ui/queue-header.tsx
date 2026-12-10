@@ -23,7 +23,7 @@ export function QueueHeader({
   return (
     <div
       className={cn(
-        "border-border flex h-10 shrink-0 items-center justify-between gap-2 border-b px-3",
+        "border-border px-inset flex h-10 shrink-0 items-center justify-between gap-2 border-b",
         className
       )}
     >

@@ -48,7 +48,7 @@ export function JobDetailSkeleton({ className }: { className?: string }) {
         </DetailContextHeader>
 
         <Tabs value="log">
-          <div className="border-border border-b px-2 pb-0">
+          <div className="border-border px-tabs-inset border-b pb-0">
             <TabsList variant="line" className="pointer-events-none h-8">
               <TabsTrigger value="log" disabled className="pointer-events-none">
                 <SkeletonTabLabel>Log</SkeletonTabLabel>
