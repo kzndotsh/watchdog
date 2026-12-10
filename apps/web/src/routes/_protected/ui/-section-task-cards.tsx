@@ -164,7 +164,7 @@ function EntityPill({ sample }: { sample: Sample }) {
   if (!sample.entity) return null;
   const Icon = KIND_ICON[sample.entity.kind];
   return (
-    <span className="bg-secondary text-foreground/80 inline-flex max-w-full min-w-0 items-center gap-1 rounded-sm px-1.5 py-0.5 text-xs">
+    <span className="bg-secondary text-fg-secondary inline-flex max-w-full min-w-0 items-center gap-1 rounded-sm px-1.5 py-0.5 text-xs">
       <Icon className="size-3 shrink-0" aria-hidden />
       <span className="truncate">{sample.entity.name}</span>
     </span>
@@ -228,7 +228,7 @@ function CardQuiet({ sample }: { sample: Sample }) {
           {sample.priority ? (
             <PriorityDot priority={sample.priority} />
           ) : (
-            <span className="bg-foreground/10 block size-1.5 rounded-full" />
+            <span className="bg-fill block size-1.5 rounded-full" />
           )}
         </span>
         <div className={titleClass(sample, "line-clamp-2 min-w-0 flex-1")}>
@@ -314,7 +314,7 @@ function CardFooterBar({ sample }: { sample: Sample }) {
         <Desc sample={sample} />
       </div>
       {hasFooter ? (
-        <div className="border-border bg-muted/20 flex min-w-0 items-center gap-2 border-t px-2.5 py-1">
+        <div className="border-border bg-surface flex min-w-0 items-center gap-2 border-t px-2.5 py-1">
           {sample.priority ? <Chip priority={sample.priority} /> : null}
           <EntityText sample={sample} />
           <span className="ml-auto inline-flex items-center gap-2">
@@ -333,7 +333,7 @@ function CardTopBar({ sample }: { sample: Sample }) {
   return (
     <div className={cn(CARD, "overflow-hidden")}>
       {hasBar ? (
-        <div className="border-border bg-muted/20 flex h-6 min-w-0 items-center gap-2 border-b px-2.5">
+        <div className="border-border bg-surface flex h-6 min-w-0 items-center gap-2 border-b px-2.5">
           <EntityText sample={sample} />
           {sample.priority ? (
             <span className="ml-auto">
@@ -355,7 +355,7 @@ function CardHeaderOnly({ sample }: { sample: Sample }) {
   return (
     <div className={cn(CARD, "overflow-hidden")}>
       {sample.entity ? (
-        <div className="border-border bg-muted/20 flex h-6 min-w-0 items-center border-b px-2.5">
+        <div className="border-border bg-surface flex h-6 min-w-0 items-center border-b px-2.5">
           <EntityText sample={sample} />
         </div>
       ) : null}
@@ -378,7 +378,7 @@ function CardTab({ sample }: { sample: Sample }) {
   return (
     <div className={cn(CARD, "overflow-hidden")}>
       {sample.entity ? (
-        <div className="bg-muted/40 flex h-6 min-w-0 items-center px-2.5">
+        <div className="bg-surface flex h-6 min-w-0 items-center px-2.5">
           <EntityText sample={sample} />
         </div>
       ) : null}
@@ -430,7 +430,7 @@ function CardPillFooter({ sample }: { sample: Sample }) {
         <EntityPill sample={sample} />
       </div>
       {sample.priority || sample.due ? (
-        <div className="border-border bg-muted/20 flex h-6 min-w-0 items-center gap-2 border-t px-2.5">
+        <div className="border-border bg-surface flex h-6 min-w-0 items-center gap-2 border-t px-2.5">
           {sample.priority ? <Chip priority={sample.priority} /> : null}
           <span className="ml-auto">
             <Due sample={sample} />
@@ -454,7 +454,7 @@ function Variant({ label, blurb, children }: VariantProps) {
         <h3 className="text-sm">{label}</h3>
         <p className="text-muted-foreground text-xs">{blurb}</p>
       </div>
-      <div className="border-border bg-muted/10 flex w-[15.5rem] flex-col gap-1.5 rounded-md border p-1.5">
+      <div className="border-border bg-surface flex w-[15.5rem] flex-col gap-1.5 rounded-md border p-1.5">
         {children}
       </div>
     </div>

@@ -71,7 +71,7 @@ export function IdChip({
   const shown = display?.trim() ? display.trim() : value;
 
   const chrome = cn(
-    "border-border/60 bg-muted/60 ligatures-none inline-flex w-fit max-w-full min-w-0 gap-1 rounded-md border pl-1.5",
+    "border-line-subtle bg-fill ligatures-none inline-flex w-fit max-w-full min-w-0 gap-1 rounded-md border pl-1.5",
     isFull ? "h-auto min-h-5 items-start py-0.5" : "items-center",
     size === "sm" ? "text-2xs font-mono" : "font-mono text-sm leading-tight",
     !isFull && (size === "sm" ? "h-5" : "h-6"),
@@ -128,10 +128,7 @@ export function IdChip({
           onClick={handleCopy}
         >
           {label}
-          <span
-            className="text-muted-foreground/70 shrink-0 self-center"
-            aria-hidden
-          >
+          <span className="text-fg-tertiary shrink-0 self-center" aria-hidden>
             {isCopied ? (
               <CheckIcon className="size-2.5" strokeWidth={2} />
             ) : (
@@ -165,7 +162,7 @@ export function IdChip({
           }}
         >
           {label}
-          <span className="text-muted-foreground/70 shrink-0" aria-hidden>
+          <span className="text-fg-tertiary shrink-0" aria-hidden>
             <EyeIcon className="size-2.5" strokeWidth={2} />
           </span>
         </button>

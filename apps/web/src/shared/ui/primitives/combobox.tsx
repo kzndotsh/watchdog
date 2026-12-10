@@ -17,7 +17,7 @@ export function ComboboxInput({
     <BaseComboboxInput
       className={cn(
         tone === "warning" &&
-          "border-warning/40 [&_[data-slot=input-group-control]]:text-warning",
+          "border-attention-line [&_[data-slot=input-group-control]]:text-warning",
         className
       )}
       {...props}

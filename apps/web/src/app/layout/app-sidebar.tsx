@@ -181,7 +181,7 @@ function NavGroupSection({ group, pathname, caseSlug }: NavGroupSectionProps) {
       <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
       <SidebarGroupContent>
         {group.kind === "work" && !caseSlug ? (
-          <p className="text-sidebar-foreground/60 px-2 pb-1 text-xs group-data-[collapsible=icon]:hidden">
+          <p className="text-fg-secondary px-2 pb-1 text-xs group-data-[collapsible=icon]:hidden">
             {NO_CASE_REASON}
           </p>
         ) : null}
@@ -200,7 +200,7 @@ function NavGroupSection({ group, pathname, caseSlug }: NavGroupSectionProps) {
                       }
                       aria-description={caseSlug ? undefined : NO_CASE_REASON}
                       data-inactive={caseSlug ? undefined : ""}
-                      className="data-inactive:text-sidebar-foreground/50"
+                      className="data-inactive:text-fg-tertiary"
                       render={
                         caseSlug ? (
                           <Link

@@ -75,7 +75,7 @@ export function SettingsShell({
               key={group}
               className="contents lg:relative lg:flex lg:min-w-0 lg:flex-col lg:px-2 lg:py-1"
             >
-              <span className="text-sidebar-foreground/70 hidden h-8 shrink-0 items-center rounded-md px-2 text-xs lg:flex">
+              <span className="text-fg-secondary hidden h-8 shrink-0 items-center rounded-md px-2 text-xs lg:flex">
                 {group}
               </span>
               <ul className="contents lg:flex lg:w-full lg:min-w-0 lg:flex-col lg:gap-px">

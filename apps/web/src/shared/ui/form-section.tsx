@@ -6,8 +6,7 @@ import { cn } from "@/lib/utils";
 type FormSectionTone = "default" | "error" | "warning";
 
 /** Fieldset / list card surface — steel-cyan wash (Settings, Cases, …). */
-export const ACCENT_CARD_SURFACE =
-  "bg-accent/8 ring-accent/25 dark:bg-accent/12 dark:ring-accent/30";
+export const ACCENT_CARD_SURFACE = "bg-surface ring-line";
 
 type FormSectionProps = {
   /** Omit when the surrounding page already shows this section's heading. */
@@ -55,9 +54,8 @@ export function FormSection({
       <Card
         className={cn(
           ACCENT_CARD_SURFACE,
-          tone === "error" &&
-            "bg-destructive/5 ring-destructive/40 dark:bg-destructive/10",
-          tone === "warning" && "bg-signal/8 ring-signal/35"
+          tone === "error" && "bg-negative-subtle ring-negative-line",
+          tone === "warning" && "bg-attention-subtle ring-attention-line"
         )}
       >
         <CardContent className={cn("flex flex-col gap-6", contentClassName)}>
@@ -65,7 +63,7 @@ export function FormSection({
         </CardContent>
 
         {footer || footerStatus ? (
-          <CardFooter className="border-accent/20 dark:border-accent/25 justify-between gap-3">
+          <CardFooter className="border-line-subtle justify-between gap-3">
             <div className="text-muted-foreground min-w-0 text-xs">
               {footerStatus}
             </div>

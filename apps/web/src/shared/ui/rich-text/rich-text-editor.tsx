@@ -93,7 +93,7 @@ export function RichTextEditor({
       className={cn(
         "bg-background flex flex-col overflow-hidden",
         isSeamless
-          ? "border-border focus-within:border-ring/60 rounded-md border"
+          ? "border-border focus-within:border-ring rounded-md border"
           : "border-input rounded-md border",
         shellMinHeight(shouldFill, isSeamless),
         className

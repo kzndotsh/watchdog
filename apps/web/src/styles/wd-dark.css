@@ -17,9 +17,12 @@
   --wd-overlay-3: oklch(1 0 0 / 11%);
   --wd-solid: oklch(0.95 0 0);
   --wd-on-solid: oklch(0.145 0 0);
+  --wd-scrim: oklch(0.145 0 0 / 80%);
+  --wd-blue-3: oklch(0.7 0.13 258 / 30%);
   --wd-blue-9: oklch(0.7 0.13 258);
   --wd-blue-11: oklch(0.8 0.09 258);
   --wd-amber-3: oklch(0.8 0.13 78 / 15%);
+  --wd-amber-6: oklch(0.8 0.13 78 / 35%);
   --wd-amber-9: oklch(0.8 0.13 78);
   --wd-amber-11: oklch(0.86 0.11 78);
   --wd-amber-contrast: oklch(0.2 0.03 78);
@@ -28,6 +31,7 @@
   --wd-green-11: oklch(0.83 0.12 155);
   --wd-green-contrast: oklch(0.18 0.03 155);
   --wd-red-3: oklch(0.72 0.17 22 / 15%);
+  --wd-red-6: oklch(0.72 0.17 22 / 35%);
   --wd-red-9: oklch(0.72 0.17 22);
   --wd-red-11: oklch(0.82 0.1 22);
   --wd-cyan-3: oklch(0.78 0.1 205 / 15%);

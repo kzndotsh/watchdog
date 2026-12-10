@@ -250,7 +250,7 @@ function renderTableBodyRows<TData extends RowData>({
             data-slot="data-table-expanded-row"
             className="hover:bg-transparent"
           >
-            <TableCell colSpan={leafColumns.length} className="bg-muted/20">
+            <TableCell colSpan={leafColumns.length} className="bg-surface">
               {renderExpanded(row.original)}
             </TableCell>
           </TableRow>

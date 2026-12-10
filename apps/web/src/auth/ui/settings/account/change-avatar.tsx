@@ -112,7 +112,7 @@ export function ChangeAvatar({ className }: ChangeAvatarProps) {
               isPending={isPending}
             />
           </span>
-          <span className="bg-background/80 text-foreground absolute inset-0 flex items-center justify-center rounded-full opacity-0 transition-opacity group-hover:opacity-100">
+          <span className="bg-scrim text-foreground absolute inset-0 flex items-center justify-center rounded-full opacity-0 transition-opacity group-hover:opacity-100">
             {isPending ? (
               <Spinner className="size-5" />
             ) : (

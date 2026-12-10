@@ -11,7 +11,7 @@ type ComposerShellProps<T extends ElementType = "div"> = {
 } & Omit<ComponentPropsWithoutRef<T>, "as" | "children" | "className">;
 
 /**
- * Shared add/edit composer surface — `bg-muted/30` bordered block.
+ * Shared add/edit composer surface — `bg-surface` bordered block.
  * Extracted from repeated dossier composers.
  */
 export function ComposerShell<T extends ElementType = "div">({
@@ -25,7 +25,7 @@ export function ComposerShell<T extends ElementType = "div">({
   return (
     <Comp
       className={cn(
-        "bg-muted/30 flex flex-col gap-2 border",
+        "bg-surface flex flex-col gap-2 border",
         density === "default" ? "rounded-md p-3" : "rounded-md p-2.5",
         className
       )}

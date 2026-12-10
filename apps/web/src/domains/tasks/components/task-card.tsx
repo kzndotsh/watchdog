@@ -62,8 +62,8 @@ export function TaskCard({
     TASK_CARD_SHELL_CLASS,
     "group text-left",
     !isDragging && "overflow-hidden",
-    isSelected && !isDragging && "ring-foreground/25 ring-1",
-    isDragging && "border-primary/70 bg-primary/5 border-dashed shadow-none",
+    isSelected && !isDragging && "ring-line-strong ring-1",
+    isDragging && "border-line-strong bg-hover border-dashed shadow-none",
     isDone && !isDragging && "opacity-80"
   );
 

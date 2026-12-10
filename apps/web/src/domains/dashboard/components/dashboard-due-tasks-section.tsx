@@ -48,7 +48,7 @@ function DueBody({ caseSlug, tasks, total }: DueBodyProps) {
                   taskId: task.id,
                   ...(task.entityId ? { entityId: task.entityId } : {}),
                 }}
-                className="hover:bg-muted/40 flex items-start justify-between gap-3 px-3 py-2.5 text-sm transition-colors"
+                className="hover:bg-hover flex items-start justify-between gap-3 px-3 py-2.5 text-sm transition-colors"
               >
                 <span className="min-w-0">
                   <span

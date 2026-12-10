@@ -172,7 +172,7 @@ function EventNodeComposer({
 
   return (
     <form
-      className="bg-muted/20 flex flex-col gap-1 rounded-md px-2 py-1.5"
+      className="bg-surface flex flex-col gap-1 rounded-md px-2 py-1.5"
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -219,7 +219,7 @@ function EventNodeComposer({
       <div className="flex items-center gap-0.5">
         <span
           aria-hidden
-          className="text-muted-foreground/50 w-3.5 shrink-0 text-center text-sm"
+          className="text-fg-tertiary w-3.5 shrink-0 text-center text-sm"
         >
           @
         </span>
@@ -277,9 +277,7 @@ function TimelineNode({
     <div className="group relative mb-3 last:mb-0">
       <TimelineDot
         className={cn(
-          isProvisional
-            ? "bg-foreground/70 ring-muted"
-            : "bg-muted-foreground/60"
+          isProvisional ? "bg-fg-secondary ring-muted" : "bg-fg-tertiary"
         )}
       />
       {children}
@@ -319,7 +317,7 @@ function EventDisplayRow({
         <time className="text-muted-foreground block font-mono text-sm">
           {when}
           {where !== null && where !== "" ? (
-            <span className="text-muted-foreground/60 ml-2">@ {where}</span>
+            <span className="text-fg-tertiary ml-2">@ {where}</span>
           ) : null}
         </time>
         <p className="text-foreground mt-0.5 text-base leading-snug">{what}</p>

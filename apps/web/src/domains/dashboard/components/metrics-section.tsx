@@ -32,7 +32,7 @@ export function MetricsSection({
       {tiles.map((tile) => {
         const tileClass = cn(
           "relative flex flex-col gap-1 rounded-md px-3 py-2.5 transition-colors",
-          "hover:bg-muted/40 focus-visible:bg-muted/50 focus-visible:outline-none",
+          "hover:bg-hover focus-visible:bg-hover focus-visible:outline-none",
           tile.tone === "warn" && "text-warning",
           tile.tone === "muted" && "opacity-80"
         );

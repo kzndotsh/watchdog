@@ -107,7 +107,7 @@ export const EditableTextCell = forwardRef<HTMLInputElement, Props>(
         <span
           className={cn(
             "group inline-flex h-7 min-w-0 items-center gap-1.5 rounded-md border border-transparent bg-transparent px-1.5 py-0 shadow-none",
-            "hover:bg-muted/40 focus-within:border-ring focus-within:bg-background",
+            "hover:bg-hover focus-within:border-ring focus-within:bg-background",
             variant === "title" &&
               "focus-within:border-border focus-within:ring-ring/40 focus-within:bg-transparent focus-within:ring-1 hover:bg-transparent dark:bg-transparent",
             className

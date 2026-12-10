@@ -36,10 +36,10 @@ export function decidedEdgeClass(status: ProposalStatus): string {
       return "";
     }
     case "accepted": {
-      return "border-l-success/70 border-l-2";
+      return "border-l-success border-l-2";
     }
     case "rejected": {
-      return "border-l-destructive/70 border-l-2";
+      return "border-l-destructive border-l-2";
     }
     default: {
       const _exhaustive: never = status;

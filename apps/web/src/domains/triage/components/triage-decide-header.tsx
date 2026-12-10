@@ -62,7 +62,7 @@ function DecideHeaderSubject({
 }: DecideHeaderSubjectProps) {
   return (
     <>
-      <span className="text-foreground/80 inline-flex min-w-0 items-center gap-1">
+      <span className="text-fg-secondary inline-flex min-w-0 items-center gap-1">
         {view.entityName ? (
           <>
             <span className="text-muted-foreground shrink-0 font-normal">
@@ -72,7 +72,7 @@ function DecideHeaderSubject({
               name={view.entityName}
               slug={view.entitySlug ?? undefined}
               size="sm"
-              nameClassName="text-foreground/80"
+              nameClassName="text-fg-secondary"
             />
           </>
         ) : (

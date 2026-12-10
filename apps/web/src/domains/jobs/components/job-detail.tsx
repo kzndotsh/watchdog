@@ -103,7 +103,7 @@ function JobLogTabBody({ logs, isLive, isAlongsideSpine }: JobLogTabBodyProps) {
     <CodeBlock
       code={logs.length > 8000 ? `…\n${logs.slice(-8000)}` : logs}
       mime="text/x-sh"
-      className={cn(isLive && "border-l-foreground/50 border-l-2")}
+      className={cn(isLive && "border-l-status-running border-l-2")}
     />
   );
 }
@@ -240,7 +240,7 @@ function JobDetailHeader({ job, view, playbookRun }: JobDetailHeaderProps) {
         {job.playbookId ? (
           <>
             <DetailContextSep />
-            <span className="text-foreground/80">
+            <span className="text-fg-secondary">
               {job.playbookStep === null
                 ? ""
                 : `Step ${job.playbookStep + 1} · `}
@@ -250,10 +250,10 @@ function JobDetailHeader({ job, view, playbookRun }: JobDetailHeaderProps) {
         ) : null}
         {view.inputHint === "" ? null : (
           <>
-            <span aria-hidden className="text-muted-foreground/60">
+            <span aria-hidden className="text-fg-tertiary">
               →
             </span>
-            <span className="text-foreground/80 max-w-[14rem] truncate">
+            <span className="text-fg-secondary max-w-[14rem] truncate">
               {view.inputHint}
             </span>
           </>
@@ -410,7 +410,7 @@ function JobDetailLoaded({
         <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="flex flex-col gap-4 p-4">
             {view.capSummary !== "" || view.shouldShowAllKnownOutcome ? (
-              <div className="bg-muted/30 rounded-md border px-3 py-2">
+              <div className="bg-surface rounded-md border px-3 py-2">
                 <p className="text-muted-foreground text-xs">Summary</p>
                 {view.capSummary === "" ? null : (
                   <p className="mt-0.5 text-sm leading-relaxed">
@@ -422,7 +422,7 @@ function JobDetailLoaded({
                     className={cn(
                       "text-muted-foreground text-xs leading-relaxed",
                       view.capSummary !== "" &&
-                        "border-border/60 mt-2 border-t pt-2"
+                        "border-line-subtle mt-2 border-t pt-2"
                     )}
                   >
                     All {job.suppressedCount} finding(s) already known or

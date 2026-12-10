@@ -24,6 +24,12 @@
   --color-current: var(--current);
   --color-selected: var(--selected);
   --color-link: var(--link);
+  --color-scrim: var(--scrim);
+  --color-highlight: var(--highlight);
+  --color-attention-subtle: var(--attention-subtle);
+  --color-attention-line: var(--attention-line);
+  --color-negative-subtle: var(--negative-subtle);
+  --color-negative-line: var(--negative-line);
   /* shadcn names (tier 3), read by the vendored primitives. */
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);

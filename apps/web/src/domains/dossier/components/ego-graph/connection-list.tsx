@@ -45,7 +45,7 @@ function ConnectionRow({ edge, onEdit, onRemove }: ConnectionRowProps) {
       <TargetActionsHost
         actions={actions}
         label={`Actions for ${peerLabel}`}
-        className="hover:bg-muted/40 flex items-start gap-2 px-3 py-2.5 transition-colors"
+        className="hover:bg-hover flex items-start gap-2 px-3 py-2.5 transition-colors"
         trailing={<RowHistory caseId={caseId} kind="edge" rowId={edge.id} />}
       >
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -94,7 +94,7 @@ function DirectionBlock({
 
   return (
     <li className="list-none">
-      <div className="bg-muted/30 text-muted-foreground sticky top-0 z-10 border-b px-3 py-1.5 text-xs tracking-wide uppercase">
+      <div className="bg-surface text-muted-foreground sticky top-0 z-10 border-b px-3 py-1.5 text-xs tracking-wide uppercase">
         <span className="flex items-center justify-between gap-2">
           {title}
           <span className="font-mono tabular-nums">{edges.length}</span>

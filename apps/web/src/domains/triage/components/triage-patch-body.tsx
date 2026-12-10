@@ -141,7 +141,7 @@ export function TriagePatchBody({
           {shouldShowSummary &&
           proposal.summary !== null &&
           proposal.summary !== "" ? (
-            <div className="bg-muted/30 rounded-md border px-3 py-2">
+            <div className="bg-surface rounded-md border px-3 py-2">
               <p className="text-muted-foreground text-xs">Summary</p>
               <p className="mt-0.5 text-sm leading-relaxed text-pretty">
                 {proposal.summary}

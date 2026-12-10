@@ -85,7 +85,7 @@ export function EvidenceChecklist({
 
   return (
     <div className="flex flex-col">
-      <div className="border-border/60 border-b p-1.5">
+      <div className="border-line-subtle border-b p-1.5">
         <Input
           value={source.text}
           onChange={(e) => {
@@ -118,7 +118,7 @@ export function EvidenceChecklist({
                   htmlFor={checkboxId}
                   className={cn(
                     "flex cursor-pointer items-center gap-2 rounded-sm px-1.5 py-1 text-xs",
-                    checked ? "bg-muted/60" : "hover:bg-muted/40"
+                    checked ? "bg-selected" : "hover:bg-hover"
                   )}
                 >
                   <Checkbox

@@ -121,7 +121,7 @@ export function EmptyState({
       className={cn(
         "min-h-0 flex-1",
         size === "sm" ? "py-6" : "py-12",
-        isFramed && "border-border/60 rounded-lg border border-dashed",
+        isFramed && "border-line-subtle rounded-lg border border-dashed",
         className
       )}
     >

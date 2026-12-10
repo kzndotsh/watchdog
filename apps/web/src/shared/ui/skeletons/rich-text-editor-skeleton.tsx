@@ -35,7 +35,7 @@ export function RichTextEditorSkeleton({
       {toolbar === "always" ? (
         <div
           className={cn(
-            "border-border bg-muted/30 flex items-center gap-1 border-b px-1 py-1",
+            "border-border bg-surface flex items-center gap-1 border-b px-1 py-1",
             RICH_TEXT_TOOLBAR_MIN_HEIGHT_CLASS
           )}
         >

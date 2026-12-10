@@ -113,7 +113,7 @@ function SoleConnectionChip({
       aria-label={`Edit connection ${phrase}`}
       className={cn(
         CHIP_SIZE_CLASS.sm,
-        "text-foreground/80 bg-secondary hover:bg-secondary/80 inline-flex max-w-full min-w-0 shrink cursor-pointer items-center gap-1 border-transparent"
+        "text-fg-secondary bg-secondary hover:bg-secondary/80 inline-flex max-w-full min-w-0 shrink cursor-pointer items-center gap-1 border-transparent"
       )}
       onClick={() => {
         onEdit(peer);
@@ -402,8 +402,8 @@ export function EntityConnectionsCell({
                     key={peer.id}
                     type="button"
                     className={cn(
-                      "hover:bg-muted/50 flex min-w-0 items-baseline gap-1.5 rounded-sm px-1 py-0.5 text-left text-xs",
-                      selected && "bg-muted/40"
+                      "hover:bg-hover flex min-w-0 items-baseline gap-1.5 rounded-sm px-1 py-0.5 text-left text-xs",
+                      selected && "bg-selected"
                     )}
                     disabled={busy}
                     onClick={() => {

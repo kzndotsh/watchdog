@@ -25,7 +25,7 @@ export function EntityNode({
       className={cn(
         ENTITY_NODE_SHELL_CLASS,
         selected && "ring-ring ring-1",
-        data.isCenter && "border-foreground/25"
+        data.isCenter && "border-line-strong"
       )}
       style={{ borderColor: border }}
     >

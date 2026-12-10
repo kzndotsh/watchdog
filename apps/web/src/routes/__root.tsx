@@ -62,7 +62,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         </script>
         <HeadContent />
       </head>
-      <body className="selection:bg-primary/20 font-sans [overflow-wrap:anywhere] antialiased">
+      <body className="selection:bg-highlight font-sans [overflow-wrap:anywhere] antialiased">
         {/* Base UI: its inline scripts get the nonce; its <style> element is a rule in wd-overrides.css instead */}
         <CSPProvider nonce={nonce} disableStyleElements>
           <Providers>

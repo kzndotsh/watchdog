@@ -38,10 +38,14 @@
   /* The one solid: primary action fill and its label. */
   --wd-solid: oklch(0.2 0 0);
   --wd-on-solid: oklch(0.985 0 0);
-  /* Hues: 3 tint · 9 glyph, fill and status text · 11 text on a tint · contrast = label on a 9 fill */
+  /* The canvas as a veil. */
+  --wd-scrim: oklch(0.985 0 0 / 80%);
+  /* Hues: 3 tint · 6 tinted edge · 9 glyph, fill and status text · 11 text on a tint · contrast = label on a 9 fill */
+  --wd-blue-3: oklch(0.58 0.16 258 / 25%);
   --wd-blue-9: oklch(0.58 0.16 258);
   --wd-blue-11: oklch(0.48 0.16 258);
   --wd-amber-3: oklch(0.72 0.14 78 / 15%);
+  --wd-amber-6: oklch(0.72 0.14 78 / 45%);
   --wd-amber-9: oklch(0.5 0.105 78);
   --wd-amber-11: oklch(0.44 0.09 78);
   --wd-amber-contrast: oklch(0.99 0 0);
@@ -50,6 +54,7 @@
   --wd-green-11: oklch(0.45 0.11 155);
   --wd-green-contrast: oklch(0.99 0 0);
   --wd-red-3: oklch(0.64 0.19 22 / 15%);
+  --wd-red-6: oklch(0.64 0.19 22 / 40%);
   --wd-red-9: oklch(0.55 0.2 22);
   --wd-red-11: oklch(0.45 0.17 22);
   --wd-cyan-3: oklch(0.6 0.1 205 / 15%);
@@ -75,12 +80,19 @@
   --selected: var(--wd-overlay-3); /* the selected row */
   --solid: var(--wd-solid);
   --on-solid: var(--wd-on-solid);
+  --scrim: var(--wd-scrim); /* veil over content: sticky bars, hover veils */
+  --highlight: var(--wd-blue-3); /* selected text */
   --link: var(--wd-blue-11);
   --focus: var(--wd-blue-9);
   --attention: var(--wd-amber-9); /* needs you, and nothing else */
   --positive: var(--wd-green-9);
   --negative: var(--wd-red-9);
   --running: var(--wd-cyan-9);
+  /* Tinted callouts: fill and edge */
+  --attention-subtle: var(--wd-amber-3);
+  --attention-line: var(--wd-amber-6);
+  --negative-subtle: var(--wd-red-3);
+  --negative-line: var(--wd-red-6);
 
   /* --- Tier 3: shadcn names, for the vendored primitives --- */
   --background: var(--canvas);

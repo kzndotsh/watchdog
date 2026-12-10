@@ -129,7 +129,7 @@ export function ConfigureCredentialDialog({
             </AlertDialogHeader>
 
             {slot ? (
-              <div className="bg-muted/40 ring-foreground/8 flex items-center gap-2.5 rounded-md px-3 py-2.5 ring-1">
+              <div className="bg-surface ring-line-subtle flex items-center gap-2.5 rounded-md px-3 py-2.5 ring-1">
                 <StatusDot
                   status={configured ? "succeeded" : "pending"}
                   hasTooltip={false}

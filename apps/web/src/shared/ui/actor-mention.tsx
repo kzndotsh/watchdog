@@ -40,7 +40,7 @@ export function ActorMention({
       ) : null}
       <span
         aria-label={mention}
-        className="text-foreground/80 inline-flex max-w-[16rem] min-w-0 items-center gap-0.5 font-sans text-xs font-normal"
+        className="text-fg-secondary inline-flex max-w-[16rem] min-w-0 items-center gap-0.5 font-sans text-xs font-normal"
       >
         {isApiKey ? null : (
           <AtSignIcon

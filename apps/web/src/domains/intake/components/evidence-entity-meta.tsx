@@ -128,13 +128,13 @@ export function EvidenceEntityMeta({
   const nameClass =
     scopedAttachedId === undefined
       ? "text-muted-foreground"
-      : "text-foreground/80";
+      : "text-fg-secondary";
   const nameEl =
     slug !== undefined && slug !== "" ? (
       <Link
         to="/cases/$caseSlug/entities/$entitySlug"
         params={{ caseSlug: workCase.slug, entitySlug: slug }}
-        className="text-foreground/80 hover:text-foreground underline-offset-2 hover:underline"
+        className="text-fg-secondary hover:text-foreground underline-offset-2 hover:underline"
       >
         {label}
       </Link>

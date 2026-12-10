@@ -90,7 +90,7 @@ function StatusTransition({
   return (
     <span className="inline-flex flex-wrap items-center gap-1">
       <ActivityStatus kind={kind} status={fromStatus} />
-      <span aria-hidden className="text-muted-foreground/70">
+      <span aria-hidden className="text-fg-tertiary">
         →
       </span>
       <ActivityStatus kind={kind} status={toStatus} />
@@ -153,10 +153,7 @@ function ActivityRows({
                     {shouldShowCaseLink ? (
                       <>
                         {hasTransition ? (
-                          <span
-                            aria-hidden
-                            className="text-muted-foreground/60"
-                          >
+                          <span aria-hidden className="text-fg-tertiary">
                             ·
                           </span>
                         ) : null}
@@ -182,10 +179,7 @@ function ActivityRows({
                     {item.actor ? (
                       <>
                         {hasTransition || shouldShowCaseLink ? (
-                          <span
-                            aria-hidden
-                            className="text-muted-foreground/60"
-                          >
+                          <span aria-hidden className="text-fg-tertiary">
                             ·
                           </span>
                         ) : null}
