@@ -285,8 +285,9 @@ export const entityTableColumns: ColumnDef<
     cell: NameCell,
     meta: { label: "Name" },
     enableHiding: false,
-    size: 150,
-    minSize: 100,
+    // The name is the row's identity and shares its cell with the expand toggle and kind glyph.
+    size: 240,
+    minSize: 160,
   },
   {
     accessorKey: "kind",
@@ -309,7 +310,7 @@ export const entityTableColumns: ColumnDef<
     cell: ConnectionsCell,
     enableSorting: false,
     meta: { label: "Connections" },
-    size: 280,
+    size: 200,
     minSize: 200,
   },
   {
