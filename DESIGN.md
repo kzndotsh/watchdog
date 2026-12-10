@@ -6,13 +6,13 @@ description: Dense, quiet, exact operator UI for long OSINT investigation sessio
 # Written by `pnpm generate:design` from the CSS; do not edit by hand.
 colors:
   # Dark theme (primary scene): apps/web/src/styles/wd-dark.css
-  background: "oklch(0.145 0 0)"
+  background: "oklch(0.185 0 0)"
   foreground: "oklch(0.95 0 0)"
-  surface-raised: "oklch(0.215 0 0)"
-  muted: "oklch(0.25 0 0)"
-  muted-foreground: "oklch(0.75 0 0)"
+  surface-raised: "oklch(0.245 0 0)"
+  muted: "oklch(0.275 0 0)"
+  muted-foreground: "oklch(0.77 0 0)"
   primary: "oklch(0.95 0 0)"
-  on-primary: "oklch(0.145 0 0)"
+  on-primary: "oklch(0.185 0 0)"
   ring: "oklch(0.7 0.13 258)"
   signal: "oklch(0.8 0.13 78)"
   success: "oklch(0.76 0.14 155)"
@@ -192,7 +192,7 @@ Anti-references: generic SaaS dashboards, decorative AI gradients and glow, term
 
 ## Colors
 
-- OKLCH everywhere. The palette is **Carbon**: neutrals carry no hue, and dark mode is near-black (`canvas` L 0.145).
+- OKLCH everywhere. The palette is **Carbon**: neutrals carry no hue, and dark mode is an off-black (`canvas` L 0.185), not pure black.
 - **Three tiers** in `apps/web/src/styles/wd-tokens.css`. Primitives (`--wd-gray-1`..`10`, `--wd-overlay-*`, `--wd-solid`, and the `3` / `9` / `11` steps of `amber`, `green`, `red`, `cyan`, `blue`) hold values and are never used in a component; `wd-dark.css` only overrides them. Semantic roles hold one job each and are mapped once for both themes. The shadcn names (`background`, `muted`, `primary`, ...) point at roles and exist for the vendored primitives.
 - **Roles.** Surfaces: `canvas` (page, sidebar, reading pane), `surface` (lists, tables, cards), `raised` (menus, popovers, dialogs), `field` (inputs), `fill` (chips, key hints). Lines: `line-subtle` (dividers), `line` (control edges), `line-strong`. Text: `fg`, `fg-secondary`, `fg-tertiary` (meta, placeholders), `fg-disabled`. Interaction overlays: `hover`, `pressed`, `current` (the current nav item), `selected` (the selected row). New component code uses these (`text-fg-secondary`, `border-line`, `hover:bg-hover`), never an opacity tint of `muted`, `foreground` or `border`. A role is used only for its job; when a job has no role, add one. Tinted callouts use `attention-subtle` / `attention-line` and `negative-subtle` / `negative-line`; `scrim` veils content and `highlight` is selected text. Three opacity forms remain on purpose: the focus ring (`ring-ring/50`, the vendored convention), the `kind` chip tints (`bg-kind-*/15`) and `hover:bg-secondary/80`.
 - **No accent hue.** The primary action is the neutral `solid` fill (`primary`), one per view. Colour appears only where it means something: amber `signal` is "needs you" and nothing else, green is done or confirmed, red is failed or destructive, cyan is running, and blue is links (`text-link`) and the focus ring. Selection is the neutral `selected` overlay, not amber.
