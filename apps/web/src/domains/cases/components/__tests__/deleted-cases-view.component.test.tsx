@@ -5,7 +5,7 @@ import { useState } from "react";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { DeletedCaseRecord } from "@/domains/cases/types";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import {
   lastProcedureInput,
   matchesQ,
@@ -24,7 +24,7 @@ vi.mock("@/lib/orpc-client", async () =>
   (await import("@/testing/orpc-client")).orpcClientModuleDouble()
 );
 
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });

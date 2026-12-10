@@ -16,7 +16,7 @@ import { couldnt, errMessage } from "@/lib/utils";
 import { useList } from "@/shared/hooks/list/use-list";
 import { useListDisplay } from "@/shared/hooks/list/use-list-display";
 import { useListTable } from "@/shared/hooks/list/use-list-table";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import type { entityList } from "@watchdog/domain/schemas/graph";
 import type {
   ListSearch,

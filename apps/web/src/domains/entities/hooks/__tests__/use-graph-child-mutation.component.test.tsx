@@ -4,14 +4,14 @@ import { describe, expect, it, vi } from "vitest";
 const procedure = vi.hoisted(() => vi.fn());
 const onError = vi.hoisted(() => vi.fn());
 
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });
 
 import { defineGraphChildMutation } from "@/domains/entities/hooks/use-graph-child-mutation";
 import type { EntityScope } from "@/domains/entities/types";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 import {
   CASE_A,

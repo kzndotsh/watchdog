@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/shared/ui/field-select", () => ({
+vi.mock("@/shared/ui/fields/field-select", () => ({
   FieldSelect: ({
     value,
     onValueChange,

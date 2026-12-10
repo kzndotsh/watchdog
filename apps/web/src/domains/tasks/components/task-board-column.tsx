@@ -15,10 +15,10 @@ import { TaskCard } from "@/domains/tasks/components/task-card";
 import { TaskCardPreview } from "@/domains/tasks/components/task-card-preview";
 import { frozenSortingStrategy } from "@/domains/tasks/lib/task-board-dnd";
 import type { TaskListItem, TaskRecord } from "@/domains/tasks/types";
+import { SectionLabel } from "@/shared/ui/display/section-label";
+import { TabCount } from "@/shared/ui/display/tab-count";
 import { Button } from "@/shared/ui/primitives/button";
-import { SectionLabel } from "@/shared/ui/section-label";
-import { TabCount } from "@/shared/ui/tab-count";
-import { TASK_BOARD_COLUMN_SHELL_CLASS } from "@/shared/ui/task-board-shell";
+import { TASK_BOARD_COLUMN_SHELL_CLASS } from "@/shared/ui/shells/task-board-shell";
 import { taskStatusLabel } from "@/shared/ui/vocab";
 import type { TaskStatus } from "@watchdog/domain/schemas/shared";
 

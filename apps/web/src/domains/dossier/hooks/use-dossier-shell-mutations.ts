@@ -9,7 +9,7 @@ import type { EntityRecord } from "@/domains/entities/types";
 import { orpc } from "@/lib/orpc-client";
 import { couldnt, errMessage } from "@/lib/utils";
 import { TOAST_ENTITY_UPDATED } from "@/shared/lib/toast-copy";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 export type EntityMutationContext = {
   caseId: string;

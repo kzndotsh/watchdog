@@ -6,8 +6,8 @@ import type { ClaimRowActionKind } from "@/domains/dossier/lib/claim-row-actions
 import type { DossierEntityScope } from "@/domains/dossier/types";
 import { useRetractClaim } from "@/domains/entities/claims/mutations";
 import { couldnt, errMessage } from "@/lib/utils";
-import { ComposerShell } from "@/shared/ui/composer-shell";
-import { FieldMessage } from "@/shared/ui/field-message";
+import { ComposerShell } from "@/shared/ui/fields/composer-shell";
+import { FieldMessage } from "@/shared/ui/fields/field-message";
 import type { RetractKind } from "@watchdog/domain/schemas/shared";
 
 /* A Claim's contest, disprove or retract form: the reason, then the retraction of that kind. */

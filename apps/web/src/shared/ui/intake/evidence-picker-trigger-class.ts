@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { CHIP_SIZE_CLASS } from "@/shared/ui/chip";
+import { CHIP_SIZE_CLASS } from "@/shared/ui/display/chip";
 
 export const EVIDENCE_PICKER_TRIGGER_CLASS = cn(
   CHIP_SIZE_CLASS.sm,

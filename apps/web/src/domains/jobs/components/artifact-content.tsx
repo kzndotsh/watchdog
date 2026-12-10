@@ -15,9 +15,9 @@ import { listPending } from "@/shared/lib/list-pending";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
 import { queryEnabledFlag } from "@/shared/lib/query-enabled";
 import { queryLoadError } from "@/shared/lib/query-load-error";
-import { ArtifactPreview } from "@/shared/ui/artifact-preview";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { IdChip } from "@/shared/ui/id-chip";
+import { ArtifactPreview } from "@/shared/ui/detail/artifact-preview";
+import { IdChip } from "@/shared/ui/display/id-chip";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
 
 type ArtifactContentProps = {
   mime: string;

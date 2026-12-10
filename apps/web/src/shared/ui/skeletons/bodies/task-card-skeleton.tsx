@@ -1,5 +1,5 @@
 import { Skeleton } from "#ui/components/skeleton";
-import { TASK_CARD_SHELL_CLASS } from "@/shared/ui/task-board-shell";
+import { TASK_CARD_SHELL_CLASS } from "@/shared/ui/shells/task-board-shell";
 
 /** Task card layout — mirrors TaskCard / TaskCardPreview shell. */
 export function TaskCardSkeleton({

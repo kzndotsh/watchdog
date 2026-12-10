@@ -21,8 +21,9 @@ import {
   EditableSuggestCell,
   EditableTextCell,
 } from "@/shared/ui/data-table";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
-import { SearchedEntityCombobox } from "@/shared/ui/searched-entity-combobox";
+import { WithTooltip } from "@/shared/ui/display/with-tooltip";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
+import { SearchedEntityCombobox } from "@/shared/ui/fields/searched-entity-combobox";
 import {
   CONFIDENCE_OPTIONS,
   IDENTIFIER_PLATFORM_OPTIONS,
@@ -30,7 +31,6 @@ import {
   IDENTIFIER_TYPE_OPTIONS,
   identifierPlatformOptionMatchesQuery,
 } from "@/shared/ui/vocab";
-import { WithTooltip } from "@/shared/ui/with-tooltip";
 import {
   trimmedConfidenceTierSchema,
   trimmedIdentifierStatusSchema,

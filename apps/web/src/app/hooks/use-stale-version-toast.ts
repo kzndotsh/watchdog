@@ -6,7 +6,7 @@ import {
   isStaleVersionError,
   staleVersionMessage,
 } from "@/app/lib/stale-version";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 export type StaleVersionTarget = {
   /** What was being edited, lower case: `claim`, `entity`, `connection`. */

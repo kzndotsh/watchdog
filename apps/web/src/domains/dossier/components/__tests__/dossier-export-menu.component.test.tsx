@@ -15,13 +15,13 @@ vi.mock("@/lib/orpc-client", async () =>
   (await import("@/testing/orpc-client")).orpcClientModuleDouble()
 );
 
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });
 
 import { DossierExportMenu } from "@/domains/dossier/components/dossier-export-menu";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import { procedureDouble } from "@/testing/orpc-client";
 
 const recordOpenIn = procedureDouble("entities.recordOpenIn");

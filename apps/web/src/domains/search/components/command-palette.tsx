@@ -35,8 +35,8 @@ import { queryLoadError } from "@/shared/lib/query-load-error";
 import {
   ActionShortcutChord,
   MENU_KBD_CLASS,
-} from "@/shared/ui/action-shortcut-chord";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
+} from "@/shared/ui/actions/action-shortcut-chord";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
 import {
   statusLabel,
   taskPriorityLabel,

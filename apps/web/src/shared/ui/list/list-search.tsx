@@ -16,7 +16,10 @@ import {
   matchesChord,
 } from "@/shared/lib/hotkeys";
 import type { ListControls } from "@/shared/lib/list/list-types";
-import { CONTROL_HEIGHT, CONTROL_TEXT } from "@/shared/ui/control-chrome";
+import {
+  CONTROL_HEIGHT,
+  CONTROL_TEXT,
+} from "@/shared/ui/fields/control-chrome";
 import {
   LIST_SEARCH_MIN_LENGTH,
   type AnyListDef,

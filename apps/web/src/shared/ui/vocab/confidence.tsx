@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { Chip } from "@/shared/ui/chip";
+import { Chip } from "@/shared/ui/display/chip";
 import {
   CONFIDENCE_LABELS,
   CONFIDENCE_TONES,

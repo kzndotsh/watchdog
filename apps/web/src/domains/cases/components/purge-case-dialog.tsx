@@ -2,7 +2,7 @@ import { Trash2Icon } from "lucide-react";
 
 import { usePurgeCase } from "@/domains/cases/hooks/use-purge-case";
 import type { DeletedCaseRecord } from "@/domains/cases/types";
-import { DestructiveConfirmDialog } from "@/shared/ui/destructive-confirm-dialog";
+import { DestructiveConfirmDialog } from "@/shared/ui/feedback/destructive-confirm-dialog";
 
 type PurgeCaseDialogProps = {
   target: DeletedCaseRecord | null;

@@ -1,4 +1,4 @@
-import { PendingRegion } from "@/shared/ui/pending-region";
+import { PendingRegion } from "@/shared/ui/feedback/pending-region";
 import { BoardSkeletonLayout } from "@/shared/ui/skeletons";
 
 export function dossierTasksFallback() {

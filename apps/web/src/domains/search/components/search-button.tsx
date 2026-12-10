@@ -9,7 +9,7 @@ import {
 import { SearchUiContext } from "@/domains/search/hooks/use-search-ui";
 import { useModKeyLabel } from "@/shared/hooks/use-mod-key-label";
 import { formatChord, hotkeyDef } from "@/shared/lib/hotkeys";
-import { WithTooltip } from "@/shared/ui/with-tooltip";
+import { WithTooltip } from "@/shared/ui/display/with-tooltip";
 
 /**
  * Global search: an icon button in the sidebar footer next to Settings. Built from the same

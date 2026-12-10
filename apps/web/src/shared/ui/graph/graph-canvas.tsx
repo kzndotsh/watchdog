@@ -17,7 +17,7 @@ import {
 import { cn } from "@/lib/utils";
 import type { AppAction } from "@/shared/lib/app-action";
 import { filterActionsForSurface } from "@/shared/lib/app-action";
-import { ActionsContextMenu } from "@/shared/ui/actions-context-menu";
+import { ActionsContextMenu } from "@/shared/ui/actions/actions-context-menu";
 import { EntityNode } from "@/shared/ui/graph/entity-node";
 import {
   GRAPH_CANVAS_BG_CLASS,

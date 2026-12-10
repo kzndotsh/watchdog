@@ -5,8 +5,9 @@ import { Input } from "#ui/components/input";
 import { ToggleGroup, ToggleGroupItem } from "#ui/components/toggle-group";
 import { useAddFoundValue } from "@/domains/collect/hooks/use-add-found-value";
 import { entityPickerPort } from "@/domains/entities/queries";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
-import { FieldSelect } from "@/shared/ui/field-select";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
+import { FieldSelect } from "@/shared/ui/fields/field-select";
+import { SearchedEntityCombobox } from "@/shared/ui/fields/searched-entity-combobox";
 import { Button } from "@/shared/ui/primitives/button";
 import {
   Dialog,
@@ -16,7 +17,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/ui/primitives/dialog";
-import { SearchedEntityCombobox } from "@/shared/ui/searched-entity-combobox";
 import { ENTITY_KIND_OPTIONS } from "@/shared/ui/vocab";
 import type { FoundValueRecord } from "@watchdog/domain/schemas/jobs";
 import {

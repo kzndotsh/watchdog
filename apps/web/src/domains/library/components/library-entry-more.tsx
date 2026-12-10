@@ -3,7 +3,7 @@ import { LibraryEntrySection } from "@/domains/library/components/library-entry-
 import { useLibraryData } from "@/domains/library/hooks/use-library-data";
 import { relatedEntries } from "@/domains/library/lib/library-entries";
 import type { LibraryEntry } from "@/domains/library/types";
-import { LIBRARY_CARD_GRID_CLASS } from "@/shared/ui/library-shell";
+import { LIBRARY_CARD_GRID_CLASS } from "@/shared/ui/shells/library-shell";
 
 export type LibraryEntryMoreProps = {
   entry: LibraryEntry;

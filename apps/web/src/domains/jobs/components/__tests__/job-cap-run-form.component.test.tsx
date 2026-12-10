@@ -58,7 +58,7 @@ vi.mock("@/domains/jobs/components/cap-capability-select", () => ({
   ),
 }));
 
-vi.mock("@/shared/ui/entity-combobox", () => ({
+vi.mock("@/shared/ui/fields/entity-combobox", () => ({
   EntityCombobox: () => null,
 }));
 

@@ -8,7 +8,7 @@ import { authClient } from "@/auth/client";
 import { apiKeyPlugin } from "@/auth/plugins/api-key";
 import { DelayedSkeleton } from "@/auth/ui/delayed-skeleton";
 import { cn } from "@/lib/utils";
-import { CARD_SURFACE } from "@/shared/ui/form-section";
+import { CARD_SURFACE } from "@/shared/ui/fields/form-section";
 import { Button } from "@/shared/ui/primitives/button";
 
 import { ApiKey } from "./api-key";

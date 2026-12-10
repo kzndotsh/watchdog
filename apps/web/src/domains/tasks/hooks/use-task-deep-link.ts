@@ -5,7 +5,7 @@ import { taskByIdQuery } from "@/domains/tasks/queries";
 import type { TaskListItem, TaskRecord } from "@/domains/tasks/types";
 import { couldnt, errMessage } from "@/lib/utils";
 import { scopeOptionalUuid } from "@/shared/lib/query-ingress";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 /** Shown when a `?taskId=` link names a Task the Case no longer holds. */
 export const TASK_LINK_GONE = "That task is no longer in this Case.";

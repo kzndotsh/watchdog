@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { EmptyState } from "@/shared/ui/empty-state";
+import { EmptyState } from "@/shared/ui/feedback/empty-state";
 
 type ListEmptyProps = {
   /** From `list.status`, never chosen by the screen. */

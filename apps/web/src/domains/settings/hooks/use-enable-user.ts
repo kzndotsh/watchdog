@@ -4,7 +4,7 @@ import { authClient } from "@/auth/client";
 import { usersKeys } from "@/domains/settings/queries";
 import { couldnt, errMessage, messageOr } from "@/lib/utils";
 import { TOAST_USER_ENABLED } from "@/shared/lib/toast-copy";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 /** Enable (unban) a user (variable: the user id), then refresh the user list. */
 export function useEnableUser() {

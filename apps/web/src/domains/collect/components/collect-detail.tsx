@@ -7,8 +7,8 @@ import type { IntakeEvidenceActions } from "@/domains/intake/hooks/use-intake-ac
 import { JobDetail } from "@/domains/jobs/components/job-detail";
 import type { CapProviderInfo } from "@/domains/jobs/types";
 import type { PickerPort } from "@/shared/hooks/use-picker-source";
-import { DetailEmpty } from "@/shared/ui/detail-empty";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
+import { DetailEmpty } from "@/shared/ui/detail/detail-empty";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
 import type {
   FoundValueRecord,
   PlaybookRunView,

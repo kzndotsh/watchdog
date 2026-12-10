@@ -4,9 +4,9 @@ import { Input } from "#ui/components/input";
 import type { PlaybookSeedView } from "@/domains/jobs/lib/playbook-seed-view";
 import { cn } from "@/lib/utils";
 import type { PickerPort } from "@/shared/hooks/use-picker-source";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
-import { FieldSelect } from "@/shared/ui/field-select";
-import { SearchedEntityCombobox } from "@/shared/ui/searched-entity-combobox";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
+import { FieldSelect } from "@/shared/ui/fields/field-select";
+import { SearchedEntityCombobox } from "@/shared/ui/fields/searched-entity-combobox";
 import {
   trimmedOrUndefined,
   type PlaybookSeedKind,

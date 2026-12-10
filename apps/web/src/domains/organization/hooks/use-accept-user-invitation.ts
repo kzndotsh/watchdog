@@ -3,7 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { authClient } from "@/auth/client";
 import { useReloadIntoOrganization } from "@/domains/organization/hooks/use-reload-into-organization";
 import { couldnt, errMessage, messageOr } from "@/lib/utils";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 export type AcceptUserInvitationVariables = {
   id: string;

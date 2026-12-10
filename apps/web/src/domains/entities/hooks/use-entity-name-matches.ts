@@ -2,7 +2,7 @@ import { useQueries } from "@tanstack/react-query";
 import { useMemo } from "react";
 
 import { entityNameMatchesQuery } from "@/domains/entities/queries";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
 import { ENTITY_NAME_LOOKUP_MAX } from "@watchdog/domain/schemas/graph";
 
 const NO_ENTITIES: readonly EntityOption[] = [];

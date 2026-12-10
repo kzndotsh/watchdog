@@ -7,7 +7,7 @@ import { connectionRowActions } from "@/domains/dossier/lib/connection-row-actio
 import type { EdgeRecord } from "@/domains/entities/edges/types";
 import { cn } from "@/lib/utils";
 import { useWorkCase } from "@/shared/hooks/use-route-case";
-import { EntityMention } from "@/shared/ui/entity-mention";
+import { EntityMention } from "@/shared/ui/display/entity-mention";
 import { ConfidenceBadge, predicateLabel } from "@/shared/ui/vocab";
 import { entityDisplayLabel } from "@watchdog/domain/schemas/shared";
 

@@ -15,7 +15,7 @@ import { OrgSlugField } from "@/domains/organization/components/org-slug-field";
 import { useSlugAvailability } from "@/domains/organization/hooks/use-slug-availability";
 import { couldnt, errMessage, nextAutoSlug, slugifyName } from "@/lib/utils";
 import { fieldInvalid } from "@/shared/lib/field-errors";
-import { FieldMessage } from "@/shared/ui/field-message";
+import { FieldMessage } from "@/shared/ui/fields/field-message";
 import { Button } from "@/shared/ui/primitives/button";
 
 /** Name + URL slug; the slug follows the name until edited. Creating makes you the owner. */

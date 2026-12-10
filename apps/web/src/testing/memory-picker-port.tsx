@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { vi } from "vitest";
 
 import type { PickerPort } from "@/shared/hooks/use-picker-source";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
 import { memoryPickerKeys } from "@/testing/memory-picker-keys";
 import { RouteCaseProvider } from "@/testing/route-case";
 

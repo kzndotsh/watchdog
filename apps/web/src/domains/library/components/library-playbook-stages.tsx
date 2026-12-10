@@ -13,7 +13,7 @@ import {
 } from "@/domains/library/lib/playbook-stages";
 import type { LibraryStep } from "@/domains/library/types";
 import { cn } from "@/lib/utils";
-import { LIBRARY_ENTRY_BOX_CLASS } from "@/shared/ui/library-shell";
+import { LIBRARY_ENTRY_BOX_CLASS } from "@/shared/ui/shells/library-shell";
 
 export type LibraryPlaybookStagesProps = {
   steps: readonly LibraryStep[];

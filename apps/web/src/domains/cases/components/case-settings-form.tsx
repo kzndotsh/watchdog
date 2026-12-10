@@ -14,8 +14,8 @@ import { useUpdateCase } from "@/domains/cases/hooks/use-update-case";
 import { deletionPolicyQuery } from "@/domains/cases/queries";
 import type { CaseRecord } from "@/domains/cases/types";
 import { useUnsavedGuard } from "@/shared/hooks/use-unsaved-guard";
-import { FormSection } from "@/shared/ui/form-section";
-import { UnsavedChangesDialog } from "@/shared/ui/unsaved-changes-dialog";
+import { UnsavedChangesDialog } from "@/shared/ui/feedback/unsaved-changes-dialog";
+import { FormSection } from "@/shared/ui/fields/form-section";
 import {
   egressClassDescription,
   egressClassLabel,

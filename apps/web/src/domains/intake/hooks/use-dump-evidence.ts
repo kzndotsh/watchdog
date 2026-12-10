@@ -10,7 +10,7 @@ import {
   TOAST_UPLOAD_FAILED,
   TOAST_UPLOAD_LOADING,
 } from "@/shared/lib/toast-copy";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import {
   dumpPasteInputSchema,
   dumpUrlInputSchema,

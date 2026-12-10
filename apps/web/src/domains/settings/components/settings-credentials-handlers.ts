@@ -2,7 +2,7 @@ import type { QueryClient } from "@tanstack/react-query";
 
 import { invalidateAfterCredentialMutation } from "@/app/lib/query-invalidation";
 import { couldnt, errMessage } from "@/lib/utils";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 export function handleCredentialDeleteError(
   error: unknown,

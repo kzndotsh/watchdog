@@ -4,7 +4,7 @@ import { useEffect, useEffectEvent } from "react";
 import { collectItemQuery } from "@/domains/collect/queries";
 import { couldnt, errMessage } from "@/lib/utils";
 import { TOAST_COLLECT_SELECTION_GONE } from "@/shared/lib/toast-copy";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import type { CollectQueueItem } from "@watchdog/server/core/jobs";
 
 type CollectSelectionArgs = {

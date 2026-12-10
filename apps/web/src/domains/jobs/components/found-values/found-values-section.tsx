@@ -7,10 +7,10 @@ import { Input } from "#ui/components/input";
 import { groupFoundValues } from "@/domains/jobs/lib/found-value-groups";
 import { jobFoundValuesQuery } from "@/domains/jobs/queries";
 import { copyText } from "@/shared/hooks/use-copy-text";
-import { Chip } from "@/shared/ui/chip";
-import { CollapsibleRowTrigger } from "@/shared/ui/collapsible-row-trigger";
-import { EmptyState } from "@/shared/ui/empty-state";
-import { EntityMention } from "@/shared/ui/entity-mention";
+import { Chip } from "@/shared/ui/display/chip";
+import { CollapsibleRowTrigger } from "@/shared/ui/display/collapsible-row-trigger";
+import { EntityMention } from "@/shared/ui/display/entity-mention";
+import { EmptyState } from "@/shared/ui/feedback/empty-state";
 import { Button } from "@/shared/ui/primitives/button";
 import type { FoundValueRecord } from "@watchdog/domain/schemas/jobs";
 

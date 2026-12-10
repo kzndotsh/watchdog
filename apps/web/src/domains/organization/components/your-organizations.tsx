@@ -16,7 +16,7 @@ import { useDeclineInvitation } from "@/domains/organization/hooks/use-decline-i
 import { useReloadIntoOrganization } from "@/domains/organization/hooks/use-reload-into-organization";
 import { organizationKeys } from "@/domains/organization/queries";
 import { couldnt, messageOr } from "@/lib/utils";
-import { FormSection } from "@/shared/ui/form-section";
+import { FormSection } from "@/shared/ui/fields/form-section";
 import { Button } from "@/shared/ui/primitives/button";
 import {
   Dialog,

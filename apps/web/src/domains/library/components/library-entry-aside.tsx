@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { LibraryReadinessNote } from "@/domains/library/components/library-readiness-note";
 import type { LibraryEntry } from "@/domains/library/types";
-import { LIBRARY_ENTRY_ASIDE_CLASS } from "@/shared/ui/library-shell";
+import { LIBRARY_ENTRY_ASIDE_CLASS } from "@/shared/ui/shells/library-shell";
 
 export type LibraryEntryAsideProps = {
   entry: LibraryEntry;

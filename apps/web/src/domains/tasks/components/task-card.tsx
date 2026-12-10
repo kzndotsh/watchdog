@@ -8,9 +8,9 @@ import { taskCardActions } from "@/domains/tasks/lib/task-card-actions";
 import type { TaskListItem, TaskRecord } from "@/domains/tasks/types";
 import { cn } from "@/lib/utils";
 import { filterActionsForSurface } from "@/shared/lib/app-action";
-import { ActionsContextMenu } from "@/shared/ui/actions-context-menu";
-import { RowActionsMenu } from "@/shared/ui/row-actions-menu";
-import { TASK_CARD_SHELL_CLASS } from "@/shared/ui/task-board-shell";
+import { ActionsContextMenu } from "@/shared/ui/actions/actions-context-menu";
+import { RowActionsMenu } from "@/shared/ui/actions/row-actions-menu";
+import { TASK_CARD_SHELL_CLASS } from "@/shared/ui/shells/task-board-shell";
 
 type Props = {
   task: TaskListItem;

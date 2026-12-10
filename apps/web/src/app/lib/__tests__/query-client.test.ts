@@ -7,7 +7,7 @@ import { STALE_SESSION } from "@/shared/lib/query-stale";
 
 const toastErrorMock = vi.hoisted(() => vi.fn());
 
-vi.mock("@/shared/ui/toast", () => ({
+vi.mock("@/shared/ui/feedback/toast", () => ({
   toast: { error: toastErrorMock },
 }));
 

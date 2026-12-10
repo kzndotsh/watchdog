@@ -11,9 +11,9 @@ import {
 import { cn } from "@/lib/utils";
 import type { PickerPort } from "@/shared/hooks/use-picker-source";
 import { isConfirmedBlocked } from "@/shared/lib/confirmed-evidence";
-import { Chip } from "@/shared/ui/chip";
-import { FormInlineWarning } from "@/shared/ui/form-inline-message";
-import { formatOpaqueId } from "@/shared/ui/format-opaque-id";
+import { Chip } from "@/shared/ui/display/chip";
+import { formatOpaqueId } from "@/shared/ui/display/format-opaque-id";
+import { FormInlineWarning } from "@/shared/ui/fields/form-inline-message";
 import {
   evidenceLabel,
   type EvidenceOption,

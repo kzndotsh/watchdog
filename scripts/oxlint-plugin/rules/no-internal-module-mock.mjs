@@ -15,7 +15,7 @@ const MOCK_METHODS = new Set(["mock", "doMock"]);
  * toast module (its shared double lives in `apps/web/src/testing/`).
  */
 const BOUNDARY_SPECIFIER =
-  /^@\/lib\/orpc-client$|^@\/auth\/(?:client|server)$|^@\/shared\/ui\/toast$/;
+  /^@\/lib\/orpc-client$|^@\/auth\/(?:client|server)$|^@\/shared\/ui\/feedback\/toast$/;
 
 /**
  * The module specifier of a `vi.mock` / `vi.doMock` call when it is statically known.
@@ -71,7 +71,7 @@ const isInternal = (specifier) =>
  * Bans `vi.mock` / `vi.doMock` of an internal module (a relative or `@/` specifier) in
  * tests: a mock of code the repo owns lets a refactor break the wiring while the test
  * stays green. Boundaries stay legal: `@/lib/orpc-client`, `@/auth/client`,
- * `@/auth/server` and `@/shared/ui/toast`. Packages (`@watchdog/*`, vendor libraries,
+ * `@/auth/server` and `@/shared/ui/feedback/toast`. Packages (`@watchdog/*`, vendor libraries,
  * `node:`) are not internal here. Existing mocks are baselined per file (shrink-only).
  * Policy: docs/contributing/testing/standards.md Mock policy.
  */

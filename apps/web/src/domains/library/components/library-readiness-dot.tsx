@@ -3,8 +3,8 @@ import {
   READINESS_LABELS,
 } from "@/domains/library/lib/library-readiness";
 import type { LibraryReadiness } from "@/domains/library/types";
-import { StatusDot } from "@/shared/ui/status-dot";
-import { WithTooltip } from "@/shared/ui/with-tooltip";
+import { StatusDot } from "@/shared/ui/display/status-dot";
+import { WithTooltip } from "@/shared/ui/display/with-tooltip";
 
 export type LibraryReadinessDotProps = {
   readiness: LibraryReadiness;

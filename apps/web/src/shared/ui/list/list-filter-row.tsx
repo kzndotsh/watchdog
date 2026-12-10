@@ -2,7 +2,7 @@ import { XIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 import type { AnyFilterSource } from "@/shared/lib/list/list-types";
-import { FieldSelect } from "@/shared/ui/field-select";
+import { FieldSelect } from "@/shared/ui/fields/field-select";
 import { FilterChoicesControl } from "@/shared/ui/list/parts/filter-choices-control";
 import { FilterFlagControl } from "@/shared/ui/list/parts/filter-flag-control";
 import { FilterRefControl } from "@/shared/ui/list/parts/filter-ref-control";

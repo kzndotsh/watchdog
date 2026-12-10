@@ -10,7 +10,7 @@ import { Page } from "@/shared/layout/page";
 import { PageHeader } from "@/shared/layout/page-header";
 import { RouteNotFoundCenter } from "@/shared/layout/route-not-found-center";
 import { normalizeEntitySlug } from "@/shared/lib/route-slug";
-import { InlineLoading } from "@/shared/ui/inline-loading";
+import { InlineLoading } from "@/shared/ui/feedback/inline-loading";
 import { Button } from "@/shared/ui/primitives/button";
 
 const routeApi = getRouteApi("/_protected/cases/$caseSlug");

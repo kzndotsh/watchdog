@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
-import { LIBRARY_ENTRY_BOX_CLASS } from "@/shared/ui/library-shell";
+import { LIBRARY_ENTRY_BOX_CLASS } from "@/shared/ui/shells/library-shell";
 
 export type LibraryFlowBoxProps = {
   label: string;

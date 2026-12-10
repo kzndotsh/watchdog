@@ -31,14 +31,14 @@ vi.mock("@/lib/orpc-client", async () =>
 
 // The Evidence cell titles links and picks through `evidence.getMany` / one list page (#559).
 
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });
 
 import { IdentifiersSection } from "@/domains/dossier/components/identifiers-section";
 import { listDisplayStorageKey } from "@/shared/lib/list/list-display-store";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import { preloadSharedLazyChunks } from "@/testing/shared-lazy-chunks";
 
 const listIdentifiers = procedureDouble("identifiers.list");

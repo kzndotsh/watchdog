@@ -11,7 +11,7 @@ import { connectionComposerIssues } from "../connection-composer.ts";
 import { buildCreateEdgeData, buildUpdateEdgeData } from "../edge-write.ts";
 import { pasteEntityErrorLabel } from "../paste-entity-error-label.ts";
 
-vi.mock("@/shared/ui/toast", () => ({
+vi.mock("@/shared/ui/feedback/toast", () => ({
   toast: { error: vi.fn() },
 }));
 

@@ -23,7 +23,7 @@ vi.mock("#ui/components/sidebar", () => ({
   SidebarTrigger: () => <button type="button">Menu</button>,
 }));
 
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });
@@ -45,7 +45,7 @@ vi.mock("@tanstack/react-router", () => ({
   },
 }));
 
-vi.mock("@/shared/ui/split-view", () => ({
+vi.mock("@/shared/ui/queue/split-view", () => ({
   SplitView: ({
     list,
     detail,
@@ -118,7 +118,7 @@ import {
   type TriageSearch,
 } from "@/domains/triage/lib/triage-search";
 import { TOAST_PROPOSAL_SELECTION_GONE } from "@/shared/lib/toast-copy";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import {
   matchesChoice,
   matchesQ,

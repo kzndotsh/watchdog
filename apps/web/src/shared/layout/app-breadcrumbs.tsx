@@ -19,7 +19,7 @@ import type {
 } from "@/shared/layout/page-trail";
 import { useCurrentPageTrail } from "@/shared/layout/page-trail-context";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
-import { TabCount } from "@/shared/ui/tab-count";
+import { TabCount } from "@/shared/ui/display/tab-count";
 
 function CaseGlyph() {
   return (

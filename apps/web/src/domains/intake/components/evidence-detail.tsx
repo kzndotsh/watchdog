@@ -28,20 +28,20 @@ import { ProviderCallsSection } from "@/domains/jobs/components/provider-calls/p
 import { cn } from "@/lib/utils";
 import type { PickerPort } from "@/shared/hooks/use-picker-source";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
-import { ActiveTabBody } from "@/shared/ui/active-tab-body";
+import { ActiveTabBody } from "@/shared/ui/detail/active-tab-body";
 import {
   ArtifactPreview,
   type ArtifactPreviewBody,
-} from "@/shared/ui/artifact-preview";
-import { ComposerShell } from "@/shared/ui/composer-shell";
-import { DetailEmpty } from "@/shared/ui/detail-empty";
-import { DetailFooter } from "@/shared/ui/detail-footer";
-import { EmptyState } from "@/shared/ui/empty-state";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
-import { ExternalUrl } from "@/shared/ui/external-url";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { IdChip } from "@/shared/ui/id-chip";
-import { MetaRow } from "@/shared/ui/meta-row";
+} from "@/shared/ui/detail/artifact-preview";
+import { DetailEmpty } from "@/shared/ui/detail/detail-empty";
+import { DetailFooter } from "@/shared/ui/detail/detail-footer";
+import { MetaRow } from "@/shared/ui/detail/meta-row";
+import { ExternalUrl } from "@/shared/ui/display/external-url";
+import { IdChip } from "@/shared/ui/display/id-chip";
+import { EmptyState } from "@/shared/ui/feedback/empty-state";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import { ComposerShell } from "@/shared/ui/fields/composer-shell";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
 import {
   AlertDialog,
   AlertDialogAction,

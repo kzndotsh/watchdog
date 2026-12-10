@@ -7,7 +7,7 @@ import {
   readLastCaseId,
 } from "@/domains/cases/lib/active-case";
 import type { CaseRecord } from "@/domains/cases/types";
-import { Toaster } from "@/shared/ui/toast";
+import { Toaster } from "@/shared/ui/feedback/toast";
 import { asCaseId, type CaseId } from "@watchdog/domain/schemas/shared";
 
 import {

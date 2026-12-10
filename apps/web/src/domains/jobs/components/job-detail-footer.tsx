@@ -1,7 +1,7 @@
 import { JobExportDownload } from "@/domains/jobs/components/job-export-download";
 import { JobProposalLink } from "@/domains/jobs/components/job-proposal-link";
 import type { JobDetailView } from "@/domains/jobs/lib/job-detail-view";
-import { DetailFooter } from "@/shared/ui/detail-footer";
+import { DetailFooter } from "@/shared/ui/detail/detail-footer";
 import { Button } from "@/shared/ui/primitives/button";
 
 type JobDetailFooterBarProps = {

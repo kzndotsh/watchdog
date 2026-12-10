@@ -9,7 +9,7 @@ import {
 } from "@/domains/entities/lib/parse-identifier-paste";
 import { orpc } from "@/lib/orpc-client";
 import { couldnt, errMessage } from "@/lib/utils";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import { createIdentifierInputSchema } from "@watchdog/domain/schemas/graph";
 
 export function useBulkAddIdentifiersImport(options: {

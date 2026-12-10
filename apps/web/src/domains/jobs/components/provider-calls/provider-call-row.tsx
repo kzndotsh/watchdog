@@ -7,11 +7,11 @@ import {
 } from "@/domains/jobs/lib/provider-call-view";
 import { cn } from "@/lib/utils";
 import { providerCallResponsePath } from "@/shared/lib/api-urls";
-import { IdChip } from "@/shared/ui/id-chip";
-import { LocalDateTime } from "@/shared/ui/local-date-time";
-import { MetaGrid } from "@/shared/ui/meta-grid";
-import { MetaGridItem } from "@/shared/ui/meta-grid-item";
+import { MetaGrid } from "@/shared/ui/detail/meta-grid";
+import { MetaGridItem } from "@/shared/ui/detail/meta-grid-item";
+import { IdChip } from "@/shared/ui/display/id-chip";
 import { Button } from "@/shared/ui/primitives/button";
+import { LocalDateTime } from "@/shared/ui/time/local-date-time";
 import { capabilityLabel } from "@/shared/ui/vocab";
 import type { ProviderCallRecord } from "@watchdog/server/core/jobs";
 

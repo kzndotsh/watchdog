@@ -7,7 +7,7 @@ import { jobsKeys } from "@/domains/jobs/jobs-keys";
 import { orpc } from "@/lib/orpc-client";
 import { couldnt, errMessage } from "@/lib/utils";
 import { TOAST_ENTITY_CREATED } from "@/shared/lib/toast-copy";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import type { FoundValueRecord } from "@watchdog/domain/schemas/jobs";
 import {
   normalizeIdentifierPlatform,

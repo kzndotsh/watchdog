@@ -15,9 +15,9 @@ import { listPending } from "@/shared/lib/list-pending";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
 import { queryLoadError } from "@/shared/lib/query-load-error";
 import { placeholderDataForQueryKey } from "@/shared/lib/query-placeholder";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { FormSection } from "@/shared/ui/form-section";
-import { RowActionsMenu } from "@/shared/ui/row-actions-menu";
+import { RowActionsMenu } from "@/shared/ui/actions/row-actions-menu";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import { FormSection } from "@/shared/ui/fields/form-section";
 import { isInstanceAdminRole } from "@watchdog/domain/schemas/shared";
 
 type ListedUser = {

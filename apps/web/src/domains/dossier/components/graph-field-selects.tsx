@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import {
   CONTROL_TRIGGER,
   resolveSelectValue,
-} from "@/shared/ui/control-chrome";
+} from "@/shared/ui/fields/control-chrome";
 import {
   CLAIM_CLASSES,
   trimmedClaimClassSchema,

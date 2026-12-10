@@ -5,8 +5,8 @@ import type { ReactNode } from "react";
 import { Collapsible, CollapsibleContent } from "#ui/components/collapsible";
 import { identifierTypeCountsQuery } from "@/domains/entities/identifiers/queries";
 import { couldnt, errMessage } from "@/lib/utils";
-import { CollapsibleRowTrigger } from "@/shared/ui/collapsible-row-trigger";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
+import { CollapsibleRowTrigger } from "@/shared/ui/display/collapsible-row-trigger";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
 import { LoadingRegion, TableBodySkeletonLayout } from "@/shared/ui/skeletons";
 import type { identifierList } from "@watchdog/domain/schemas/graph";
 import {

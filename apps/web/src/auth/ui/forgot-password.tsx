@@ -16,8 +16,8 @@ import { Input } from "#ui/components/input";
 import { Label } from "#ui/components/label";
 import { Spinner } from "#ui/components/spinner";
 import { cn } from "@/lib/utils";
+import { toast } from "@/shared/ui/feedback/toast";
 import { Button } from "@/shared/ui/primitives/button";
-import { toast } from "@/shared/ui/toast";
 
 import { formString } from "./form-data";
 

@@ -1,6 +1,6 @@
 import { Page } from "@/shared/layout/page";
 import { PageHeader } from "@/shared/layout/page-header";
-import { PendingRegion } from "@/shared/ui/pending-region";
+import { PendingRegion } from "@/shared/ui/feedback/pending-region";
 import { QueueSkeleton, StackBodySkeleton } from "@/shared/ui/skeletons";
 
 export type RoutePendingVariant = "queue" | "stack";

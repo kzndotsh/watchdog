@@ -6,7 +6,7 @@ const update = vi.hoisted(() => vi.fn());
 vi.mock("@/auth/client", () => ({
   authClient: { organization: { update } },
 }));
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });

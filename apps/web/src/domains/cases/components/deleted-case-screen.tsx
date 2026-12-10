@@ -10,9 +10,9 @@ import type { DeletedCaseRecord } from "@/domains/cases/types";
 import { Page } from "@/shared/layout/page";
 import { PageHeader } from "@/shared/layout/page-header";
 import { RouteNotFoundCenter } from "@/shared/layout/route-not-found-center";
-import { LocalDateTime } from "@/shared/ui/local-date-time";
+import { WithTooltip } from "@/shared/ui/display/with-tooltip";
 import { Button } from "@/shared/ui/primitives/button";
-import { WithTooltip } from "@/shared/ui/with-tooltip";
+import { LocalDateTime } from "@/shared/ui/time/local-date-time";
 
 /**
  * What an owner or admin sees at the URL of a deleted Case: when it was deleted and by whom,

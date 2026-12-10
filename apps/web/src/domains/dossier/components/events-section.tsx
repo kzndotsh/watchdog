@@ -33,12 +33,12 @@ import { cn, couldnt, errMessage } from "@/lib/utils";
 import { useList } from "@/shared/hooks/list/use-list";
 import { useListDisplay } from "@/shared/hooks/list/use-list-display";
 import { fieldInvalid } from "@/shared/lib/field-errors";
-import { FieldMessage } from "@/shared/ui/field-message";
+import { TimelineDot } from "@/shared/ui/detail/timeline-dot";
+import { TimelineSpine } from "@/shared/ui/detail/timeline-spine";
+import { FieldMessage } from "@/shared/ui/fields/field-message";
 import { ListBody, ListToolbar } from "@/shared/ui/list";
 import { Button } from "@/shared/ui/primitives/button";
 import { DossierPanelSkeletonLayout } from "@/shared/ui/skeletons";
-import { TimelineDot } from "@/shared/ui/timeline-dot";
-import { TimelineSpine } from "@/shared/ui/timeline-spine";
 import type { eventList } from "@watchdog/domain/schemas/graph";
 import type { UnfixedSearchPatch } from "@watchdog/domain/schemas/shared";
 

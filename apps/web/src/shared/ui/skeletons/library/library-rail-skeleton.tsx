@@ -6,7 +6,7 @@ import {
   LIBRARY_RAIL_LABEL_CLASS,
   LIBRARY_RAIL_LIST_CLASS,
   LIBRARY_RAIL_NAV_CLASS,
-} from "@/shared/ui/library-shell";
+} from "@/shared/ui/shells/library-shell";
 
 const RAIL_LABEL_WIDTHS = [
   "w-8",

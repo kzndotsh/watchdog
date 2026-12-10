@@ -9,10 +9,13 @@ import type {
   IdentifierPasteTarget,
 } from "@/domains/entities/lib/parse-identifier-paste";
 import type { PickerPort } from "@/shared/hooks/use-picker-source";
-import { EntityCombobox, type EntityOption } from "@/shared/ui/entity-combobox";
-import { FieldSelect } from "@/shared/ui/field-select";
-import { FormInlineWarning } from "@/shared/ui/form-inline-message";
-import { SearchedEntityCombobox } from "@/shared/ui/searched-entity-combobox";
+import {
+  EntityCombobox,
+  type EntityOption,
+} from "@/shared/ui/fields/entity-combobox";
+import { FieldSelect } from "@/shared/ui/fields/field-select";
+import { FormInlineWarning } from "@/shared/ui/fields/form-inline-message";
+import { SearchedEntityCombobox } from "@/shared/ui/fields/searched-entity-combobox";
 import { IDENTIFIER_PLATFORM_OPTIONS } from "@/shared/ui/vocab";
 
 type BulkAddMapStageProps = {

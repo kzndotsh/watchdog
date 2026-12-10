@@ -6,12 +6,12 @@ import {
 } from "@/domains/intake/lib/evidence";
 import type { EvidenceRecord } from "@/domains/intake/types";
 import type { PickerPort } from "@/shared/hooks/use-picker-source";
-import { ActorMention } from "@/shared/ui/actor-mention";
-import { DetailContextHeader } from "@/shared/ui/detail-context-header";
-import { DetailContextSep } from "@/shared/ui/detail-context-sep";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
+import { DetailContextHeader } from "@/shared/ui/detail/detail-context-header";
+import { DetailContextSep } from "@/shared/ui/detail/detail-context-sep";
+import { ActorMention } from "@/shared/ui/display/actor-mention";
+import { TabCount } from "@/shared/ui/display/tab-count";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
 import { Button } from "@/shared/ui/primitives/button";
-import { TabCount } from "@/shared/ui/tab-count";
 import { jobHeadlineLabel } from "@/shared/ui/vocab";
 import type { JobListRecord } from "@watchdog/server/core/jobs";
 

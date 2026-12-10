@@ -1,9 +1,9 @@
 import { cn } from "@/lib/utils";
+import { TimelineDot } from "@/shared/ui/detail/timeline-dot";
+import { TimelineSpine } from "@/shared/ui/detail/timeline-spine";
+import { SectionLabel } from "@/shared/ui/display/section-label";
 import { Button } from "@/shared/ui/primitives/button";
-import { RelativeTime } from "@/shared/ui/relative-time";
-import { SectionLabel } from "@/shared/ui/section-label";
-import { TimelineDot } from "@/shared/ui/timeline-dot";
-import { TimelineSpine } from "@/shared/ui/timeline-spine";
+import { RelativeTime } from "@/shared/ui/time/relative-time";
 import { statusLabel } from "@/shared/ui/vocab";
 import { STATUS_DOT } from "@/shared/ui/vocab/status.lib";
 import type { JobListRecord } from "@watchdog/server/core/jobs";

@@ -8,7 +8,7 @@ import { useSelectActiveCase } from "@/domains/cases/hooks/use-select-active-cas
 import { notifyCasesChanged } from "@/domains/cases/lib/active-case";
 import type { CaseRecord } from "@/domains/cases/types";
 import { couldnt, errMessage } from "@/lib/utils";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 async function navigateToCase(
   navigate: ReturnType<typeof useNavigate>,

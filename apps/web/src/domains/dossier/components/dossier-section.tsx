@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 import type { DossierEmptyPresentation } from "@/domains/dossier/types";
 import { cn } from "@/lib/utils";
-import { EmptyState } from "@/shared/ui/empty-state";
-import { SectionLabel } from "@/shared/ui/section-label";
+import { SectionLabel } from "@/shared/ui/display/section-label";
+import { EmptyState } from "@/shared/ui/feedback/empty-state";
 
 type Props = {
   title: string;

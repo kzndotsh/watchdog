@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import type { ListHandle } from "@/shared/lib/list/list-types";
 import { ListBody } from "@/shared/ui/list/list-body";
 import { ListCount } from "@/shared/ui/list/list-count";
-import { QueueHeader } from "@/shared/ui/queue-header";
-import { QueueShell } from "@/shared/ui/queue-shell";
+import { QueueHeader } from "@/shared/ui/queue/queue-header";
+import { QueueShell } from "@/shared/ui/queue/queue-shell";
 import type { AnyListDef, FilterKey } from "@watchdog/domain/schemas/shared";
 
 type ListQueueProps<D extends AnyListDef, Item, K extends FilterKey<D>> = {
