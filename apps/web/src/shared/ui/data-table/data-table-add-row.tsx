@@ -18,7 +18,11 @@ export function DataTableAddRow({
   onIntent,
 }: DataTableAddRowProps) {
   return (
-    <TableRow className="border-dashed">
+    // Pinned to the bottom of a scrolling table so adding never needs a scroll to the end.
+    <TableRow
+      data-slot="data-table-add-row"
+      className="bg-background sticky bottom-0 z-10 border-dashed"
+    >
       <TableCell colSpan={colSpan}>
         <Button
           type="button"
