@@ -27,14 +27,14 @@ describe("QueueRow", () => {
     expect(screen.getByText("Queued")).toBeInTheDocument();
   });
 
-  it("renders relative time and id chip meta", () => {
+  it("puts the summary on the meta line when one is given", () => {
     render(
       <QueueRowInstantMeta
         value="2026-01-15T12:00:00.000Z"
-        id="8680fa38-0c1d-4e2f-9a3b-595335c1d2e3"
+        summary="2 Claims"
       />
     );
 
-    expect(screen.getByText(/8680fa38/)).toBeInTheDocument();
+    expect(screen.getByText("2 Claims")).toBeInTheDocument();
   });
 });

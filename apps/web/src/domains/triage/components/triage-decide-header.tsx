@@ -188,7 +188,7 @@ export function TriageDecideHeader({
         decidedEdgeClass(proposal.status)
       )}
     >
-      <DetailContextHeader>
+      <DetailContextHeader id={proposal.id}>
         <DecideHeaderSubject
           view={view}
           proposal={proposal}

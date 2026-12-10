@@ -54,7 +54,7 @@ export function EvidenceDetailHeader({
         </p>
       ) : null}
 
-      <DetailContextHeader>
+      <DetailContextHeader id={evidence.id}>
         <span className="text-fg-secondary inline-flex min-w-0 items-center gap-1">
           <span className="text-muted-foreground shrink-0">Entity</span>
           <EvidenceEntityMeta

@@ -3,6 +3,8 @@ import { EyeOffIcon } from "lucide-react";
 import type { CollectRow, CollectState } from "@/domains/collect/types";
 import { outcomeDisplay } from "@/domains/jobs/lib/playbook-run-view";
 import type { ListDensity } from "@/shared/lib/list/list-display-store";
+import { queueRowCopyActions } from "@/shared/lib/queue-row-actions";
+import { ActionsContextMenu } from "@/shared/ui/actions-context-menu";
 import { Chip } from "@/shared/ui/chip";
 import { groupItemsByDay } from "@/shared/ui/group-by-day";
 import { QueueDayGroup } from "@/shared/ui/queue-day-group";
@@ -82,7 +84,11 @@ export function CollectQueueList({
           {day.items.map((row) => {
             const live = collectStateIsLive(row.state);
             return (
-              <li key={row.id}>
+              <ActionsContextMenu
+                key={row.id}
+                actions={queueRowCopyActions({ id: row.id, param: "id" })}
+                trigger={<li />}
+              >
                 <QueueRow
                   role="option"
                   aria-selected={row.id === selectedId}
@@ -117,13 +123,9 @@ export function CollectQueueList({
                     )}
                     {runOutcomeChip(row)}
                   </div>
-                  <QueueRowInstantMeta
-                    value={row.when}
-                    id={row.id}
-                    summary={row.hint}
-                  />
+                  <QueueRowInstantMeta value={row.when} summary={row.hint} />
                 </QueueRow>
-              </li>
+              </ActionsContextMenu>
             );
           })}
         </QueueDayGroup>

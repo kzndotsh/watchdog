@@ -8,6 +8,8 @@ import {
   type QueueEntry,
 } from "@/domains/triage/lib/queue-run-groups";
 import type { ListDensity } from "@/shared/lib/list/list-display-store";
+import { queueRowCopyActions } from "@/shared/lib/queue-row-actions";
+import { ActionsContextMenu } from "@/shared/ui/actions-context-menu";
 import { Chip } from "@/shared/ui/chip";
 import { CollapsibleRowTrigger } from "@/shared/ui/collapsible-row-trigger";
 import { groupItemsByDay } from "@/shared/ui/group-by-day";
@@ -37,7 +39,10 @@ type RowProps = {
 function ProposalRow({ proposal, selectedId, density, onSelect }: RowProps) {
   const isSelected = selectedId === proposal.id;
   return (
-    <li>
+    <ActionsContextMenu
+      actions={queueRowCopyActions({ id: proposal.id, param: "proposalId" })}
+      trigger={<li />}
+    >
       <QueueRow
         role="option"
         aria-selected={isSelected}
@@ -53,13 +58,12 @@ function ProposalRow({ proposal, selectedId, density, onSelect }: RowProps) {
         </QueueRowTitle>
         <QueueRowInstantMeta
           value={proposal.createdAt}
-          id={proposal.id}
           summary={`${opLabel(proposal.opCounts)}${
             proposal.evidenceCount > 0 ? ` · ${proposal.evidenceCount} ev` : ""
           }`}
         />
       </QueueRow>
-    </li>
+    </ActionsContextMenu>
   );
 }
 

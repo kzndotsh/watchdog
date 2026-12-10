@@ -43,12 +43,6 @@ function CollectQueueRowSkeleton({
               <Skeleton className="inline-block h-3 w-28 max-w-[50%] align-middle" />
             </>
           ) : null}
-          <Skeleton
-            className={cn(
-              CHIP_SIZE_CLASS.md,
-              "ml-auto w-[4.5rem] shrink-0 opacity-80"
-            )}
-          />
         </QueueRowMeta>
       </span>
       <span className="mt-0.5 flex shrink-0 items-center self-start">
