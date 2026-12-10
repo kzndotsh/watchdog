@@ -225,6 +225,7 @@ Sizes are rem, so every size here scales with `--wd-display-scale` (the `typogra
 ## Layout
 
 - Panel-first: Queue + Detail splits, tables, stacks. Homogeneous work lists are `divide-y` Queue rows, not Card-per-row. No nested cards, no floating section cards. Cases are a small set of containers, so a card grid is fine there.
+- One filled action per view: the screen's own command (Create, New task, Accept). A button group whose segments are modes of one command (Collect's File / Paste / URL) counts as one control and may be filled as a unit; everything beside it is outline or ghost.
 - A Queue row is two lines: the title, then one meta line (time · summary). The summary truncates; a third line is never added. A row carries no id: the Detail header shows the open record's id, and on Collect and Triage the row's context menu has Copy ID and Copy link.
 - Stable dimensions: headers, rows, and controls do not change size when labels, counts, or loading states change. (At the default display scale of 1.1 the page header is 45px and nav rows ~35px; those are outputs of the scale, not constants.)
 - Spacing is Tailwind's 0.25rem scale, so the front matter omits `spacing` with a reason instead of copying it. The two named steps are layout lines, not extra sizes.
