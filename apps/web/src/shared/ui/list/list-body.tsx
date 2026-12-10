@@ -16,6 +16,8 @@ type ListBodyProps<D extends AnyListDef, Item, K extends FilterKey<D>> = {
   readonly blankSlateAction?: ReactNode;
   /** `sm` for the empty states inside a narrow body (a board column). */
   readonly emptySize?: "default" | "sm";
+  /** The body runs edge to edge (a Queue column), so its footer pads by the inset itself. */
+  readonly hasFooterInset?: boolean;
   readonly children: (rows: readonly Item[]) => ReactNode;
 };
 
@@ -32,6 +34,7 @@ export function ListBody<D extends AnyListDef, Item, K extends FilterKey<D>>({
   skeleton,
   blankSlateAction,
   emptySize,
+  hasFooterInset,
   children,
 }: ListBodyProps<D, Item, K>) {
   const { status, def } = list;
@@ -92,6 +95,7 @@ export function ListBody<D extends AnyListDef, Item, K extends FilterKey<D>>({
         count={list.count}
         more={list.more}
         noun={def.noun}
+        hasInset={hasFooterInset}
       />
     </div>
   );

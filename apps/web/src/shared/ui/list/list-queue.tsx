@@ -54,6 +54,7 @@ export function ListQueue<D extends AnyListDef, Item, K extends FilterKey<D>>({
         list={list}
         skeleton={skeleton}
         blankSlateAction={blankSlateAction}
+        hasFooterInset
       >
         {children}
       </ListBody>
