@@ -12,7 +12,7 @@ import { useListDisplay } from "@/shared/hooks/list/use-list-display";
 import { Page } from "@/shared/layout/page";
 import { PageHeader } from "@/shared/layout/page-header";
 import { DetailSelectionError } from "@/shared/ui/detail-selection-error";
-import { ListQueue } from "@/shared/ui/list";
+import { ListQueue } from "@/shared/ui/list/list-queue";
 // Not the `@/shared/ui/list` barrel: a queue never loads `ListTable` and its table chunk.
 import { ListToolbar } from "@/shared/ui/list/list-toolbar";
 import { PendingRegion } from "@/shared/ui/pending-region";

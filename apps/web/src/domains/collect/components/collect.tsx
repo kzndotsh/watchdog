@@ -37,7 +37,7 @@ import { combinedQueryLoadError } from "@/shared/lib/query-load-error";
 import { DetailSelectionError } from "@/shared/ui/detail-selection-error";
 import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
 import { InlineLoading } from "@/shared/ui/inline-loading";
-import { ListQueue } from "@/shared/ui/list";
+import { ListQueue } from "@/shared/ui/list/list-queue";
 // Not the `@/shared/ui/list` barrel: a queue never loads `ListTable` and its table chunk.
 import { ListToolbar } from "@/shared/ui/list/list-toolbar";
 import { PendingRegion } from "@/shared/ui/pending-region";
