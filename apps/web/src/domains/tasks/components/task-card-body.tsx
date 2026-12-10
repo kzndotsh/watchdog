@@ -29,7 +29,7 @@ export function TaskCardBody({ task, entity, isOverdue }: TaskCardBodyProps) {
   return (
     <div className="flex min-w-0 flex-col">
       {entity && entityLabel ? (
-        <div className="bg-surface flex h-6 min-w-0 items-center gap-1 px-2.5 pr-7">
+        <div className="bg-surface px-inset flex h-6 min-w-0 items-center gap-1 pr-7">
           <span
             className="text-muted-foreground inline-flex min-w-0 items-center gap-1 text-xs"
             title={entityLabel}
@@ -41,7 +41,7 @@ export function TaskCardBody({ task, entity, isOverdue }: TaskCardBodyProps) {
       ) : null}
 
       {/* Padding lives on the wrapper: line-clamp hides overflow inside its own padding box, so padding on the clamped element lets the third line peek out. */}
-      <div className={cn("px-2.5 py-2", !entity && "pr-7")}>
+      <div className={cn("px-inset py-2", !entity && "pr-7")}>
         <div
           title={task.title}
           className={cn(
@@ -55,7 +55,7 @@ export function TaskCardBody({ task, entity, isOverdue }: TaskCardBodyProps) {
       </div>
 
       {hasFooter ? (
-        <div className="border-border flex h-6 min-w-0 items-center gap-2 border-t px-2.5">
+        <div className="border-border px-inset flex h-6 min-w-0 items-center gap-2 border-t">
           {task.priority ? (
             <Eyebrow
               tone="inherit"

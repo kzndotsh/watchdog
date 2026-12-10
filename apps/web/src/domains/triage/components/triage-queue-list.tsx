@@ -109,7 +109,7 @@ function RunGroup({
           aria-label={`${label}: ${proposalsLabel(run.proposalCount)}, ${run.pendingCount} pending`}
         >
           <ChevronDownIcon
-            className="text-muted-foreground mt-0.5 size-3.5 shrink-0 transition-transform group-aria-expanded/row-trigger:rotate-180"
+            className="text-muted-foreground mt-0.5 -ml-0.5 size-3.5 shrink-0 transition-transform group-aria-expanded/row-trigger:rotate-180"
             aria-hidden
           />
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -137,7 +137,7 @@ function RunGroup({
               />
             ))}
             {notShown > 0 ? (
-              <li className="text-muted-foreground px-3 py-2 text-xs">
+              <li className="text-muted-foreground px-inset py-2 text-xs">
                 {notShown} more from this run not in this view (another status,
                 or not loaded yet)
               </li>

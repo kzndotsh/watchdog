@@ -163,7 +163,7 @@ export function TaskBoardColumn({
       <ScrollArea className="min-h-0 flex-1">
         <div
           ref={setNodeRef}
-          className="flex min-h-[8rem] flex-col gap-1.5 p-1.5"
+          className="px-inset flex min-h-[8rem] flex-col gap-1.5 py-1.5"
         >
           {list ? list.body(cards) : cards}
 

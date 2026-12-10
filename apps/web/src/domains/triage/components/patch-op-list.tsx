@@ -137,7 +137,7 @@ function PatchOpRow({
   return (
     <div
       className={cn(
-        "border-border flex flex-col gap-1.5 border-b px-2.5 py-2 last:border-b-0",
+        "border-border px-inset flex flex-col gap-1.5 border-b py-2 last:border-b-0",
         isSkipped && "opacity-60"
       )}
     >
