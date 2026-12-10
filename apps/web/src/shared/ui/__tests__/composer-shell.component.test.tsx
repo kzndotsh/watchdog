@@ -6,7 +6,7 @@ import { ComposerShell } from "@/shared/ui/composer-shell";
 describe("ComposerShell", () => {
   it("renders children with default density styling", () => {
     render(<ComposerShell>Composer body</ComposerShell>);
-    expect(screen.getByText("Composer body")).toHaveClass("bg-muted/30");
+    expect(screen.getByText("Composer body")).toHaveClass("bg-surface");
   });
 
   it("supports dense density and custom element type", () => {
