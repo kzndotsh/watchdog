@@ -1,20 +1,24 @@
 .dark {
   color-scheme: dark;
 
-  /* Copied from apps/web/src/styles/wd-dark.css (core semantic roles only). */
-  --background: oklch(0.19 0.012 250);
-  --foreground: oklch(0.96 0.01 250);
-  /* App card === canvas; marketing panels use the app popover surface. */
-  --card: oklch(0.23 0.012 250);
-  --card-foreground: oklch(0.96 0.01 250);
-  --primary: oklch(0.72 0.12 220);
-  --primary-foreground: oklch(0.18 0.02 250);
-  --secondary: oklch(0.26 0.014 250);
-  --secondary-foreground: oklch(0.96 0.01 250);
-  --muted: oklch(0.26 0.014 250);
-  --muted-foreground: oklch(0.68 0.02 250);
-  --accent: oklch(0.26 0.014 250);
-  --accent-foreground: oklch(0.96 0.01 250);
-  --border: color-mix(in oklab, oklch(0.96 0.01 250 / 8%) 50%, transparent);
-  --ring: oklch(0.68 0.11 220);
+  /*
+    Copied from the app's Carbon palette (apps/web/src/styles/wd-dark.css primitives through the
+    roles in wd-tokens.css): neutral greys with no hue, a neutral solid as the primary action, and
+    blue only for the focus ring. Core roles only.
+  */
+  --background: oklch(0.185 0 0);
+  --foreground: oklch(0.95 0 0);
+  /* Marketing panels sit on the app's surface step. */
+  --card: oklch(0.21 0 0);
+  --card-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.95 0 0);
+  --primary-foreground: oklch(0.185 0 0);
+  --secondary: oklch(1 0 0 / 5%);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(1 0 0 / 5%);
+  --muted-foreground: oklch(0.77 0 0);
+  --accent: oklch(1 0 0 / 5%);
+  --accent-foreground: oklch(0.95 0 0);
+  --border: oklch(0.275 0 0);
+  --ring: oklch(0.7 0.13 258);
 }
