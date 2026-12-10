@@ -13,6 +13,7 @@
   --wd-gray-9: oklch(0.77 0 0);
   --wd-gray-10: oklch(0.95 0 0);
   --wd-chrome: oklch(0.185 0 0);
+  --wd-field-edge: oklch(0.54 0 0);
   --wd-overlay-1: oklch(1 0 0 / 5%);
   --wd-overlay-2: oklch(1 0 0 / 8%);
   --wd-overlay-3: oklch(1 0 0 / 11%);

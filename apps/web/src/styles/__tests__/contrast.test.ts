@@ -34,10 +34,21 @@ const TEXT_PAIRS: readonly (readonly [string, readonly string[]])[] = [
   ["--signal-foreground", ["--signal"]],
 ];
 
+/** WCAG 1.4.11: an edge that alone identifies a control, on each surface a field sits on. */
+const AA_NON_TEXT = 3;
+const FIELD_SURFACES = ["--canvas", "--surface", "--raised", "--chrome"];
+
 const THEMES: readonly Theme[] = ["light", "dark"];
 
 describe("token contrast", () => {
   for (const theme of THEMES) {
+    for (const surface of FIELD_SURFACES) {
+      it(`${theme}: --field-edge on ${surface} meets WCAG non-text contrast (3:1)`, () => {
+        expect(
+          tokenContrast("--field-edge", [surface], theme)
+        ).toBeGreaterThanOrEqual(AA_NON_TEXT);
+      });
+    }
     for (const [fg, layers] of TEXT_PAIRS) {
       it(`${theme}: ${fg} on ${layers.join(" + ")} meets WCAG AA (4.5:1)`, () => {
         expect(tokenContrast(fg, layers, theme)).toBeGreaterThanOrEqual(
