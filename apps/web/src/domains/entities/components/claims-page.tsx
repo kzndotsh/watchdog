@@ -145,7 +145,7 @@ type ClaimRowProps = {
 function ClaimRow({ row, entity }: ClaimRowProps) {
   const evidenceCount = row.evidenceIds.length;
   return (
-    <li className="border-border flex items-start gap-3 border-b py-2.5 last:border-b-0">
+    <li className="border-border flex items-start gap-3 border-b px-3 py-2.5 last:border-b-0">
       <div className="min-w-0 flex-1">
         <p
           className={cn(
@@ -247,7 +247,7 @@ function ClaimsActive({ active, search, onSearchChange }: ClaimsActiveProps) {
         />
         <ListBody list={list} skeleton={null}>
           {(rows) => (
-            <ul className="flex flex-col">
+            <ul className="border-border flex flex-col rounded-lg border">
               {rows.map((row) => (
                 <ClaimRow
                   key={row.id}
