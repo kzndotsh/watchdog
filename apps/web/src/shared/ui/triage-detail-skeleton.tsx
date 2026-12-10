@@ -19,7 +19,7 @@ export function TriageDetailSkeleton({ className }: { className?: string }) {
         </DetailContextHeader>
       </header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
+      <div className="px-inset min-h-0 flex-1 overflow-y-auto py-3">
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
             <Skeleton className="h-3 w-24" />
