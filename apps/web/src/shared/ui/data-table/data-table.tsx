@@ -36,6 +36,12 @@ import { TABLE_BODY_SKELETON_ROW_COUNT } from "@/shared/ui/skeletons";
 import { ColumnSortContext } from "./column-sort-context";
 import type { ServerTableFeatures } from "./server-table-features";
 
+/**
+ * A table is a box on the page's inset line, so its first and last cells pad by the inset:
+ * cell text starts where a card's label and a boxed list row's text do.
+ */
+const EDGE_CELL_CLASS = "first:pl-inset last:pr-inset";
+
 /** The table `DataTable` renders: server mode (`useListTable`, a declared list). */
 export type DataTableTable<TData extends RowData> = ReactTable<
   ServerTableFeatures,
@@ -107,7 +113,10 @@ function cellsOf(
   cells: readonly { readonly id: string; readonly content: ReactNode }[]
 ): ReactNode {
   return cells.map((cell) => (
-    <TableCell key={cell.id} className="min-w-0 overflow-hidden">
+    <TableCell
+      key={cell.id}
+      className={cn("min-w-0 overflow-hidden", EDGE_CELL_CLASS)}
+    >
       {cell.content}
     </TableCell>
   ));
@@ -223,7 +232,10 @@ function renderTableBodyRows<TData extends RowData>({
     return Array.from({ length: skeletonRows }).map((_, rowIndex) => (
       <TableRow key={`skeleton-${rowIndex}`} className="hover:bg-transparent">
         {leafColumns.map((col, colIndex) => (
-          <TableCell key={col.id} className="overflow-hidden">
+          <TableCell
+            key={col.id}
+            className={cn("overflow-hidden", EDGE_CELL_CLASS)}
+          >
             <Skeleton
               className={cn(
                 "h-2.5",
@@ -250,7 +262,10 @@ function renderTableBodyRows<TData extends RowData>({
             data-slot="data-table-expanded-row"
             className="hover:bg-transparent"
           >
-            <TableCell colSpan={leafColumns.length} className="bg-surface">
+            <TableCell
+              colSpan={leafColumns.length}
+              className={cn("bg-surface", EDGE_CELL_CLASS)}
+            >
               {renderExpanded(row.original)}
             </TableCell>
           </TableRow>
@@ -351,7 +366,7 @@ export function DataTable<TData extends RowData>({
               {headerRow.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  className="min-w-0 overflow-hidden"
+                  className={cn("min-w-0 overflow-hidden", EDGE_CELL_CLASS)}
                   aria-sort={header.ariaSort}
                 >
                   <ColumnSortContext value={header.sorted}>
