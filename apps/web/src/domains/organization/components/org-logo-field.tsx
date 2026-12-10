@@ -82,7 +82,7 @@ export function OrgLogoField({
               orgInitials(name || "Organization")
             )}
           </span>
-          <span className="bg-background/80 text-foreground absolute inset-0 flex items-center justify-center rounded-full opacity-0 transition-opacity group-hover:opacity-100">
+          <span className="bg-scrim text-foreground absolute inset-0 flex items-center justify-center rounded-full opacity-0 transition-opacity group-hover:opacity-100">
             <Camera className="size-5" />
           </span>
         </button>

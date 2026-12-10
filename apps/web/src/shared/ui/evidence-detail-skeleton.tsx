@@ -36,7 +36,7 @@ export function JobDetailSkeleton({ className }: { className?: string }) {
       <header className="flex shrink-0 flex-col">
         <DetailContextHeader>
           <Skeleton className="inline-block h-3 w-24 rounded-sm align-middle" />
-          <span aria-hidden className="text-muted-foreground/60 shrink-0">
+          <span aria-hidden className="text-fg-tertiary shrink-0">
             →
           </span>
           <Skeleton className="inline-block h-3 w-28 rounded-sm align-middle" />
@@ -74,7 +74,7 @@ export function JobDetailSkeleton({ className }: { className?: string }) {
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
-        <div className="bg-muted/30 flex flex-col gap-2 rounded-md px-3 py-3">
+        <div className="bg-surface flex flex-col gap-2 rounded-md px-3 py-3">
           <Skeleton className="h-3 w-3/5 rounded-sm" />
           <Skeleton className="h-3 w-2/5 rounded-sm" />
           <Skeleton className="h-3 w-1/2 rounded-sm" />

@@ -8,8 +8,8 @@ export type ChipSize = "sm" | "md";
 
 /** Shared dense chip chrome (matches IdChip height/radius; sans label). */
 export const CHIP_SIZE_CLASS: Record<ChipSize, string> = {
-  sm: "h-5 gap-0.5 rounded-md border border-border/60 px-1.5 py-0 text-2xs font-normal leading-none",
-  md: "h-5 gap-1 rounded-md border border-border/60 px-1.5 py-0 text-2xs font-normal leading-none",
+  sm: "h-5 gap-0.5 rounded-md border border-line-subtle px-1.5 py-0 text-2xs font-normal leading-none",
+  md: "h-5 gap-1 rounded-md border border-line-subtle px-1.5 py-0 text-2xs font-normal leading-none",
 };
 
 export type ChipTone = {
@@ -45,7 +45,7 @@ export function Chip({
       variant="outline"
       className={cn(
         CHIP_SIZE_CLASS[size],
-        tone ? tone[contrast] : "text-foreground/80 bg-transparent",
+        tone ? tone[contrast] : "text-fg-secondary bg-transparent",
         className
       )}
       {...props}

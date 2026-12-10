@@ -18,7 +18,7 @@ export function CollapsibleRowTrigger(
     <CollapsibleTrigger
       nativeButton={false}
       render={<div />}
-      className="group/row-trigger hover:bg-muted/40 focus-visible:ring-ring/50 flex w-full items-start gap-2 px-3 py-2.5 text-left outline-none focus-visible:ring-2"
+      className="group/row-trigger hover:bg-hover focus-visible:ring-ring/50 flex w-full items-start gap-2 px-3 py-2.5 text-left outline-none focus-visible:ring-2"
       {...props}
     />
   );

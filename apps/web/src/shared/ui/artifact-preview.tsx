@@ -109,7 +109,7 @@ export function ArtifactPreview({
       <CollapsibleTrigger
         nativeButton={false}
         render={<div />}
-        className="group/artifact-trigger hover:bg-muted/40 focus-visible:ring-ring/50 flex w-full items-center gap-2 border-b px-3 py-2 text-left outline-none focus-visible:ring-2"
+        className="group/artifact-trigger hover:bg-hover focus-visible:ring-ring/50 flex w-full items-center gap-2 border-b px-3 py-2 text-left outline-none focus-visible:ring-2"
       >
         <ChevronDownIcon
           className="text-muted-foreground size-3.5 shrink-0 transition-transform group-aria-expanded/artifact-trigger:rotate-180"
@@ -145,7 +145,7 @@ export function ArtifactPreview({
           </div>
         ) : null}
 
-        <div className="bg-muted/40 rounded-b-md p-3">
+        <div className="rounded-b-md p-3">
           <ArtifactPreviewBodyView body={body} />
         </div>
       </CollapsibleContent>

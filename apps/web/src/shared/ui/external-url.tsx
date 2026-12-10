@@ -16,7 +16,7 @@ export function ExternalUrl({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "text-primary flex items-center gap-1 text-xs break-all hover:underline",
+        "text-link flex items-center gap-1 text-xs break-all hover:underline",
         className
       )}
     >

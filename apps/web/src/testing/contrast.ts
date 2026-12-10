@@ -8,7 +8,8 @@ export type Theme = "light" | "dark";
 
 const STYLES_DIR = path.resolve(import.meta.dirname, "../styles");
 
-const OKLCH = /^oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)$/;
+const OKLCH =
+  /^oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*(?:\/\s*([\d.]+)%\s*)?\)$/;
 const VAR = /^var\((--[\w-]+)\)$/;
 
 type Rgb = readonly [number, number, number];
@@ -39,18 +40,56 @@ function luminance([r, g, b]: Rgb): number {
   return 0.2126 * decode(r) + 0.7152 * decode(g) + 0.0722 * decode(b);
 }
 
-function parseOklch(value: string): Rgb {
+type Paint = { readonly rgb: Rgb; readonly alpha: number };
+
+function parseOklch(value: string): Paint {
   const m = OKLCH.exec(value.trim());
   if (!m) {
-    throw new Error(`Not an opaque oklch() colour: ${value}`);
+    throw new Error(`Not an oklch() colour: ${value}`);
   }
-  return oklchToSrgb(Number(m[1]), Number(m[2]), Number(m[3]));
+  return {
+    rgb: oklchToSrgb(Number(m[1]), Number(m[2]), Number(m[3])),
+    alpha: m[4] === undefined ? 1 : Number(m[4]) / 100,
+  };
 }
 
-/** WCAG contrast ratio between two `oklch(L C H)` strings. */
-export function contrastRatio(foreground: string, background: string): number {
-  const x = luminance(parseOklch(foreground));
-  const y = luminance(parseOklch(background));
+/** Layers painted bottom to top, as the browser blends them (gamma-encoded sRGB). */
+function composite(layers: readonly string[]): Rgb {
+  let out: Rgb | null = null;
+  for (const layer of layers) {
+    const { rgb, alpha } = parseOklch(layer);
+    const under: Rgb | null = out;
+    if (under === null) {
+      if (alpha !== 1) {
+        throw new Error(`The bottom layer must be opaque: ${layer}`);
+      }
+      out = rgb;
+    } else {
+      out = [
+        rgb[0] * alpha + under[0] * (1 - alpha),
+        rgb[1] * alpha + under[1] * (1 - alpha),
+        rgb[2] * alpha + under[2] * (1 - alpha),
+      ];
+    }
+  }
+  if (out === null) {
+    throw new Error("No layers to composite");
+  }
+  return out;
+}
+
+/**
+ * WCAG contrast ratio of an opaque `oklch()` foreground on a background given as
+ * `oklch()` layers, bottom first; a layer above the first may carry `/ N%` alpha.
+ */
+export function contrastRatio(
+  foreground: string,
+  background: string | readonly string[]
+): number {
+  const x = luminance(composite([foreground]));
+  const y = luminance(
+    composite(typeof background === "string" ? [background] : background)
+  );
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
@@ -62,7 +101,9 @@ function declarations(file: string, selector: string): Map<string, string> {
   }
   const body = css.slice(start, css.indexOf("\n}", start));
   const map = new Map<string, string>();
-  for (const m of body.matchAll(/^\s*(--[\w-]+):\s*(.+?);\s*$/gm)) {
+  for (const m of body.matchAll(
+    /^\s*(--[\w-]+):\s*(.+?);\s*(?:\/\*.*\*\/)?\s*$/gm
+  )) {
     map.set(m[1], m[2]);
   }
   return map;
@@ -90,14 +131,14 @@ export function resolveToken(name: string, theme: Theme): string {
   throw new Error(`${name} did not resolve to a colour`);
 }
 
-/** Contrast of one token on another in a theme, read from the CSS. */
+/** Contrast of a text token on its background layers (bottom first) in a theme, read from the CSS. */
 export function tokenContrast(
   foreground: string,
-  background: string,
+  background: readonly string[],
   theme: Theme
 ): number {
   return contrastRatio(
     resolveToken(foreground, theme),
-    resolveToken(background, theme)
+    background.map((layer) => resolveToken(layer, theme))
   );
 }

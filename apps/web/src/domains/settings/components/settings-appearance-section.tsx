@@ -55,7 +55,7 @@ export function SettingsAppearanceSection() {
                 <Label
                   key={option.value}
                   // oxlint-disable-next-line shadcn/no-restyle -- radio card: the label is the whole hit target, so it owns border, hover and checked chrome
-                  className="border-input hover:bg-muted/60 has-[[data-checked]]:border-primary has-[[data-checked]]:bg-muted/80 flex cursor-pointer items-center gap-3 rounded-md border px-3 py-2.5 text-sm"
+                  className="border-input hover:bg-hover has-[[data-checked]]:border-primary has-[[data-checked]]:bg-selected flex cursor-pointer items-center gap-3 rounded-md border px-3 py-2.5 text-sm"
                 >
                   <RadioGroupItem value={option.value} />
                   <Icon className="size-4 shrink-0" aria-hidden />

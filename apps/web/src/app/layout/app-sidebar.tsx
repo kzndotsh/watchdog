@@ -181,7 +181,7 @@ function NavGroupSection({ group, pathname, caseSlug }: NavGroupSectionProps) {
       <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
       <SidebarGroupContent>
         {group.kind === "work" && !caseSlug ? (
-          <p className="text-sidebar-foreground/60 px-2 pb-1 text-xs group-data-[collapsible=icon]:hidden">
+          <p className="text-fg-secondary px-2 pb-1 text-xs group-data-[collapsible=icon]:hidden">
             {NO_CASE_REASON}
           </p>
         ) : null}
@@ -200,7 +200,7 @@ function NavGroupSection({ group, pathname, caseSlug }: NavGroupSectionProps) {
                       }
                       aria-description={caseSlug ? undefined : NO_CASE_REASON}
                       data-inactive={caseSlug ? undefined : ""}
-                      className="text-sidebar-foreground data-inactive:text-sidebar-foreground/50"
+                      className="data-inactive:text-fg-tertiary"
                       render={
                         caseSlug ? (
                           <Link
@@ -226,9 +226,6 @@ function NavGroupSection({ group, pathname, caseSlug }: NavGroupSectionProps) {
                     <SidebarMenuButton
                       isActive={pathActive(pathname, item.to)}
                       tooltip={item.label}
-                      // The base `a` rule colours links `text-primary`; nav rows take the sidebar's
-                      // own foreground, like the Library rail (active and hover still win).
-                      className="text-sidebar-foreground"
                       render={<Link to={item.to} />}
                     >
                       <Icon />

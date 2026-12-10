@@ -84,7 +84,7 @@ export function DestructiveConfirmDialog({
         <div className="flex flex-col gap-2.5 text-left">
           <AlertDialogTitle className="flex items-center gap-2">
             {media ? (
-              <span className="bg-destructive/10 text-destructive inline-flex size-8 shrink-0 items-center justify-center rounded-md *:size-4">
+              <span className="bg-negative-subtle text-destructive inline-flex size-8 shrink-0 items-center justify-center rounded-md *:size-4">
                 {media}
               </span>
             ) : null}
@@ -98,7 +98,7 @@ export function DestructiveConfirmDialog({
         </div>
 
         {irreversibility ? (
-          <p className="border-destructive/25 bg-destructive/5 text-destructive rounded-md border px-3 py-2 text-xs">
+          <p className="border-negative-line bg-negative-subtle text-status-failed-fg rounded-md border px-3 py-2 text-xs">
             {irreversibility}
           </p>
         ) : null}

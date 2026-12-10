@@ -24,7 +24,7 @@ export const LIBRARY_RAIL_NAV_CLASS =
 export const LIBRARY_RAIL_LIST_CLASS =
   "flex flex-row gap-1 overflow-x-auto lg:flex-col lg:gap-px lg:overflow-visible lg:px-2 lg:py-1";
 export const LIBRARY_RAIL_LABEL_CLASS =
-  "text-sidebar-foreground/70 hidden h-8 shrink-0 items-center rounded-md px-2 text-xs lg:flex";
+  "text-fg-secondary hidden h-8 shrink-0 items-center rounded-md px-2 text-xs lg:flex";
 export const LIBRARY_RAIL_ITEM_CLASS =
   "ring-sidebar-ring text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground flex h-8 shrink-0 items-center gap-2 rounded-md px-2 text-left text-xs whitespace-nowrap outline-hidden transition-colors focus-visible:ring-2 lg:w-full [&_svg]:size-4 [&_svg]:shrink-0";
 export const LIBRARY_RAIL_ITEM_SELECTED_CLASS =
@@ -36,7 +36,7 @@ export const LIBRARY_MAIN_CLASS =
 
 /** A Library banner (start from, keys). */
 export const LIBRARY_BANNER_CLASS =
-  "border-border bg-muted/20 flex flex-col gap-2 rounded-md border p-3 sm:flex-row sm:items-center sm:justify-between";
+  "border-border bg-surface flex flex-col gap-2 rounded-md border p-3 sm:flex-row sm:items-center sm:justify-between";
 
 /** A Library entry's page: frame, columns, and the hairline aside. */
 export const LIBRARY_ENTRY_PAGE_CLASS =
@@ -53,7 +53,7 @@ export const LIBRARY_ENTRY_COLUMNS_CLASS =
 export const LIBRARY_ENTRY_MAIN_CLASS =
   "flex min-w-0 flex-col gap-10 lg:col-start-1";
 export const LIBRARY_ENTRY_ASIDE_CLASS =
-  "border-border/60 flex flex-col gap-4 border-t pt-8 lg:sticky lg:top-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8";
+  "border-line-subtle flex flex-col gap-4 border-t pt-8 lg:sticky lg:top-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8";
 /** A hairline box in an entry page (the "How it works" flow, a stage's step). */
 export const LIBRARY_ENTRY_BOX_CLASS =
-  "border-border/60 flex min-w-0 flex-col gap-1.5 rounded-md border p-3 text-sm";
+  "border-line-subtle flex min-w-0 flex-col gap-1.5 rounded-md border p-3 text-sm";

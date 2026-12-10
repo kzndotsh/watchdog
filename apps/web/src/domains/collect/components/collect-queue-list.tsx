@@ -118,7 +118,7 @@ export function CollectQueueList({
                     {runOutcomeChip(row)}
                   </div>
                   {row.hint !== null && row.hint !== "" ? (
-                    <span className="text-foreground/70 truncate text-xs">
+                    <span className="text-fg-secondary truncate text-xs">
                       {row.hint}
                     </span>
                   ) : null}

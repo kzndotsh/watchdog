@@ -394,7 +394,7 @@ const ATOM_CATALOG: AtomEntry[] = [
         <div className="relative">
           <TimelineDot
             size="md"
-            className="bg-background border-muted-foreground/55 border-2"
+            className="bg-background border-line-strong border-2"
           />
           <span className="text-muted-foreground text-sm leading-normal">
             Open question (md)

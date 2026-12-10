@@ -7,7 +7,7 @@ import { Separator } from "#ui/components/separator";
 import { Skeleton } from "#ui/components/skeleton";
 import { DelayedSkeleton } from "@/auth/ui/delayed-skeleton";
 import { cn } from "@/lib/utils";
-import { ACCENT_CARD_SURFACE } from "@/shared/ui/form-section";
+import { CARD_SURFACE } from "@/shared/ui/form-section";
 
 import { ActiveSession } from "./active-session";
 
@@ -46,7 +46,7 @@ export function ActiveSessions({ className }: ActiveSessionsProps) {
         {localization.settings.activeSessions}
       </h2>
 
-      <Card className={cn(ACCENT_CARD_SURFACE, "gap-0 p-0 py-0", className)}>
+      <Card className={cn(CARD_SURFACE, "gap-0 p-0 py-0", className)}>
         <CardContent className="p-0">
           {isPending ? (
             <DelayedSkeleton>

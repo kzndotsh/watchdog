@@ -24,7 +24,7 @@ import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis"
 import { queryLoadError } from "@/shared/lib/query-load-error";
 import { isQueryPlaceholderData } from "@/shared/lib/query-placeholder";
 import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { ACCENT_CARD_SURFACE } from "@/shared/ui/form-section";
+import { CARD_SURFACE } from "@/shared/ui/form-section";
 import { LocalDateTime } from "@/shared/ui/local-date-time";
 import { PendingRegion } from "@/shared/ui/pending-region";
 import { Button } from "@/shared/ui/primitives/button";
@@ -111,9 +111,7 @@ function CredentialSlotGroup({
       <h3 className="text-muted-foreground text-xs tracking-wide uppercase">
         {title}
       </h3>
-      <div
-        className={cn("overflow-hidden rounded-lg ring-1", ACCENT_CARD_SURFACE)}
-      >
+      <div className={cn("overflow-hidden rounded-lg ring-1", CARD_SURFACE)}>
         <div>
           {slots.map((slot, index) => (
             <div key={slot.name}>
@@ -238,12 +236,7 @@ export function SettingsCredentialsForm() {
       ) : null}
 
       {slots.length === 0 ? (
-        <div
-          className={cn(
-            "overflow-hidden rounded-lg ring-1",
-            ACCENT_CARD_SURFACE
-          )}
-        >
+        <div className={cn("overflow-hidden rounded-lg ring-1", CARD_SURFACE)}>
           <div className="text-muted-foreground flex flex-col items-center gap-2 px-4 py-10 text-center text-sm">
             <KeyRoundIcon className="size-5" />
             No services to connect yet.

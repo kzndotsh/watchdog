@@ -116,8 +116,8 @@ function TierCards({ selected, counts, isError, onPick }: TierCardsProps) {
           className={cn(
             "flex flex-col gap-1 rounded-lg border px-3 py-2.5 text-left transition-colors",
             card === selected
-              ? "border-foreground/40"
-              : "border-border hover:border-foreground/20"
+              ? "border-line-strong"
+              : "border-border hover:border-line"
           )}
         >
           <span className="text-muted-foreground text-xs">

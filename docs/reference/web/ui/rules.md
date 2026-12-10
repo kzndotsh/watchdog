@@ -61,8 +61,8 @@ Enforcers: `oxlint` (incl. `@shadcn/lint`, config in `oxlint.config.ts`) (incl. 
 | Radius ladder sm / md / lg | `--radius-xl..4xl` capped in `styles/wd-theme.css` (by construction) |
 | Writing fields tint the border on focus, no outer ring | `styles/wd-overrides.css` (CSS) |
 | Nested cards, glow, icon-tile grids, bounce easing, mono-as-decoration, decorative side borders | `guidance` |
-| Flat surfaces (`--card` = `--background`); cyan is primary/state only; hover is muted | `guidance` |
-| Selection is an amber wash (`bg-signal/10`) | `guidance` |
+| Depth is a surface step (`canvas`, `surface`, `raised`), never a shadow or an opacity tint; hover is a neutral overlay | `guidance` |
+| Selection is the neutral `bg-selected` overlay; amber (`signal`) means "needs you" only | `guidance` |
 | Motion budgets (100ms rows, 180ms dialogs; no page-mount fades or stagger) | `guidance` |
 
 ## `@shadcn/lint`

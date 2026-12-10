@@ -36,7 +36,7 @@ function CollectQueueRowSkeleton({
           ) : null}
         </div>
         {shouldShowHint ? (
-          <span className="text-foreground/70 truncate text-xs">
+          <span className="text-fg-secondary truncate text-xs">
             <Skeleton className="inline-block h-3 w-28 max-w-[70%] align-middle" />
           </span>
         ) : null}

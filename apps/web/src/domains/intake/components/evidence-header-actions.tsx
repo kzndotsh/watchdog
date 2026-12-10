@@ -73,7 +73,7 @@ export function EvidenceHeaderActions({
             ? "LLM extract → Triage Proposal"
             : "Needs the Case to allow the AI model (owner or admin, in Case settings)."
         }
-        shouldWrapSpan={aiDisabled}
+        shouldWrapSpan
       >
         <Button
           type="button"

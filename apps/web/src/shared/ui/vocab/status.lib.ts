@@ -73,7 +73,7 @@ export const STATUS_TONES: Record<DisplayStatus, ChipTone> = {
     high: "bg-status-running text-primary-foreground",
   },
   blocked: {
-    low: "bg-warning/10 text-warning",
+    low: "bg-attention-subtle text-warning",
     high: "bg-warning text-warning-foreground",
   },
   succeeded: {

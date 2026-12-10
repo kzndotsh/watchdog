@@ -2,7 +2,7 @@ import type { GraphTransform } from "@/shared/ui/graph/graph-layout";
 import { GRAPH_CANVAS_MIN_ZOOM } from "@/shared/ui/graph/graph-layout";
 
 /** Shared graph canvas chrome. */
-export const GRAPH_CANVAS_BG_CLASS = "bg-muted/20!";
+export const GRAPH_CANVAS_BG_CLASS = "bg-surface!";
 export const GRAPH_CANVAS_DOT_GAP = 16;
 export const GRAPH_CANVAS_DOT_SIZE = 1;
 /** Peak dot contrast at comfortable zoom (color-mix %). */

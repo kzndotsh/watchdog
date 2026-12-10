@@ -33,7 +33,7 @@ export function LibraryStartFromBanner({
                 onPick(pick.value);
               }}
               className={cn(
-                "border-border text-muted-foreground hover:text-foreground hover:bg-muted/50 focus-visible:ring-ring/40 h-7 rounded-md border px-2.5 text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none",
+                "border-border text-muted-foreground hover:text-foreground hover:bg-hover focus-visible:ring-ring/40 h-7 rounded-md border px-2.5 text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none",
                 isSelected && "bg-muted text-foreground"
               )}
             >

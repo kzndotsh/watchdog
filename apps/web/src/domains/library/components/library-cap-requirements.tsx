@@ -28,7 +28,7 @@ export function LibraryCapRequirements({
       <Link
         to="/settings"
         search={{ tab: "credentials" }}
-        className="text-primary mt-1.5 block hover:underline"
+        className="text-link mt-1.5 block hover:underline"
       >
         Keys in Settings
       </Link>

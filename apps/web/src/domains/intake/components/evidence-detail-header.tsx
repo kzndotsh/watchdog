@@ -48,14 +48,14 @@ export function EvidenceDetailHeader({
   return (
     <header className="border-border flex shrink-0 flex-col">
       {isHidden ? (
-        <p className="text-muted-foreground border-border/60 bg-muted/20 border-b px-4 py-1.5 text-xs">
+        <p className="text-muted-foreground border-line-subtle bg-surface border-b px-4 py-1.5 text-xs">
           Soft-deleted from the active queue. Restore to Harvest, Extract, or
           Enrich again.
         </p>
       ) : null}
 
       <DetailContextHeader>
-        <span className="text-foreground/80 inline-flex min-w-0 items-center gap-1">
+        <span className="text-fg-secondary inline-flex min-w-0 items-center gap-1">
           <span className="text-muted-foreground shrink-0">Entity</span>
           <EvidenceEntityMeta
             attachedId={attachedId}
@@ -75,7 +75,7 @@ export function EvidenceDetailHeader({
                 variant="link"
                 size="inline"
                 // oxlint-disable-next-line shadcn/no-restyle -- inline text link inside a context line: muted ink; a one-off, not a Button treatment
-                className="text-foreground/80 text-xs font-normal underline-offset-2 hover:underline"
+                className="text-fg-secondary text-xs font-normal underline-offset-2 hover:underline"
                 onClick={() => {
                   onShowProducingRun?.(producingCap.id);
                 }}

@@ -1,7 +1,7 @@
 import { Separator } from "#ui/components/separator";
 import { Skeleton } from "#ui/components/skeleton";
 import { cn } from "@/lib/utils";
-import { ACCENT_CARD_SURFACE } from "@/shared/ui/form-section";
+import { CARD_SURFACE } from "@/shared/ui/form-section";
 import {
   SETTINGS_CREDENTIALS_SKELETON_CONNECTED_ROWS,
   SETTINGS_CREDENTIALS_SKELETON_DISCONNECTED_ROWS,
@@ -50,9 +50,7 @@ function CredentialGroupSkeleton({
       className="flex flex-col gap-2"
     >
       <Skeleton className={cn("h-3", titleWidthClass)} />
-      <div
-        className={cn("overflow-hidden rounded-lg ring-1", ACCENT_CARD_SURFACE)}
-      >
+      <div className={cn("overflow-hidden rounded-lg ring-1", CARD_SURFACE)}>
         {Array.from({ length: rows }, (_, index) => (
           // oxlint-disable-next-line react/no-array-index-key -- fixed-length bones, never reordered
           <div key={index}>

@@ -29,7 +29,7 @@ export function TaskCardBody({ task, entity, isOverdue }: TaskCardBodyProps) {
   return (
     <div className="flex min-w-0 flex-col">
       {entity && entityLabel ? (
-        <div className="bg-muted/40 flex h-6 min-w-0 items-center gap-1 px-2.5 pr-7">
+        <div className="bg-surface flex h-6 min-w-0 items-center gap-1 px-2.5 pr-7">
           <span
             className="text-muted-foreground inline-flex min-w-0 items-center gap-1 text-xs"
             title={entityLabel}

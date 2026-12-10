@@ -23,7 +23,7 @@ export function DossierOverviewSkeletonLayout() {
       </DossierSectionBlockSkeleton>
       <DossierSectionBlockSkeleton titleWidth="w-20">
         <div className="border-border overflow-hidden rounded-md border">
-          <div className="border-border bg-muted/30 flex h-8 items-center gap-2 border-b px-3">
+          <div className="border-border bg-surface flex h-8 items-center gap-2 border-b px-3">
             {TABLE_HEADER_CELLS.map(({ id, width }) => (
               <Skeleton key={id} className={cn("h-2.5 shrink-0", width)} />
             ))}

@@ -63,7 +63,7 @@ export function ActiveSession({ activeSession }: ActiveSessionProps) {
           </span>
 
           {isCurrentSession ? (
-            <span className="bg-primary/10 text-primary w-fit rounded-full px-2 py-0.5 text-xs">
+            <span className="bg-fill text-fg w-fit rounded-full px-2 py-0.5 text-xs">
               {localization.settings.currentSession}
             </span>
           ) : (

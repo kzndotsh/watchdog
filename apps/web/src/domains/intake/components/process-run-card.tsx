@@ -99,7 +99,7 @@ export function ProcessRunCard({
         <CollapsibleContent>
           <div className="border-border space-y-3 border-t px-3 py-3">
             {job.resultSummary !== null && job.resultSummary !== "" ? (
-              <div className="bg-muted/30 rounded-md border px-3 py-2">
+              <div className="bg-surface rounded-md border px-3 py-2">
                 <p className="text-muted-foreground text-xs">Summary</p>
                 <p className="mt-0.5 text-sm leading-relaxed">
                   {job.resultSummary}

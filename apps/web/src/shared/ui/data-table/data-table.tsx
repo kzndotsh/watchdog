@@ -151,11 +151,11 @@ function DataTableBodyRow<TData extends RowData>({
   const { cells } = row;
 
   const rowProps = {
-    // Selection is the amber wash (DESIGN.md), not the vendored muted fill.
+    // Selection is the neutral --selected overlay (DESIGN.md): amber means "needs you" only.
     "data-state": isSelected ? "selected" : undefined,
     "aria-selected": isSelected || undefined,
     className: cn(
-      "group data-[state=selected]:bg-signal/10 data-[state=selected]:hover:bg-signal/15",
+      "group data-[state=selected]:bg-selected data-[state=selected]:hover:bg-selected",
       onRowClick && "cursor-pointer"
     ),
     onPointerDown: onRowClick
@@ -250,7 +250,7 @@ function renderTableBodyRows<TData extends RowData>({
             data-slot="data-table-expanded-row"
             className="hover:bg-transparent"
           >
-            <TableCell colSpan={leafColumns.length} className="bg-muted/20">
+            <TableCell colSpan={leafColumns.length} className="bg-surface">
               {renderExpanded(row.original)}
             </TableCell>
           </TableRow>

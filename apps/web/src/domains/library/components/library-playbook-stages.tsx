@@ -91,7 +91,7 @@ export function LibraryPlaybookStages({
                     <Link
                       to="/library/caps/$capId"
                       params={{ capId: step.capId }}
-                      className="text-primary w-fit font-medium hover:underline"
+                      className="text-link w-fit font-medium hover:underline"
                     >
                       {step.title}
                     </Link>

@@ -50,7 +50,7 @@ function DropSlot({ task }: { task: TaskListItem }) {
   return (
     <div
       aria-hidden
-      className="border-primary/70 bg-primary/5 rounded-md border border-dashed"
+      className="border-ring bg-hover rounded-md border border-dashed"
     >
       <div className="invisible">
         <TaskCardPreview task={task} />
@@ -218,7 +218,7 @@ export function TaskBoardColumn({
           {!isComposing && onQuickCreate ? (
             <button
               type="button"
-              className="border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground hover:bg-muted/30 flex w-full items-center justify-center gap-1.5 rounded-md border border-dashed px-2 py-1.5 text-xs transition-colors"
+              className="border-border text-muted-foreground hover:border-line-strong hover:text-foreground hover:bg-hover flex w-full items-center justify-center gap-1.5 rounded-md border border-dashed px-2 py-1.5 text-xs transition-colors"
               disabled={isQuickCreateBusy}
               onClick={handleOpenComposer}
             >

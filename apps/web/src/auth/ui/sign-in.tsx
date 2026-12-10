@@ -284,7 +284,7 @@ export function SignIn({ className, allowSignup = false }: SignInProps) {
           {emailAndPassword?.enabled && emailAndPassword?.forgotPassword && (
             <Link
               href={`${basePaths.auth}/${viewPaths.auth.forgotPassword}`}
-              className="self-center text-sm underline-offset-4 hover:underline"
+              className="text-link self-center text-sm underline-offset-4 hover:underline"
             >
               {localization.auth.forgotPasswordLink}
             </Link>

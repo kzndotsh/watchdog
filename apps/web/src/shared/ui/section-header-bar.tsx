@@ -36,7 +36,7 @@ export function SectionHeaderBar({
         variant === "sticky" &&
           // top-10 = QueueHeader h-10 — day strips stick under the queue title.
           "border-border bg-sidebar sticky top-10 z-10 border-b px-3 py-1.5",
-        variant === "panel" && "border-border bg-muted/30 border-b px-3 py-1.5",
+        variant === "panel" && "border-border bg-surface border-b px-3 py-1.5",
         variant === "inline" && "flex-wrap items-baseline",
         className
       )}

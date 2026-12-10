@@ -315,7 +315,7 @@ function QuestionNote({
     <p
       className={cn(
         "text-muted-foreground mt-1.5 border-l-2 pl-2.5 text-xs leading-relaxed",
-        isResolved ? "border-border/40" : "border-border/60"
+        isResolved ? "border-line-subtle" : "border-line-subtle"
       )}
     >
       {isResolved ? `→ ${note}` : note}
@@ -347,7 +347,7 @@ function QuestionNode({
         size="md"
         className={cn(
           "bg-background border-2",
-          isResolved ? "border-border/40" : "border-muted-foreground/55"
+          isResolved ? "border-line-subtle" : "border-line-strong"
         )}
       />
       {children}
@@ -622,7 +622,7 @@ export function QuestionsSection({
     return (
       <>
         {open.length > 0 ? (
-          <TimelineSpine className="border-border/70 ml-2 pl-4">
+          <TimelineSpine className="border-line-subtle ml-2 pl-4">
             {open.map((row, i) => (
               <OpenQuestionRow
                 key={row.id}
@@ -658,7 +658,7 @@ export function QuestionsSection({
             </SectionLabel>
             <TimelineSpine
               isDashed={false}
-              className="border-border/30 ml-2 pl-4"
+              className="border-line-subtle ml-2 pl-4"
             >
               {resolved.map((row, i) => (
                 <ResolvedQuestionRow

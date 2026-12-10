@@ -29,7 +29,7 @@ function MissingKeys({ slots }: { slots: readonly string[] }) {
       <Link
         to="/settings"
         search={{ tab: "credentials" }}
-        className="text-primary inline-flex w-fit items-center gap-1 hover:underline"
+        className="text-link inline-flex w-fit items-center gap-1 hover:underline"
       >
         Add a key in Settings
         <ArrowRightIcon aria-hidden className="size-3.5" />

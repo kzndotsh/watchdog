@@ -11,10 +11,10 @@
     @apply bg-background text-foreground m-0 font-sans antialiased;
   }
 
-  /* Content links opt in with underline / hover:underline — don't force
-     underlines on every <a>, including Button render={<a />} shells. */
+  /* An anchor inherits its colour: navigation and data that happen to be links
+   stay neutral. A content link opts in with text-link (and hover:underline). */
   a {
-    @apply text-primary underline-offset-4;
+    @apply underline-offset-4;
   }
 
   .maplibregl-popup-content {
@@ -325,7 +325,7 @@ html [data-slot="switch"][data-checked] {
 }
 
 html [data-slot="switch-thumb"] {
-  background-color: var(--wd-neutral-50);
+  background-color: var(--wd-thumb);
   box-shadow: 0 1px 2px color-mix(in oklch, black 35%, transparent);
 }
 

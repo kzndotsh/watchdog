@@ -45,7 +45,7 @@ export function RichTextToolbar() {
       tabIndex={-1}
       aria-label="Formatting"
       className={cn(
-        "border-border bg-muted/30 flex flex-nowrap items-center gap-1 overflow-x-auto border-b px-1 py-1",
+        "border-border bg-surface flex flex-nowrap items-center gap-1 overflow-x-auto border-b px-1 py-1",
         RICH_TEXT_TOOLBAR_MIN_HEIGHT_CLASS
       )}
       onMouseDown={preventToolbarMouseDown}

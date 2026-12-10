@@ -80,7 +80,7 @@ function LinkedEvidenceSummary({
       {onEvidenceClick ? (
         <button
           type="button"
-          className="hover:bg-muted/40 focus-visible:ring-ring flex max-w-full min-w-0 flex-1 overflow-hidden rounded-sm focus-visible:ring-1 focus-visible:outline-none"
+          className="hover:bg-hover focus-visible:ring-ring flex max-w-full min-w-0 flex-1 overflow-hidden rounded-sm focus-visible:ring-1 focus-visible:outline-none"
           aria-label={`Preview evidence ${primary.label}`}
           onClick={(e) => {
             e.stopPropagation();

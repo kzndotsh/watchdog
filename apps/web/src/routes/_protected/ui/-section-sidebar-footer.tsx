@@ -59,7 +59,7 @@ function NavPlaceholder({ lines = 3 }: { lines?: number }) {
       {Array.from({ length: lines }, (_, i) => (
         <span
           key={i}
-          className="bg-muted-foreground/15 h-2 rounded-full"
+          className="bg-fill h-2 rounded-full"
           style={{ width: `${70 - i * 12}%` }}
         />
       ))}

@@ -35,7 +35,7 @@ function TriageBody({
               to="/cases/$caseSlug/triage"
               params={{ caseSlug }}
               search={{ ...TRIAGE_PENDING_SEARCH, proposalId: p.id }}
-              className="hover:bg-muted/40 flex items-start justify-between gap-3 px-3 py-2.5 text-sm transition-colors"
+              className="hover:bg-hover flex items-start justify-between gap-3 px-3 py-2.5 text-sm transition-colors"
             >
               <span className="min-w-0">
                 <span className="line-clamp-2">{title}</span>

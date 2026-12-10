@@ -291,7 +291,7 @@ function JsonNode({
       {/* children */}
       {open && (
         <>
-          <div role="group" className="border-border/40 border-l pl-4">
+          <div role="group" className="border-line-subtle border-l pl-4">
             {entries.map(({ key, val }, i) => (
               <JsonNode
                 key={key}
@@ -371,7 +371,7 @@ export function JsonView({
       aria-label="JSON"
       onKeyDown={handleKeyDown}
       className={cn(
-        "bg-muted/40 text-2xs overflow-auto rounded-md p-3 font-mono leading-relaxed",
+        "bg-surface text-2xs overflow-auto rounded-md p-3 font-mono leading-relaxed",
         className
       )}
     >

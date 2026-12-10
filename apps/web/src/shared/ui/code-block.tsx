@@ -105,7 +105,7 @@ export function CodeBlock({
   }, [code, mime, lang, shikiTheme]);
 
   const preClassName = cn(
-    "bg-muted/40 text-2xs overflow-auto rounded-md p-3 font-mono leading-relaxed break-words whitespace-pre-wrap",
+    "bg-surface text-2xs overflow-auto rounded-md p-3 font-mono leading-relaxed break-words whitespace-pre-wrap",
     className
   );
 

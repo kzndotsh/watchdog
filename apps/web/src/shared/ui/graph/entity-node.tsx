@@ -22,12 +22,8 @@ export function EntityNode({
 
   return (
     <div
-      className={cn(
-        ENTITY_NODE_SHELL_CLASS,
-        selected && "ring-ring ring-1",
-        data.isCenter && "border-foreground/25"
-      )}
-      style={{ borderColor: border }}
+      className={cn(ENTITY_NODE_SHELL_CLASS, selected && "ring-ring ring-1")}
+      style={{ borderColor: data.isCenter ? "var(--line-strong)" : border }}
     >
       <div className="flex items-start justify-between gap-1">
         <div className="min-w-0 flex-1">
