@@ -20,7 +20,7 @@ export type LibraryCapDetailProps = {
   entry: LibraryEntry;
 };
 
-const LINK_CLASS = "text-primary hover:underline";
+const LINK_CLASS = "text-link hover:underline";
 
 /**
  * A Cap's Library page: what it takes and returns, how it behaves, the Playbooks that run it,

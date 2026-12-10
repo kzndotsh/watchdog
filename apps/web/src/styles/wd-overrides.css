@@ -11,16 +11,10 @@
     @apply bg-background text-foreground m-0 font-sans antialiased;
   }
 
-  /* Content links opt in with underline / hover:underline — don't force
-     underlines on every <a>. A component shell rendered as a link
-     (Button render={<a />}, a sidebar nav row) carries data-slot and keeps
-     its component's colour instead of the link colour. */
+  /* An anchor inherits its colour: navigation and data that happen to be links
+   stay neutral. A content link opts in with text-link (and hover:underline). */
   a {
     @apply underline-offset-4;
-  }
-
-  a:not([data-slot]) {
-    @apply text-primary;
   }
 
   .maplibregl-popup-content {

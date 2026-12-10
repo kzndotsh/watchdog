@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 type QueueRowProps = {
   isSelected?: boolean;
-  /** Left state bar in the running hue (live jobs). Selection is the amber wash. */
+  /** Left state bar in the running hue (live jobs). Selection is the neutral `--selected` overlay. */
   isLive?: boolean;
   leading?: ReactNode;
   trailing?: ReactNode;
@@ -56,8 +56,7 @@ export function QueueRow({
       className={cn(
         "relative flex w-full min-w-0 cursor-pointer flex-nowrap items-start gap-2 px-3 py-1.5 text-left transition-colors duration-(--duration-fast)",
         "hover:bg-muted/40 focus-visible:bg-muted/50 focus-visible:outline-none",
-        isSelected &&
-          "bg-signal/10 hover:bg-signal/15 focus-visible:bg-signal/15",
+        isSelected && "bg-selected hover:bg-selected focus-visible:bg-selected",
         className
       )}
       onClick={handleActivate}

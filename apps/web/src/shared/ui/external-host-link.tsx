@@ -21,7 +21,7 @@ export function ExternalHostLink({ href, className }: ExternalHostLinkProps) {
       rel="noopener noreferrer"
       title={href}
       className={cn(
-        "text-primary inline-flex max-w-full items-center gap-1 hover:underline",
+        "text-link inline-flex max-w-full items-center gap-1 hover:underline",
         className
       )}
     >

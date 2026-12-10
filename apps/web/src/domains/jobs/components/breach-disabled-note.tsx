@@ -17,7 +17,7 @@ export function BreachDisabledNote() {
         href={BREACH_CAPS_DOCS_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-primary hover:underline"
+        className="text-link hover:underline"
       >
         Read what enabling means
       </a>

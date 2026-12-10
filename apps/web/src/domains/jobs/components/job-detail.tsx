@@ -273,7 +273,7 @@ function JobDetailHeader({ job, view, playbookRun }: JobDetailHeaderProps) {
             <Link
               to="/library/caps/$capId"
               params={{ capId: job.capabilityId }}
-              className="text-primary hover:underline"
+              className="text-link hover:underline"
             >
               About this Cap
             </Link>

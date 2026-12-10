@@ -43,7 +43,7 @@ export function LibraryPlaybookDetail({ entry }: LibraryPlaybookDetailProps) {
                     <Link
                       to="/library"
                       search={{ kind: [kind] }}
-                      className="text-primary hover:underline"
+                      className="text-link hover:underline"
                     >
                       {inputKindLabel(kind)}
                     </Link>

@@ -23,7 +23,7 @@
 ## Copy and design
 
 - Copy: `Couldn't` / `Can't` / `Failed to`, never `Unable to` or `Oops`; Title Case labels; `Verb + Noun` primaries. One failure gets one feedback layer; an irreversible action uses type-to-confirm; empty states use `EmptyState` intents ([`ux`](../../docs/explanation/ux.md)).
-- Taste: flat surfaces, no nested cards, glow, icon-tile grids or bounce easing; selection is an amber wash; the radius ladder is sm / md / lg ([`DESIGN.md`](../../DESIGN.md)). Edit the CSS in `src/styles/`, then `pnpm generate:design`.
+- Taste: flat surfaces, no nested cards, glow, icon-tile grids or bounce easing; selection is the neutral `bg-selected` overlay and amber means "needs you" only; new colour classes use the semantic roles (`fg-secondary`, `line`, `hover`), not opacity tints; the radius ladder is sm / md / lg ([`DESIGN.md`](../../DESIGN.md)). Edit the CSS in `src/styles/`, then `pnpm generate:design`.
 - An icon-only control has an accessible name; a clickable card is a real `<button>`; `Button` with `render={<Link/>}` sets `nativeButton={false}`.
 - Never a screen named `*Panel` or a component named `Entity`; chrome is Queue + Detail.
 - `PageHeader` is the only inset top chrome; Work URLs carry the Case slug, never a Case id.

@@ -12,7 +12,7 @@ export function ProviderAttribution({ attribution }: ProviderAttributionProps) {
         href={attribution.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-primary hover:underline"
+        className="text-link hover:underline"
       >
         {attribution.text}
       </a>

@@ -22,7 +22,7 @@ export function LibraryKindText({ chips }: LibraryKindTextProps) {
             <Link
               to="/library"
               search={{ kind: [chip.kind] }}
-              className="text-primary hover:underline"
+              className="text-link hover:underline"
             >
               {chip.label}
             </Link>
