@@ -14,13 +14,12 @@ import {
   type IdentifiersTableSearch,
 } from "@/domains/entities/hooks/use-identifiers-table";
 import type { CaseIdentifierRecord } from "@/domains/entities/identifiers/types";
-import { Page } from "@/shared/layout/page";
-import { PageHeader } from "@/shared/layout/page-header";
+import { ListScreen } from "@/shared/layout/list-screen";
 import { DataTableAddRow } from "@/shared/ui/data-table";
 import { LazyIdentifierComposerAppend } from "@/shared/ui/identifiers/identifier-composer-lazy";
 import { warmComposer } from "@/shared/ui/identifiers/identifier-composer-load";
 import { identifierRowActions } from "@/shared/ui/identifiers/identifier-row-actions";
-import { ListCount, ListTable, ListToolbar } from "@/shared/ui/list";
+import { ListTable, ListToolbar } from "@/shared/ui/list";
 import { Button } from "@/shared/ui/primitives/button";
 
 // The two dialogs open on a click, so they load then (the bulk one warmed on hover or focus).
@@ -109,46 +108,38 @@ function IdentifiersActive({
   );
 
   return (
-    <Page>
-      <PageHeader
-        count={
-          <ListCount
-            count={list.count}
-            noun={list.def.noun}
-            variant="compact"
-            isLive={false}
-          />
-        }
-        countOn="identifiers"
-      />
-
-      <FieldError>{submitError}</FieldError>
-
-      <ListToolbar
-        list={list}
-        display={display}
-        table={table}
-        sources={{ entityId: entitySource }}
-        actions={
-          <>
-            <Button
-              type="button"
-              size="lg"
-              variant="outline"
-              onPointerEnter={warmBulkAddDialog}
-              onFocus={warmBulkAddDialog}
-              onClick={() => {
-                setIsBulkOpen(true);
-              }}
-            >
-              <ListPlusIcon className="size-3.5" />
-              Bulk add
-            </Button>
-            {addButton}
-          </>
-        }
-      />
-
+    <ListScreen
+      count={list.count}
+      noun={list.def.noun}
+      countOn="identifiers"
+      toolbar={
+        <ListToolbar
+          list={list}
+          display={display}
+          table={table}
+          sources={{ entityId: entitySource }}
+          actions={
+            <>
+              <Button
+                type="button"
+                size="lg"
+                variant="outline"
+                onPointerEnter={warmBulkAddDialog}
+                onFocus={warmBulkAddDialog}
+                onClick={() => {
+                  setIsBulkOpen(true);
+                }}
+              >
+                <ListPlusIcon className="size-3.5" />
+                Bulk add
+              </Button>
+              {addButton}
+            </>
+          }
+        />
+      }
+      notices={<FieldError>{submitError}</FieldError>}
+    >
       <IdentifiersTableActionsProvider value={tableActions}>
         <ListTable
           list={list}
@@ -191,7 +182,7 @@ function IdentifiersActive({
           />
         </Suspense>
       )}
-    </Page>
+    </ListScreen>
   );
 }
 

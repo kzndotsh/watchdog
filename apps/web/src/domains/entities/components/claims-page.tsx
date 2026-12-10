@@ -16,13 +16,12 @@ import { cn } from "@/lib/utils";
 import { useList } from "@/shared/hooks/list/use-list";
 import { useListDisplay } from "@/shared/hooks/list/use-list-display";
 import { useRecordsByIds } from "@/shared/hooks/use-picker-source";
-import { Page } from "@/shared/layout/page";
-import { PageHeader } from "@/shared/layout/page-header";
+import { ListScreen } from "@/shared/layout/list-screen";
 import { Chip } from "@/shared/ui/chip";
 import type { EntityOption } from "@/shared/ui/entity-combobox";
 import { EntityMention } from "@/shared/ui/entity-mention";
 import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { ListBody, ListCount, ListToolbar } from "@/shared/ui/list";
+import { ListBody, ListToolbar } from "@/shared/ui/list";
 import {
   ClaimClassBadge,
   ConfidenceBadge,
@@ -214,56 +213,53 @@ function ClaimsActive({ active, search, onSearchChange }: ClaimsActiveProps) {
   );
 
   return (
-    <Page>
-      <PageHeader
-        count={
-          <ListCount
-            count={list.count}
-            noun={list.def.noun}
-            variant="compact"
-            isLive={false}
+    <ListScreen
+      count={list.count}
+      noun={list.def.noun}
+      countOn="claims"
+      lead={
+        <>
+          <TierCards
+            selected={cardOf(list.query)}
+            counts={counts.data}
+            isError={counts.isError}
+            onPick={(card) => {
+              onSearchChange(patchOf(card));
+            }}
           />
-        }
-        countOn="claims"
-      />
-      <div className="flex min-h-0 flex-1 flex-col gap-3 pt-3">
-        <TierCards
-          selected={cardOf(list.query)}
-          counts={counts.data}
-          isError={counts.isError}
-          onPick={(card) => {
-            onSearchChange(patchOf(card));
-          }}
-        />
-        <FetchErrorAlert
-          error={counts.isError ? "Couldn't load the Claim counts." : null}
-          onRetry={() => {
-            void counts.refetch();
-          }}
-        />
+          <FetchErrorAlert
+            error={counts.isError ? "Couldn't load the Claim counts." : null}
+            onRetry={() => {
+              void counts.refetch();
+            }}
+          />
+        </>
+      }
+      toolbar={
         <ListToolbar
           list={list}
           display={display}
           sources={{ entityId: entitySource }}
         />
-        <ListBody list={list} skeleton={null}>
-          {(rows) => (
-            // The list scrolls inside the page (keyboard included) so the footer never covers a row.
-            <ScrollArea className="min-h-0 flex-1">
-              <ul className="border-border flex flex-col rounded-lg border">
-                {rows.map((row) => (
-                  <ClaimRow
-                    key={row.id}
-                    row={row}
-                    entity={entities.get(row.entityId)}
-                  />
-                ))}
-              </ul>
-            </ScrollArea>
-          )}
-        </ListBody>
-      </div>
-    </Page>
+      }
+    >
+      <ListBody list={list} skeleton={null}>
+        {(rows) => (
+          // The list scrolls inside the page (keyboard included) so the footer never covers a row.
+          <ScrollArea className="min-h-0 flex-1">
+            <ul className="border-border flex flex-col rounded-lg border">
+              {rows.map((row) => (
+                <ClaimRow
+                  key={row.id}
+                  row={row}
+                  entity={entities.get(row.entityId)}
+                />
+              ))}
+            </ul>
+          </ScrollArea>
+        )}
+      </ListBody>
+    </ListScreen>
   );
 }
 
