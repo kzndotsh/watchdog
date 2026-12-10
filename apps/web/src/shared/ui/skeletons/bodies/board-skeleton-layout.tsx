@@ -22,7 +22,7 @@ function TaskBoardColumnSkeleton({
         </SectionLabel>
         <Skeleton className="size-5 shrink-0 rounded-md" />
       </header>
-      <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto p-1.5">
+      <div className="px-inset flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto py-1.5">
         {Array.from({ length: cards }).map((_, cardIndex) => (
           <TaskCardSkeleton
             key={cardIndex}

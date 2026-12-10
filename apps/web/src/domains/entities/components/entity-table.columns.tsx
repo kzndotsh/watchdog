@@ -132,6 +132,8 @@ function NameCell(ctx: CellContext<ServerTableFeatures, EntityListItem>) {
         variant="ghost"
         size="icon-xs"
         data-disclosure
+        // The chevron, not the button's box, sits on the column's text line under "Name".
+        className="-ml-2"
         aria-expanded={isExpanded}
         aria-label={`${isExpanded ? "Hide" : "Show"} identifiers of ${label}`}
         onPointerEnter={warmEntityIdentifiersPreview}

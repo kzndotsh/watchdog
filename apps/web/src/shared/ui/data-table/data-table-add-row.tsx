@@ -28,7 +28,7 @@ export function DataTableAddRow({
           type="button"
           variant="ghost"
           size="sm"
-          className="text-muted-foreground hover:text-foreground gap-1.5 text-xs"
+          className="text-muted-foreground hover:text-foreground -ml-3 gap-1.5 text-xs"
           onClick={onClick}
           onPointerEnter={onIntent}
           onFocus={onIntent}
