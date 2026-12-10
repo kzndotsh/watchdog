@@ -343,7 +343,7 @@ describe("EntityTable (the list standard)", () => {
     expect(await screen.findByText("Showing 2")).toBeInTheDocument();
   });
 
-  it("expands a row into its Entity's Identifiers grouped by type, read only when opened", async () => {
+  it("expands a row into its Entity's Identifiers, read only when opened", async () => {
     const user = userEvent.setup();
     const [first] = entities(2);
     if (first === undefined) throw new Error("no Entity");
@@ -355,14 +355,6 @@ describe("EntityTable (the list standard)", () => {
         value: `ops${n}@example.com`,
       })
     );
-    countIdentifierTypes.mockReset();
-    countIdentifierTypes.mockResolvedValue({
-      counts: [
-        { type: "domain", count: 40 },
-        { type: "email", count: 2 },
-      ],
-      isCapped: false,
-    });
     listIdentifiers.mockReset();
     listIdentifiers.mockImplementation(
       memoryListProcedure(emails, {
@@ -376,23 +368,15 @@ describe("EntityTable (the list standard)", () => {
     const expand = await screen.findByRole("button", {
       name: `Show identifiers of ${first.name}`,
     });
-    expect(countIdentifierTypes).not.toHaveBeenCalled();
+    expect(listIdentifiers).not.toHaveBeenCalled();
 
     await user.click(expand);
 
-    expect(
-      await screen.findByRole("button", { name: "Domain (40)" })
-    ).toHaveAttribute("aria-expanded", "false");
     expect(await screen.findByText("ops1@example.com")).toBeInTheDocument();
-    expect(countIdentifierTypes).toHaveBeenCalledWith({
-      caseId: ACTIVE.id,
-      entityId: first.id,
-    });
     expect(listIdentifiers).toHaveBeenCalledTimes(1);
     expect(listIdentifiers).toHaveBeenCalledWith({
       caseId: ACTIVE.id,
       entityId: first.id,
-      type: ["email"],
     });
 
     await user.click(
