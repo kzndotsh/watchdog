@@ -75,13 +75,14 @@ export function IdentifierTypeGroups({
               }
             >
               <CollapsibleRowTrigger
+                tone="quiet"
                 aria-label={`${IDENTIFIER_TYPE_LABELS[type]} (${count})`}
               >
                 <ChevronDownIcon
-                  className="text-muted-foreground mt-0.5 size-3.5 shrink-0 transition-transform group-aria-expanded/row-trigger:rotate-180"
+                  className="text-muted-foreground group-hover/row-trigger:text-foreground mt-0.5 size-3.5 shrink-0 transition-transform group-aria-expanded/row-trigger:rotate-180"
                   aria-hidden
                 />
-                <span className="text-foreground text-xs">
+                <span className="text-fg-secondary group-hover/row-trigger:text-foreground text-xs transition-colors">
                   {IDENTIFIER_TYPE_LABELS[type]}
                 </span>
                 <span className="text-muted-foreground text-xs tabular-nums">

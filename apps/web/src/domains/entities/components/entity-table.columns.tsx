@@ -131,6 +131,7 @@ function NameCell(ctx: CellContext<ServerTableFeatures, EntityListItem>) {
         type="button"
         variant="ghost"
         size="icon-xs"
+        data-disclosure
         aria-expanded={isExpanded}
         aria-label={`${isExpanded ? "Hide" : "Show"} identifiers of ${label}`}
         onPointerEnter={warmEntityIdentifiersPreview}

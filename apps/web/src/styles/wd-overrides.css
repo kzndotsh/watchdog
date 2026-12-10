@@ -374,3 +374,12 @@ html [data-slot="switch-thumb"] {
 [data-slot="sidebar-menu-button"] {
   border-radius: var(--radius-md);
 }
+
+/*
+  A disclosure chevron (a table row's expander) is not a menu trigger: the vendored Button
+  fills `aria-expanded` to show an open menu, which leaves a stuck square on an open row.
+  The chevron's rotation already says open, so the fill is hover only.
+*/
+[data-slot="button"][data-disclosure][aria-expanded="true"]:not(:hover) {
+  background-color: transparent;
+}
