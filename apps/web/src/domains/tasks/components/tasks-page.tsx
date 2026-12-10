@@ -96,7 +96,7 @@ function TasksActive({
 
   const newTask = (
     <Button
-      size="sm"
+      size="lg"
       onClick={() => {
         ws.openCreate("backlog");
       }}
