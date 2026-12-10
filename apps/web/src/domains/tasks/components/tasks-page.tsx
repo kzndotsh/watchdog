@@ -21,12 +21,10 @@ import { cn } from "@/lib/utils";
 import { useList } from "@/shared/hooks/list/use-list";
 import { useListDisplay } from "@/shared/hooks/list/use-list-display";
 import { usePaletteCommands } from "@/shared/hooks/use-palette-commands";
-import { Page } from "@/shared/layout/page";
-import { PageHeader } from "@/shared/layout/page-header";
+import { ListScreen } from "@/shared/layout/list-screen";
 import type { AppAction } from "@/shared/lib/app-action";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
 import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { ListCount } from "@/shared/ui/list/list-count";
 import { ListToolbar } from "@/shared/ui/list/list-toolbar";
 import { PendingRegion } from "@/shared/ui/pending-region";
 import { Button } from "@/shared/ui/primitives/button";
@@ -107,39 +105,36 @@ function TasksActive({
   );
 
   return (
-    <Page density="split">
-      <PageHeader
-        count={
-          <ListCount
-            count={ws.openCount}
-            noun={done.def.noun}
-            variant="compact"
-            isLive={false}
-          />
-        }
-        countOn="tasks"
-      />
-      <div className="flex flex-col gap-2">
+    <ListScreen
+      count={ws.openCount}
+      noun={done.def.noun}
+      countOn="tasks"
+      density="split"
+      toolbar={
         <ListToolbar
           list={done}
           display={display}
           sources={{ entityId: entitySource }}
           actions={newTask}
         />
-        {ws.isTruncated ? <TaskBoardNotice /> : null}
-        {ws.linkError === null ? null : (
-          <div className="flex flex-col items-start gap-2">
-            <FetchErrorAlert
-              error={ws.linkError}
-              onRetry={ws.handleRetryLink}
-            />
-            <Button size="sm" variant="outline" onClick={handleClearLink}>
-              Clear link
-            </Button>
-          </div>
-        )}
-      </div>
-
+      }
+      notices={
+        <>
+          {ws.isTruncated ? <TaskBoardNotice /> : null}
+          {ws.linkError === null ? null : (
+            <div className="flex flex-col items-start gap-2">
+              <FetchErrorAlert
+                error={ws.linkError}
+                onRetry={ws.handleRetryLink}
+              />
+              <Button size="sm" variant="outline" onClick={handleClearLink}>
+                Clear link
+              </Button>
+            </div>
+          )}
+        </>
+      }
+    >
       <PendingRegion
         isLoading={ws.pending}
         label="Loading board"
@@ -205,7 +200,7 @@ function TasksActive({
         onSubmit={ws.handleUpdate}
         onDelete={ws.handleDelete}
       />
-    </Page>
+    </ListScreen>
   );
 }
 

@@ -13,8 +13,7 @@ import {
 } from "@/domains/entities/hooks/use-entity-table";
 import { entityRowActions } from "@/domains/entities/lib/entity-row-actions";
 import type { EntityListItem } from "@/domains/entities/types";
-import { Page } from "@/shared/layout/page";
-import { PageHeader } from "@/shared/layout/page-header";
+import { ListScreen } from "@/shared/layout/list-screen";
 import {
   DataTableAddRow,
   DataTableComposerActions,
@@ -22,7 +21,7 @@ import {
   EditableSelectCell,
   TableComposerInput,
 } from "@/shared/ui/data-table";
-import { ListCount, ListTable, ListToolbar } from "@/shared/ui/list";
+import { ListTable, ListToolbar } from "@/shared/ui/list";
 import { Button } from "@/shared/ui/primitives/button";
 import { LoadingRegion, TableBodySkeletonLayout } from "@/shared/ui/skeletons";
 import { ENTITY_KIND_OPTIONS } from "@/shared/ui/vocab";
@@ -164,28 +163,20 @@ function EntityTableActive({
   );
 
   return (
-    <Page>
-      <PageHeader
-        count={
-          <ListCount
-            count={list.count}
-            noun={list.def.noun}
-            variant="compact"
-            isLive={false}
-          />
-        }
-        countOn="entities"
-      />
-
-      <FieldError>{submitError}</FieldError>
-
-      <ListToolbar
-        list={list}
-        display={display}
-        table={table}
-        actions={createButton}
-      />
-
+    <ListScreen
+      count={list.count}
+      noun={list.def.noun}
+      countOn="entities"
+      toolbar={
+        <ListToolbar
+          list={list}
+          display={display}
+          table={table}
+          actions={createButton}
+        />
+      }
+      notices={<FieldError>{submitError}</FieldError>}
+    >
       <EntityTableActionsProvider value={tableActions}>
         <ListTable
           list={list}
@@ -216,7 +207,7 @@ function EntityTableActive({
           />
         </Suspense>
       )}
-    </Page>
+    </ListScreen>
   );
 }
 
