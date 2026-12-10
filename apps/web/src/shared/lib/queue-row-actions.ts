@@ -30,9 +30,8 @@ export function queueRowCopyActions(input: {
       group: "target",
       run: () => {
         const url = new URL(window.location.href);
-        url.search = new URLSearchParams({
-          [input.param]: input.id,
-        }).toString();
+        // The rest of the search stays: a hidden Collect row only resolves with `hidden` set.
+        url.searchParams.set(input.param, input.id);
         url.hash = "";
         void copyText(url.toString(), COPY_TOASTS);
       },
