@@ -6,12 +6,15 @@
   --font-sans: "Geist Variable", sans-serif;
   /* Fontsource family name — must match @font-face from geist-mono/wght.css. */
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
-  /* Semantic roles (wd-tokens.css, tier 2). New component code uses these. */
+  /* Semantic roles (wd-tokens.css, tier 2). New component code uses these.
+     The solid, focus and status roles are not repeated here: they are reached through
+     primary, ring, signal, success, destructive and the status-* tokens below. */
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-raised: var(--raised);
   --color-field: var(--field);
   --color-fill: var(--fill);
+  --color-fill-hover: var(--fill-hover);
   --color-line-subtle: var(--line-subtle);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);

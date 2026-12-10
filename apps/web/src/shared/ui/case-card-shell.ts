@@ -5,8 +5,9 @@ export const CASE_CARD_MIN_HEIGHT_CLASS = "min-h-36";
 export const CASE_CARD_SHELL_CLASS =
   "border-border text-foreground rounded-md border transition-colors hover:bg-hover";
 
-/** Active case emphasis — primary border, light selected fill. */
-export const CASE_CARD_ACTIVE_CLASS = "border-line-strong bg-selected";
+/** Active case emphasis — strong neutral border, neutral selected fill (kept on hover). */
+export const CASE_CARD_ACTIVE_CLASS =
+  "border-line-strong bg-selected hover:bg-selected";
 
 /** Dashed create slot — matches task board add-card CTA. */
 export const CASE_CREATE_SHELL_CLASS =

@@ -55,8 +55,8 @@ export function QueueRow({
       data-live={isLive || undefined}
       className={cn(
         "relative flex w-full min-w-0 cursor-pointer flex-nowrap items-start gap-2 px-3 py-1.5 text-left transition-colors duration-(--duration-fast)",
-        "hover:bg-hover focus-visible:bg-hover focus-visible:outline-none",
-        isSelected && "bg-selected hover:bg-selected focus-visible:bg-selected",
+        "hover:bg-hover focus-visible:ring-ring/50 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset",
+        isSelected && "bg-selected hover:bg-selected",
         className
       )}
       onClick={handleActivate}

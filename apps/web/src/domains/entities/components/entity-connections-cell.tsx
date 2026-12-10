@@ -402,8 +402,8 @@ export function EntityConnectionsCell({
                     key={peer.id}
                     type="button"
                     className={cn(
-                      "hover:bg-hover flex min-w-0 items-baseline gap-1.5 rounded-sm px-1 py-0.5 text-left text-xs",
-                      selected && "bg-selected"
+                      "flex min-w-0 items-baseline gap-1.5 rounded-sm px-1 py-0.5 text-left text-xs",
+                      selected ? "bg-selected" : "hover:bg-hover"
                     )}
                     disabled={busy}
                     onClick={() => {

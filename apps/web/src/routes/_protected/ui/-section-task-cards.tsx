@@ -372,7 +372,7 @@ function CardHeaderOnly({ sample }: { sample: Sample }) {
   );
 }
 
-/* I. Two tones: the tinted header is darker than the body, and the footer shares the body's tone,
+/* I. Two tones: the header sits on the `surface` step, one tone off the body, and the footer shares the body's tone,
  * separated by a rule only. Reads as a "tab" on top instead of a sandwich. */
 function CardTab({ sample }: { sample: Sample }) {
   return (

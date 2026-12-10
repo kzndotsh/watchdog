@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 
 type FormSectionTone = "default" | "error" | "warning";
 
-/** Fieldset / list card surface — steel-cyan wash (Settings, Cases, …). */
-export const ACCENT_CARD_SURFACE = "bg-surface ring-line";
+/** Fieldset / list card surface — a neutral surface step with a control-edge ring (Settings, Cases, …). */
+export const CARD_SURFACE = "bg-surface ring-line";
 
 type FormSectionProps = {
   /** Omit when the surrounding page already shows this section's heading. */
@@ -53,7 +53,7 @@ export function FormSection({
 
       <Card
         className={cn(
-          ACCENT_CARD_SURFACE,
+          CARD_SURFACE,
           tone === "error" && "bg-negative-subtle ring-negative-line",
           tone === "warning" && "bg-attention-subtle ring-attention-line"
         )}

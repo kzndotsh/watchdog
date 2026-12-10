@@ -8,7 +8,7 @@ import { authClient } from "@/auth/client";
 import { apiKeyPlugin } from "@/auth/plugins/api-key";
 import { DelayedSkeleton } from "@/auth/ui/delayed-skeleton";
 import { cn } from "@/lib/utils";
-import { ACCENT_CARD_SURFACE } from "@/shared/ui/form-section";
+import { CARD_SURFACE } from "@/shared/ui/form-section";
 import { Button } from "@/shared/ui/primitives/button";
 
 import { ApiKey } from "./api-key";
@@ -69,7 +69,7 @@ export function ApiKeys({
         )}
       </div>
 
-      <Card className={cn(ACCENT_CARD_SURFACE, "gap-0 p-0 py-0")}>
+      <Card className={cn(CARD_SURFACE, "gap-0 p-0 py-0")}>
         <CardContent className="p-0">
           {isPending ? (
             <DelayedSkeleton>

@@ -77,7 +77,7 @@ export function IdChip({
     !isFull && (size === "sm" ? "h-5" : "h-6"),
     interactive ? "pr-1" : "pr-1.5",
     interactive &&
-      "hover:bg-muted focus-visible:ring-ring/50 text-left transition-colors outline-none focus-visible:ring-2",
+      "hover:bg-fill-hover focus-visible:ring-ring/50 text-left transition-colors outline-none focus-visible:ring-2",
     className
   );
 

@@ -17,7 +17,7 @@ export function FileDropZone({ disabled, onFiles }: FileDropZoneProps) {
     <div
       className={cn(
         "border-border flex flex-col items-center justify-center gap-2 rounded-md border border-dashed px-4 py-6 text-center transition-colors",
-        isDragOver && "border-line-strong bg-hover",
+        isDragOver && "border-ring bg-hover",
         disabled && "pointer-events-none opacity-50"
       )}
       onDragEnter={(e) => {

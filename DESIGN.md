@@ -18,7 +18,7 @@ colors:
   success: "oklch(0.76 0.14 155)"
   destructive: "oklch(0.72 0.17 22)"
   # Light theme: apps/web/src/styles/wd-tokens.css
-  light-background: "oklch(0.985 0 0)"
+  light-background: "oklch(1 0 0)"
   light-foreground: "oklch(0.2 0 0)"
   light-muted: "oklch(0.94 0 0)"
   light-muted-foreground: "oklch(0.45 0 0)"
@@ -26,8 +26,8 @@ colors:
   light-primary: "oklch(0.2 0 0)"
   light-on-primary: "oklch(0.985 0 0)"
   light-ring: "oklch(0.58 0.16 258)"
-  light-signal: "oklch(0.5 0.105 78)"
-  light-success: "oklch(0.52 0.13 155)"
+  light-signal: "oklch(0.48 0.098 78)"
+  light-success: "oklch(0.52 0.125 155)"
   light-destructive: "oklch(0.55 0.2 22)"
 typography:
   # Tailwind's text-*, font-*, leading-* and tracking-* scale (tailwindcss/theme.css); text-2xs and the families (--font-sans / --font-mono) from wd-theme.css. Sizes are rem, so they scale with --wd-display-scale.
@@ -194,14 +194,14 @@ Anti-references: generic SaaS dashboards, decorative AI gradients and glow, term
 
 - OKLCH everywhere. The palette is **Carbon**: neutrals carry no hue, and dark mode is an off-black (`canvas` L 0.185), not pure black.
 - **Three tiers** in `apps/web/src/styles/wd-tokens.css`. Primitives (`--wd-gray-1`..`10`, `--wd-overlay-*`, `--wd-solid`, and the `3` / `9` / `11` steps of `amber`, `green`, `red`, `cyan`, `blue`) hold values and are never used in a component; `wd-dark.css` only overrides them. Semantic roles hold one job each and are mapped once for both themes. The shadcn names (`background`, `muted`, `primary`, ...) point at roles and exist for the vendored primitives.
-- **Roles.** Surfaces: `canvas` (page, sidebar, reading pane), `surface` (lists, tables, cards), `raised` (menus, popovers, dialogs), `field` (inputs), `fill` (chips, key hints). Lines: `line-subtle` (dividers), `line` (control edges), `line-strong`. Text: `fg`, `fg-secondary`, `fg-tertiary` (meta, placeholders), `fg-disabled`. Interaction overlays: `hover`, `pressed`, `current` (the current nav item), `selected` (the selected row). New component code uses these (`text-fg-secondary`, `border-line`, `hover:bg-hover`), never an opacity tint of `muted`, `foreground` or `border`. A role is used only for its job; when a job has no role, add one. Tinted callouts use `attention-subtle` / `attention-line` and `negative-subtle` / `negative-line`; `scrim` veils content and `highlight` is selected text. Three opacity forms remain on purpose: the focus ring (`ring-ring/50`, the vendored convention), the `kind` chip tints (`bg-kind-*/15`) and `hover:bg-secondary/80`.
-- **No accent hue.** The primary action is the neutral `solid` fill (`primary`), one per view. Colour appears only where it means something: amber `signal` is "needs you" and nothing else, green is done or confirmed, red is failed or destructive, cyan is running, and blue is links (`text-link`) and the focus ring. Selection is the neutral `selected` overlay, not amber.
+- **Roles.** Surfaces: `canvas` (page, sidebar, reading pane), `surface` (lists, tables, cards), `raised` (menus, popovers, dialogs), `field` (inputs), `fill` (chips, key hints; `fill-hover` when hovered). Lines: `line-subtle` (dividers), `line` (control edges), `line-strong`. Text: `fg`, `fg-secondary`, `fg-tertiary` (meta, placeholders), `fg-disabled`. Interaction overlays: `hover`, `pressed`, `current` (the current nav item), `selected` (the selected row). New component code uses these (`text-fg-secondary`, `border-line`, `hover:bg-hover`), never an opacity tint of `muted`, `foreground` or `border`. A role is used only for its job; when a job has no role, add one. Tinted callouts use `attention-subtle` / `attention-line` and `negative-subtle` / `negative-line`; `scrim` veils content and `highlight` is selected text. Three opacity forms remain on purpose: the focus ring (`ring-ring/50`, the vendored convention), the `kind` chip tints (`bg-kind-*/15`) and `hover:bg-secondary/80`.
+- **No accent hue.** The primary action is the neutral `solid` fill (`primary`), one per view. Colour appears only where it means something: amber `signal` is "needs you" and nothing else, green is done or confirmed, red is failed or destructive, cyan is running, and blue is links (`text-link`) and the focus ring. Selection is the neutral `selected` overlay, not amber; a selected row keeps the same fill on hover, and keyboard focus is always a ring, never a tint. A drop target takes the focus colour as a dashed edge.
 - Status and domain meaning come from tokens (`--status-*`, `--confidence-*`, `--kind-*`), never raw palette classes. Each has a `-fg` and `-bg` variant.
 - **Status is never color-only.** Every status has its own glyph shape; color reinforces it.
 - Contrast fixes change OKLCH **L only**; keep the hue. Every primitive stays inside sRGB.
 - Front-matter tokens. Dark: `background`, `foreground`, `surface-raised`, `muted`, `muted-foreground`, `primary` with `on-primary`, `ring`, `signal`, `success`, `destructive`. Light: the same roles as `light-*`. The `--wd-*` primitives, the other roles and the domain `-fg` / `-bg` tokens stay in CSS only.
 - Contrast is linted for the pairs in `components`, and `apps/web/src/styles/__tests__/contrast.test.ts` asserts AA (4.5:1) from the CSS for both themes, including text on the backgrounds it renders on (tertiary text on a selected row and on a hovered menu item, tinted status chips). Light mode holds the same ratios but has not had a design pass.
-- Bind to roles or shadcn names, not the `--wd-*` primitives. Modal dialog panels use `card`; menus and popovers use `popover`.
+- Bind to roles or shadcn names, not the `--wd-*` primitives. Modal dialog panels, menus and popovers use `popover` (`raised`); `card` is `surface`, for lists and cards.
 
 ## Typography
 

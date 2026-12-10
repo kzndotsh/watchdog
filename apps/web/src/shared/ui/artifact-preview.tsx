@@ -145,7 +145,7 @@ export function ArtifactPreview({
           </div>
         ) : null}
 
-        <div className="bg-surface rounded-b-md p-3">
+        <div className="rounded-b-md p-3">
           <ArtifactPreviewBodyView body={body} />
         </div>
       </CollapsibleContent>

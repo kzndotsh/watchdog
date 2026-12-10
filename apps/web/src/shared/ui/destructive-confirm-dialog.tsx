@@ -98,7 +98,7 @@ export function DestructiveConfirmDialog({
         </div>
 
         {irreversibility ? (
-          <p className="border-negative-line bg-negative-subtle text-destructive rounded-md border px-3 py-2 text-xs">
+          <p className="border-negative-line bg-negative-subtle text-status-failed-fg rounded-md border px-3 py-2 text-xs">
             {irreversibility}
           </p>
         ) : null}

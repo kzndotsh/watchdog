@@ -63,7 +63,7 @@ export function TaskCard({
     "group text-left",
     !isDragging && "overflow-hidden",
     isSelected && !isDragging && "ring-line-strong ring-1",
-    isDragging && "border-line-strong bg-hover border-dashed shadow-none",
+    isDragging && "border-ring bg-hover border-dashed shadow-none",
     isDone && !isDragging && "opacity-80"
   );
 

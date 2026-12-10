@@ -84,7 +84,7 @@ function DueBody({ caseSlug, tasks, total }: DueBodyProps) {
           <Link
             to="/cases/$caseSlug/tasks"
             params={{ caseSlug }}
-            className="underline-offset-2 hover:underline"
+            className="text-link underline-offset-2 hover:underline"
           >
             open the board
           </Link>

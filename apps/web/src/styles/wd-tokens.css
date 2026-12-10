@@ -21,14 +21,14 @@
   /* --- Tier 1: primitives (light) --- */
   /* Neutral steps: 1 canvas · 2 surface · 3 raised · 4 subtle fill and divider · 5 control edge
      · 6 strong edge · 7 disabled text · 8 tertiary text · 9 secondary text · 10 text */
-  --wd-gray-1: oklch(0.985 0 0);
-  --wd-gray-2: oklch(1 0 0);
+  --wd-gray-1: oklch(1 0 0);
+  --wd-gray-2: oklch(0.972 0 0);
   --wd-gray-3: oklch(1 0 0);
   --wd-gray-4: oklch(0.94 0 0);
   --wd-gray-5: oklch(0.89 0 0);
   --wd-gray-6: oklch(0.8 0 0);
   --wd-gray-7: oklch(0.7 0 0);
-  --wd-gray-8: oklch(0.5 0 0);
+  --wd-gray-8: oklch(0.48 0 0);
   --wd-gray-9: oklch(0.45 0 0);
   --wd-gray-10: oklch(0.2 0 0);
   /* Interaction overlays: laid over whatever surface the row or control sits on. */
@@ -38,19 +38,21 @@
   /* The one solid: primary action fill and its label. */
   --wd-solid: oklch(0.2 0 0);
   --wd-on-solid: oklch(0.985 0 0);
+  /* Switch thumb: a light knob in both themes. */
+  --wd-thumb: oklch(1 0 0);
   /* The canvas as a veil. */
-  --wd-scrim: oklch(0.985 0 0 / 80%);
+  --wd-scrim: oklch(1 0 0 / 80%);
   /* Hues: 3 tint · 6 tinted edge · 9 glyph, fill and status text · 11 text on a tint · contrast = label on a 9 fill */
-  --wd-blue-3: oklch(0.58 0.16 258 / 25%);
+  --wd-blue-3: oklch(0.58 0.16 258 / 16%);
   --wd-blue-9: oklch(0.58 0.16 258);
   --wd-blue-11: oklch(0.48 0.16 258);
   --wd-amber-3: oklch(0.72 0.14 78 / 15%);
   --wd-amber-6: oklch(0.72 0.14 78 / 45%);
-  --wd-amber-9: oklch(0.5 0.105 78);
+  --wd-amber-9: oklch(0.48 0.098 78);
   --wd-amber-11: oklch(0.44 0.09 78);
   --wd-amber-contrast: oklch(0.99 0 0);
   --wd-green-3: oklch(0.68 0.14 155 / 15%);
-  --wd-green-9: oklch(0.52 0.13 155);
+  --wd-green-9: oklch(0.52 0.125 155);
   --wd-green-11: oklch(0.45 0.11 155);
   --wd-green-contrast: oklch(0.99 0 0);
   --wd-red-3: oklch(0.64 0.19 22 / 15%);
@@ -67,6 +69,7 @@
   --raised: var(--wd-gray-3); /* menus, popovers, dialogs */
   --field: var(--wd-gray-1); /* input background */
   --fill: var(--wd-gray-4); /* chips, key hints, quiet solid buttons */
+  --fill-hover: var(--wd-gray-5); /* a hovered chip or solid quiet control */
   --line-subtle: var(--wd-gray-4); /* row and section dividers */
   --line: var(--wd-gray-5); /* control edges */
   --line-strong: var(--wd-gray-6); /* hovered or emphasised control edge */

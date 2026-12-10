@@ -50,7 +50,7 @@ function DropSlot({ task }: { task: TaskListItem }) {
   return (
     <div
       aria-hidden
-      className="border-line-strong bg-hover rounded-md border border-dashed"
+      className="border-ring bg-hover rounded-md border border-dashed"
     >
       <div className="invisible">
         <TaskCardPreview task={task} />
