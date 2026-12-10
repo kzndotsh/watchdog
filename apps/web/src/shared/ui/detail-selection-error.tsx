@@ -10,6 +10,8 @@ type DetailSelectionErrorProps = {
 };
 
 /**
+ * @canonical `DetailSelectionError`: The Detail pane's notice when the URL's selected row fails to load
+ *
  * Top of the Detail pane when the URL names a row that failed to load: the alert with Retry,
  * and a way out that does not need the Queue.
  */

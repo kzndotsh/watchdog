@@ -218,28 +218,28 @@ function ClaimsActive({ active, search, onSearchChange }: ClaimsActiveProps) {
       noun={list.def.noun}
       countOn="claims"
       lead={
-        <>
-          <TierCards
-            selected={cardOf(list.query)}
-            counts={counts.data}
-            isError={counts.isError}
-            onPick={(card) => {
-              onSearchChange(patchOf(card));
-            }}
-          />
-          <FetchErrorAlert
-            error={counts.isError ? "Couldn't load the Claim counts." : null}
-            onRetry={() => {
-              void counts.refetch();
-            }}
-          />
-        </>
+        <TierCards
+          selected={cardOf(list.query)}
+          counts={counts.data}
+          isError={counts.isError}
+          onPick={(card) => {
+            onSearchChange(patchOf(card));
+          }}
+        />
       }
       toolbar={
         <ListToolbar
           list={list}
           display={display}
           sources={{ entityId: entitySource }}
+        />
+      }
+      notices={
+        <FetchErrorAlert
+          error={counts.isError ? "Couldn't load the Claim counts." : null}
+          onRetry={() => {
+            void counts.refetch();
+          }}
         />
       }
     >
