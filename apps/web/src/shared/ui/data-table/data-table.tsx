@@ -37,6 +37,14 @@ import { ColumnSortContext } from "./column-sort-context";
 import type { ServerTableFeatures } from "./server-table-features";
 
 /**
+ * In a height-bound column (a list screen) the rows scroll inside the table's box under a
+ * sticky header, so a short or zoomed window never clips rows out of reach. Unbound (a Dossier
+ * section), the box is as tall as its rows and nothing scrolls.
+ */
+const TABLE_SCROLL_CLASS =
+  "[&>[data-slot=table-container]]:min-h-0 [&>[data-slot=table-container]]:overflow-y-auto [&_thead]:bg-background [&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10";
+
+/**
  * A table is a box on the page's inset line, so the first and last cell of every row pad by the
  * inset: cell text starts where a card's label and a boxed list row's text do. Set on the table,
  * not per cell, so rows a caller appends (the add row, a composer, the empty state) follow too.
@@ -333,7 +341,8 @@ export function DataTable<TData extends RowData>({
     <div
       aria-busy={isPending || undefined}
       className={cn(
-        "overflow-hidden rounded-lg border text-sm",
+        "flex min-h-0 flex-col overflow-hidden rounded-lg border text-sm",
+        TABLE_SCROLL_CLASS,
         density === "compact" ? "[&_tbody_tr]:h-8" : "[&_tbody_tr]:h-10",
         "[&_td]:py-1 [&_th]:h-8",
         className
