@@ -36,14 +36,16 @@
   Writing fields: border tint only (no outer ring — avoids border + halo double line).
 */
 /*
-  Resting field edge at 3:1 (WCAG 1.4.11). Borderless table-cell editors opt out with
-  `border-transparent`; an invalid field keeps its destructive edge. Sits above the focus rules so
-  they still win.
+  Resting field edge at 3:1 (WCAG 1.4.11). A field that sets its own edge keeps it: borderless
+  table-cell editors (`border-transparent`), an invalid field or one holding an invalid control,
+  and the attention and destructive tones. Sits above the focus rules so they still win.
 */
 :is(
   [data-slot="input"],
   [data-slot="textarea"],
   [data-slot="select-trigger"],
+  [data-slot="field-trigger"],
+  .wd-field-trigger,
   [data-slot="input-group"],
   [data-slot="checkbox"],
   [data-slot="radio-group-item"],
@@ -51,9 +53,12 @@
   [data-slot="rich-text-editor"]
 ):not(
   .border-transparent,
+  [class*="border-attention"],
+  [class*="border-destructive"],
   [aria-invalid="true"],
   [data-invalid],
-  [data-checked]
+  [data-checked],
+  :has([aria-invalid="true"])
 ) {
   border-color: var(--field-edge);
 }

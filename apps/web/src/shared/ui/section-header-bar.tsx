@@ -35,7 +35,7 @@ export function SectionHeaderBar({
         "flex items-center justify-between gap-2",
         variant === "sticky" &&
           // top-10 = QueueHeader h-10 — day strips stick under the queue title.
-          "border-border bg-sidebar px-inset sticky top-10 z-10 border-b py-1.5",
+          "border-border bg-background px-inset sticky top-10 z-10 border-b py-1.5",
         variant === "panel" &&
           "border-border bg-surface px-inset border-b py-1.5",
         variant === "inline" && "flex-wrap items-baseline",
