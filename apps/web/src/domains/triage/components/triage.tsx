@@ -11,15 +11,12 @@ import type {
 import { useListDisplay } from "@/shared/hooks/list/use-list-display";
 import { Page } from "@/shared/layout/page";
 import { PageHeader } from "@/shared/layout/page-header";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
+import { DetailSelectionError } from "@/shared/ui/detail-selection-error";
+import { ListQueue } from "@/shared/ui/list";
 // Not the `@/shared/ui/list` barrel: a queue never loads `ListTable` and its table chunk.
-import { ListBody } from "@/shared/ui/list/list-body";
-import { ListCount } from "@/shared/ui/list/list-count";
 import { ListToolbar } from "@/shared/ui/list/list-toolbar";
 import { PendingRegion } from "@/shared/ui/pending-region";
 import { Button } from "@/shared/ui/primitives/button";
-import { QueueHeader } from "@/shared/ui/queue-header";
-import { QueueShell } from "@/shared/ui/queue-shell";
 import { QueueSkeleton } from "@/shared/ui/skeletons";
 import { SplitView } from "@/shared/ui/split-view";
 import { TriageDetailSkeleton } from "@/shared/ui/triage-detail-skeleton";
@@ -68,74 +65,46 @@ export function Triage({ search, onSearchChange }: TriageProps) {
         groupId="inbox"
         backLabel="Queue"
         list={
-          <QueueShell
+          <ListQueue
+            list={list}
+            label="Queue"
             aria-label="Proposal queue"
-            header={
-              <QueueHeader
-                label="Queue"
-                count={
-                  <ListCount
-                    count={list.count}
-                    noun={list.def.noun}
-                    variant="compact"
-                    isLive={false}
+            skeleton={<QueueSkeleton />}
+            blankSlateAction={
+              <Button
+                size="sm"
+                variant="outline"
+                nativeButton={false}
+                render={
+                  <Link
+                    to="/cases/$caseSlug/collect"
+                    params={{ caseSlug: active.slug }}
                   />
                 }
-              />
+              >
+                Open Collect
+              </Button>
             }
           >
-            <ListBody
-              list={list}
-              skeleton={<QueueSkeleton />}
-              blankSlateAction={
-                <Button
-                  size="sm"
-                  variant="outline"
-                  nativeButton={false}
-                  render={
-                    <Link
-                      to="/cases/$caseSlug/collect"
-                      params={{ caseSlug: active.slug }}
-                    />
-                  }
-                >
-                  Open Collect
-                </Button>
-              }
-            >
-              {(rows) => (
-                <TriageQueueList
-                  proposals={rows}
-                  selectedId={ws.selectedId}
-                  density={display.density}
-                  onSelect={(id) => {
-                    onSearchChange({ proposalId: id });
-                  }}
-                />
-              )}
-            </ListBody>
-          </QueueShell>
+            {(rows) => (
+              <TriageQueueList
+                proposals={rows}
+                selectedId={ws.selectedId}
+                density={display.density}
+                onSelect={(id) => {
+                  onSearchChange({ proposalId: id });
+                }}
+              />
+            )}
+          </ListQueue>
         }
         detail={
           <div className="flex h-full min-h-0 flex-col">
-            {ws.selectionError === null ? null : (
-              <div className="flex flex-col gap-2 p-3">
-                <FetchErrorAlert
-                  error={ws.selectionError}
-                  onRetry={handleRetrySelection}
-                />
-                <div>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="ghost"
-                    onClick={handleClearSelection}
-                  >
-                    Clear selection
-                  </Button>
-                </div>
-              </div>
-            )}
+            <DetailSelectionError
+              error={ws.selectionError}
+              onRetry={handleRetrySelection}
+              onClear={handleClearSelection}
+            />
             {isDetailLoading ? (
               <PendingRegion
                 isLoading

@@ -34,16 +34,13 @@ import { listPending } from "@/shared/lib/list-pending";
 import type { ListTagSource } from "@/shared/lib/list/list-types";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
 import { combinedQueryLoadError } from "@/shared/lib/query-load-error";
+import { DetailSelectionError } from "@/shared/ui/detail-selection-error";
 import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
 import { InlineLoading } from "@/shared/ui/inline-loading";
+import { ListQueue } from "@/shared/ui/list";
 // Not the `@/shared/ui/list` barrel: a queue never loads `ListTable` and its table chunk.
-import { ListBody } from "@/shared/ui/list/list-body";
-import { ListCount } from "@/shared/ui/list/list-count";
 import { ListToolbar } from "@/shared/ui/list/list-toolbar";
 import { PendingRegion } from "@/shared/ui/pending-region";
-import { Button } from "@/shared/ui/primitives/button";
-import { QueueHeader } from "@/shared/ui/queue-header";
-import { QueueShell } from "@/shared/ui/queue-shell";
 import {
   CollectDetailSkeleton,
   CollectQueueSkeleton,
@@ -234,40 +231,24 @@ function CollectWithCase({
         groupId="collect"
         backLabel="Items"
         list={
-          <QueueShell
+          <ListQueue
+            list={list}
+            label={ws.isHiddenView ? "Hidden" : "Items"}
             aria-label="Collect items"
-            isScrollable={list.status !== "pending"}
-            header={
-              <QueueHeader
-                label={ws.isHiddenView ? "Hidden" : "Items"}
-                count={
-                  <ListCount
-                    count={list.count}
-                    noun={list.def.noun}
-                    variant="compact"
-                    isLive={false}
-                  />
-                }
-              />
+            skeleton={
+              <CollectQueueSkeleton rows={COLLECT_QUEUE_SKELETON_ROW_COUNT} />
             }
+            blankSlateAction={ingressActions}
           >
-            <ListBody
-              list={list}
-              skeleton={
-                <CollectQueueSkeleton rows={COLLECT_QUEUE_SKELETON_ROW_COUNT} />
-              }
-              blankSlateAction={ingressActions}
-            >
-              {() => (
-                <CollectQueueList
-                  rows={ws.rows}
-                  selectedId={ws.selected?.id ?? ws.selectedId}
-                  density={display.density}
-                  onSelect={ws.handleQueueSelect}
-                />
-              )}
-            </ListBody>
-          </QueueShell>
+            {() => (
+              <CollectQueueList
+                rows={ws.rows}
+                selectedId={ws.selected?.id ?? ws.selectedId}
+                density={display.density}
+                onSelect={ws.handleQueueSelect}
+              />
+            )}
+          </ListQueue>
         }
         detail={
           <PendingRegion
@@ -276,24 +257,11 @@ function CollectWithCase({
             fallback={<CollectDetailSkeleton />}
             className="flex h-full min-h-0 flex-col"
           >
-            {ws.selectionError === null ? null : (
-              <div className="flex flex-col gap-2 p-3">
-                <FetchErrorAlert
-                  error={ws.selectionError}
-                  onRetry={handleRetrySelection}
-                />
-                <div>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="ghost"
-                    onClick={handleClearSelection}
-                  >
-                    Clear selection
-                  </Button>
-                </div>
-              </div>
-            )}
+            <DetailSelectionError
+              error={ws.selectionError}
+              onRetry={handleRetrySelection}
+              onClear={handleClearSelection}
+            />
             {ws.jobsWs.detailLoadError ? (
               <FetchErrorAlert
                 error={ws.jobsWs.detailLoadError}
