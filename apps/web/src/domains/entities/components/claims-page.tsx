@@ -247,15 +247,18 @@ function ClaimsActive({ active, search, onSearchChange }: ClaimsActiveProps) {
         />
         <ListBody list={list} skeleton={null}>
           {(rows) => (
-            <ul className="border-border flex flex-col rounded-lg border">
-              {rows.map((row) => (
-                <ClaimRow
-                  key={row.id}
-                  row={row}
-                  entity={entities.get(row.entityId)}
-                />
-              ))}
-            </ul>
+            // The list scrolls inside the page so the footer under it never covers a row.
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <ul className="border-border flex flex-col rounded-lg border">
+                {rows.map((row) => (
+                  <ClaimRow
+                    key={row.id}
+                    row={row}
+                    entity={entities.get(row.entityId)}
+                  />
+                ))}
+              </ul>
+            </div>
           )}
         </ListBody>
       </div>
