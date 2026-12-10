@@ -235,7 +235,7 @@ function JobDetailHeader({ job, view, playbookRun }: JobDetailHeaderProps) {
     playbookRun === null ? null : runOutcomeDisplay(playbookRun);
   return (
     <header className="border-border flex shrink-0 flex-col">
-      <DetailContextHeader>
+      <DetailContextHeader id={job.id}>
         <span className="text-foreground">{jobHeadlineLabel(job)}</span>
         {job.playbookId ? (
           <>
