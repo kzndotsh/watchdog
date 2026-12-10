@@ -32,7 +32,9 @@ export function CollapsibleRowTrigger({
       nativeButton={false}
       render={<div />}
       className={cn(
-        "group/row-trigger focus-visible:ring-ring/50 flex w-full items-start gap-2 px-3 py-2.5 text-left outline-none focus-visible:ring-2",
+        "group/row-trigger focus-visible:ring-ring/50 px-inset flex w-full items-start gap-2 py-2.5 text-left outline-none focus-visible:ring-2",
+        // A leading chevron is drawn inside its box: hang it so the drawn glyph sits on the inset line.
+        "[&>svg:first-child]:-ml-0.5",
         TONE_CLASS[tone]
       )}
       {...props}
