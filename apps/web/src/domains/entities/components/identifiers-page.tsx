@@ -92,7 +92,7 @@ function IdentifiersActive({
   const addButton = (
     <Button
       type="button"
-      size="sm"
+      size="lg"
       onPointerEnter={warmComposer}
       onFocus={warmComposer}
       onClick={() => {
@@ -133,7 +133,7 @@ function IdentifiersActive({
           <>
             <Button
               type="button"
-              size="sm"
+              size="lg"
               variant="outline"
               onPointerEnter={warmBulkAddDialog}
               onFocus={warmBulkAddDialog}

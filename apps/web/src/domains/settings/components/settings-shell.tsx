@@ -67,7 +67,7 @@ export function SettingsShell({
   return (
     <div className="flex flex-col gap-4 lg:flex-1 lg:flex-row lg:gap-0">
       {/* Mirrors the app sidebar: flush to the inset edge, starts right under the page header, same group label and row sizes. */}
-      <aside className="lg:border-sidebar-border lg:-mb-4 lg:-ml-4 lg:w-52 lg:shrink-0 lg:self-stretch lg:border-r">
+      <aside className="lg:border-sidebar-border lg:-mb-inset lg:-ml-inset lg:w-52 lg:shrink-0 lg:self-stretch lg:border-r">
         <nav className="mt-3 flex flex-row gap-1 overflow-x-auto lg:mt-0 lg:flex-col lg:gap-0 lg:overflow-visible">
           {groups.map(({ group, entries }) => (
             // Same shape as SidebarGroup > label + SidebarMenu: px-2 py-1, 32px label, 1px between rows.
