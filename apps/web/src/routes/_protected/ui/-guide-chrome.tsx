@@ -19,7 +19,7 @@ export function GuideToc({ className }: { className?: string }) {
       aria-label="Style guide sections"
       className={cn(
         // ds:allow-decorative — sticky section nav over scrolling specimens; blur keeps labels legible
-        "border-border bg-scrim sticky top-10 z-10 -mx-3 flex h-9 shrink-0 items-center gap-x-4 overflow-x-auto border-b px-3 backdrop-blur-sm sm:-mx-4 sm:px-4",
+        "border-border bg-scrim -mx-inset px-inset sticky top-10 z-10 flex h-9 shrink-0 items-center gap-x-4 overflow-x-auto border-b backdrop-blur-sm",
         className
       )}
     >

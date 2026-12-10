@@ -90,7 +90,7 @@ export function EvidenceDetailHeader({
       </DetailContextHeader>
       <span className="sr-only">{evidenceTitle(evidence)}</span>
 
-      <div className="border-border border-b px-2 pb-0">
+      <div className="border-border px-tabs-inset border-b pb-0">
         <TabsList variant="line" className="h-8">
           <TabsTrigger value="content">Content</TabsTrigger>
           {canEnrich || enrichJobs.length > 0 ? (

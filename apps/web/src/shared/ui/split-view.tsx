@@ -45,10 +45,10 @@ export type SplitViewProps = {
 };
 
 /**
- * Page pads px-3 (sm:px-4) and pb-3 (sm:pb-4). A wrapper carries the negative margins: the
+ * Page pads px-inset and pb-inset. A wrapper carries the negative margins: the
  * panel group sets its own inline width, so margins on the group itself cannot widen it.
  */
-const SPLIT_BLEED_CLASS = "-mx-3 -mb-3 sm:-mx-4 sm:-mb-4";
+const SPLIT_BLEED_CLASS = "-mx-inset -mb-inset";
 
 function ColumnShell({ children }: { children: ReactNode }) {
   return (
@@ -112,7 +112,7 @@ function StackedSplit({
     >
       <button
         type="button"
-        className="text-muted-foreground hover:text-foreground border-border flex h-10 shrink-0 items-center gap-1 border-b px-3 text-sm"
+        className="text-muted-foreground hover:text-foreground border-border px-inset flex h-10 shrink-0 items-center gap-1 border-b text-sm"
         onClick={() => {
           setPane("list");
         }}

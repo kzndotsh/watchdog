@@ -145,10 +145,10 @@ function TasksActive({
         label="Loading board"
         fallback={<BoardSkeleton />}
         // Board bleeds to the inset edges (undoes Page's side + bottom padding).
-        className="-mx-3 -mb-3 flex min-h-0 min-w-0 flex-1 flex-col sm:-mx-4 sm:-mb-4"
+        className="-mx-inset -mb-inset flex min-h-0 min-w-0 flex-1 flex-col"
       >
         {ws.boardLoadError ? (
-          <div className="px-3 sm:px-4">
+          <div className="px-inset">
             <FetchErrorAlert
               error={ws.boardLoadError}
               onRetry={ws.handleRetryBoard}
@@ -161,7 +161,7 @@ function TasksActive({
               placeholderDeemphasisClass(ws.tasksPlaceholder)
             )}
           >
-            <div className="px-3 sm:px-4">
+            <div className="px-inset">
               <FieldError>{ws.quickCreateError}</FieldError>
             </div>
             <TaskBoard

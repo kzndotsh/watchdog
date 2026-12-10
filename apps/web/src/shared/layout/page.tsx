@@ -29,7 +29,7 @@ export function Page({ children, className, density = "default" }: PageProps) {
   return (
     <div
       className={cn(
-        "flex min-h-0 flex-1 flex-col gap-3 px-3 pt-0 pb-3 sm:px-4 sm:pt-0 sm:pb-4",
+        "px-inset pb-inset flex min-h-0 flex-1 flex-col gap-3 pt-0",
         density === "default" && "overflow-y-auto",
         density === "split" && "max-w-none overflow-hidden",
         className

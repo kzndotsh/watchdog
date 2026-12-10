@@ -293,7 +293,7 @@ function JobDetailHeader({ job, view, playbookRun }: JobDetailHeaderProps) {
         </div>
       ) : null}
 
-      <div className="border-border border-b px-2 pb-0">
+      <div className="border-border px-tabs-inset border-b pb-0">
         <TabsList variant="line" className="h-8">
           <TabsTrigger value="log">Log</TabsTrigger>
           <TabsTrigger value="input">Input</TabsTrigger>
@@ -408,7 +408,7 @@ function JobDetailLoaded({
         <JobDetailHeader job={job} view={view} playbookRun={playbookRun} />
 
         <div className="min-h-0 flex-1 overflow-y-auto">
-          <div className="flex flex-col gap-4 p-4">
+          <div className="p-inset flex flex-col gap-4">
             {view.capSummary !== "" || view.shouldShowAllKnownOutcome ? (
               <div className="bg-surface rounded-md border px-3 py-2">
                 <p className="text-muted-foreground text-xs">Summary</p>
