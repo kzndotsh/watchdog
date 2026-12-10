@@ -13,6 +13,8 @@ const TEXT_PAIRS: readonly (readonly [string, readonly string[]])[] = [
   ["--muted-foreground", ["--muted"]],
   ["--fg-secondary", ["--surface", "--selected"]],
   ["--fg-tertiary", ["--canvas"]],
+  ["--fg-tertiary", ["--chrome"]],
+  ["--fg-secondary", ["--chrome", "--hover"]],
   ["--fg-tertiary", ["--surface", "--selected"]],
   ["--fg-tertiary", ["--raised", "--hover"]],
   ["--primary-foreground", ["--primary"]],
