@@ -20,6 +20,8 @@ type ListQueueProps<D extends AnyListDef, Item, K extends FilterKey<D>> = {
 };
 
 /**
+ * @canonical `ListQueue`: The Queue column of a Queue + Detail screen
+ *
  * The Queue column of a Queue + Detail screen whose rows are a declared list: the header with
  * the list's count, then the body's states and footer, in one scroll with queue keyboard flow.
  * The column clips while the skeleton stands in, so a loading queue never shows a scrollbar.
