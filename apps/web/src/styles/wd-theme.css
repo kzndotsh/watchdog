@@ -160,10 +160,11 @@
   /*
     Layout. One inset per container: page chrome, Queue rows, Detail headers, bodies and
     footers all start their text on this line (px-inset). A line-tab strip pulls in by its
-    own list and trigger padding so the first label sits on the same line (px-tabs-inset).
+    own list padding and its trigger's padding and border so the first label sits on the same
+    line (px-tabs-inset).
   */
   --spacing-inset: 0.75rem;
-  --spacing-tabs-inset: calc(var(--spacing-inset) - 0.375rem - 3px);
+  --spacing-tabs-inset: calc(var(--spacing-inset) - 0.375rem - 4px);
 
   /*
     Typography scale (ops-dense) — Tailwind text-* SoT. text-2xs fills the gap

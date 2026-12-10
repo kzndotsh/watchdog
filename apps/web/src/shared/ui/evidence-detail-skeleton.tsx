@@ -73,7 +73,7 @@ export function JobDetailSkeleton({ className }: { className?: string }) {
         </Tabs>
       </header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto p-4">
+      <div className="p-inset min-h-0 flex-1 overflow-y-auto">
         <div className="bg-surface flex flex-col gap-2 rounded-md px-3 py-3">
           <Skeleton className="h-3 w-3/5 rounded-sm" />
           <Skeleton className="h-3 w-2/5 rounded-sm" />

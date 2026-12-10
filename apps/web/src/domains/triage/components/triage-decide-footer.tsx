@@ -380,7 +380,7 @@ export function TriageDecideFooter({
           />
         </DetailFooter>
         {error ? (
-          <div className="border-border shrink-0 border-t px-4 pb-2">
+          <div className="border-border px-inset shrink-0 border-t pb-2">
             <FieldError>{error}</FieldError>
           </div>
         ) : null}
@@ -486,7 +486,7 @@ export function TriageDecideFooter({
         </acceptForm.Subscribe>
       </DetailFooter>
       {error ? (
-        <div className="border-border shrink-0 border-t px-4 pb-2">
+        <div className="border-border px-inset shrink-0 border-t pb-2">
           <FieldError>{error}</FieldError>
         </div>
       ) : null}

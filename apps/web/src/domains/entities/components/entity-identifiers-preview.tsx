@@ -106,13 +106,20 @@ export function EntityIdentifiersPreview({
         ))}
       </ul>
       {/* One page is the usual case: the count and Load more show only when there is more. */}
-      {list.more.hasNextPage || list.count.isAtCeiling ? (
+      {list.more.hasNextPage && !list.count.isAtCeiling ? (
         <ListFooter
           status={list.status}
           count={list.count}
           more={list.more}
           noun={list.def.noun}
         />
+      ) : null}
+      {/* The preview has no filters to narrow by, so the ceiling points at the Dossier. */}
+      {list.count.isAtCeiling ? (
+        <p className="text-muted-foreground px-2 py-1.5 text-xs">
+          Showing the first {list.rows.length.toLocaleString()}. Open the Entity
+          to see every Identifier.
+        </p>
       ) : null}
     </div>
   );
