@@ -12,6 +12,7 @@ export function QueueRowMeta({
 }) {
   return (
     <span
+      data-slot="queue-row-meta"
       className={cn(
         "text-2xs text-muted-foreground flex min-w-0 flex-wrap items-center gap-x-1.5 font-mono",
         className
