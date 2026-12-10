@@ -4,7 +4,7 @@ import { Page, type PageDensity } from "@/shared/layout/page";
 import { PageHeader } from "@/shared/layout/page-header";
 import type { CountOnTrailId } from "@/shared/layout/page-trail";
 import type { ListCountValue } from "@/shared/lib/list/list-types";
-import { ListCount } from "@/shared/ui/list";
+import { ListCount } from "@/shared/ui/list/list-count";
 
 type ListScreenProps = {
   /** The total on the last crumb: the screen's list, or the count that stands for it. */
