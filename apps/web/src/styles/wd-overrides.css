@@ -376,10 +376,16 @@ html [data-slot="switch-thumb"] {
 }
 
 /*
-  A disclosure chevron (a table row's expander) is not a menu trigger: the vendored Button
-  fills `aria-expanded` to show an open menu, which leaves a stuck square on an open row.
-  The chevron's rotation already says open, so the fill is hover only.
+  A disclosure chevron (a table row's expander) is not a menu trigger: the vendored ghost Button
+  boxes it on hover and fills `aria-expanded` to show an open menu, which reads as a stuck square
+  beside a row. It never takes a fill: the chevron brightens on hover and rotates when open.
+  Keyboard focus keeps the Button's ring.
 */
-[data-slot="button"][data-disclosure][aria-expanded="true"]:not(:hover) {
+[data-slot="button"][data-disclosure] {
   background-color: transparent;
+  color: var(--muted-foreground);
+}
+
+[data-slot="button"][data-disclosure]:hover {
+  color: var(--foreground);
 }
