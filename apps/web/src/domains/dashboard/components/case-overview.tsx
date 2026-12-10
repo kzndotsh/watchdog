@@ -15,9 +15,9 @@ import { PageHeader } from "@/shared/layout/page-header";
 import { listPending } from "@/shared/lib/list-pending";
 import { combinedQueryLoadError } from "@/shared/lib/query-load-error";
 import { EditableTextCell } from "@/shared/ui/data-table";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
+import { WithTooltip } from "@/shared/ui/display/with-tooltip";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
 import { Button } from "@/shared/ui/primitives/button";
-import { WithTooltip } from "@/shared/ui/with-tooltip";
 
 export function CaseOverview({ caseId }: { caseId: string }) {
   const navigate = useNavigate();

@@ -11,7 +11,7 @@ import {
 } from "@/domains/entities/lib/entity-export";
 import { organizationSettingsQuery } from "@/domains/organization/queries";
 import { couldnt, errMessage } from "@/lib/utils";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import type { OpenInDestination } from "@watchdog/domain/schemas/shared";
 
 type OpenInEntity = {

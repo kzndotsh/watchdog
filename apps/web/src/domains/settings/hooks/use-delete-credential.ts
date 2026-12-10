@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { invalidateAfterCredentialMutation } from "@/app/lib/query-invalidation";
 import { orpc } from "@/lib/orpc-client";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import { deleteCredentialInputSchema } from "@watchdog/domain/schemas/caps";
 
 /**

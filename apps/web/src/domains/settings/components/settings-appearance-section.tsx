@@ -15,7 +15,7 @@ import {
   DISPLAY_SCALE_PRESETS,
   isDisplayScaleValue,
 } from "@/shared/lib/display-scale";
-import { FormSection } from "@/shared/ui/form-section";
+import { FormSection } from "@/shared/ui/fields/form-section";
 
 const THEME_OPTIONS: {
   value: "light" | "dark" | "auto";

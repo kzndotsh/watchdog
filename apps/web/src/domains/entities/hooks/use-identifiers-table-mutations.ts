@@ -9,11 +9,11 @@ import { buildUpdateIdentifierData } from "@/domains/entities/lib/identifier-wri
 import { orpc } from "@/lib/orpc-client";
 import { couldnt, errMessage } from "@/lib/utils";
 import { TOAST_IDENTIFIER_UPDATED } from "@/shared/lib/toast-copy";
+import { toast } from "@/shared/ui/feedback/toast";
 import type {
   IdentifierEditTarget,
   IdentifierFieldUpdate,
 } from "@/shared/ui/identifiers/identifier-cells";
-import { toast } from "@/shared/ui/toast";
 import type {
   ConfidenceTier,
   IdentifierStatus,

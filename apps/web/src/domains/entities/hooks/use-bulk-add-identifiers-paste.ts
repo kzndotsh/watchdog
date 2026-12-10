@@ -20,7 +20,7 @@ import {
   type IdentifierPasteRowOverride,
   type IdentifierPasteTarget,
 } from "@/domains/entities/lib/parse-identifier-paste";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
 
 export function useBulkAddIdentifiersPaste({
   caseId,

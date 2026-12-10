@@ -228,7 +228,7 @@ const webImportRestrictions = (
       // Wrapper kept in shared/ui (no className surface, so not under primitives/).
       group: ["#ui/components/toast"],
       message:
-        "Import toast and Toaster from @/shared/ui/toast: the Watchdog wrapper adds toast.success/error/warning/info/loading.",
+        "Import toast and Toaster from @/shared/ui/feedback/toast: the Watchdog wrapper adds toast.success/error/warning/info/loading.",
     },
     ...extra,
   ],
@@ -808,7 +808,7 @@ export default defineConfig({
       // Wrappers are the one place that composes the vanilla primitives they wrap.
       files: [
         "apps/web/src/shared/ui/primitives/**/*.{ts,tsx}",
-        "apps/web/src/shared/ui/toast.tsx",
+        "apps/web/src/shared/ui/feedback/toast.tsx",
       ],
       rules: {
         // Wrappers re-export their base module (`export *`): fast-refresh boundaries don't apply.
@@ -1281,7 +1281,7 @@ export default defineConfig({
         "apps/web/src/domains/**/hooks/use-*-table-state.ts",
         "apps/web/src/domains/tasks/components/use-task-form-dialog.ts",
         "apps/web/src/shared/ui/identifiers/**/*.tsx",
-        "apps/web/src/shared/ui/relative-time.tsx",
+        "apps/web/src/shared/ui/time/relative-time.tsx",
         "apps/web/src/domains/entities/lib/parse-identifier-paste.types.ts",
       ],
       rules: {
@@ -1421,8 +1421,8 @@ export default defineConfig({
     {
       // Fixture modules — inert handlers and mixed exports.
       files: [
-        "apps/web/src/shared/ui/active-tab-body.tsx",
-        "apps/web/src/shared/ui/stack-pending-fallback.tsx",
+        "apps/web/src/shared/ui/detail/active-tab-body.tsx",
+        "apps/web/src/shared/ui/feedback/stack-pending-fallback.tsx",
       ],
       rules: {
         "react/only-export-components": "off",

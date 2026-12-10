@@ -3,9 +3,9 @@ import type { ComponentProps, ReactNode } from "react";
 import { LibraryGrid } from "@/domains/library/components/library-grid";
 import { cn } from "@/lib/utils";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
-import { EmptyState } from "@/shared/ui/empty-state";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { PendingRegion } from "@/shared/ui/pending-region";
+import { EmptyState } from "@/shared/ui/feedback/empty-state";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import { PendingRegion } from "@/shared/ui/feedback/pending-region";
 import { LibraryContentSkeleton } from "@/shared/ui/skeletons/library/library-content-skeleton";
 
 export type LibraryBodyProps = {

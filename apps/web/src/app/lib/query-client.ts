@@ -9,7 +9,7 @@ import {
   STALE_DEFAULT,
   STALE_SESSION,
 } from "@/shared/lib/query-stale";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 function errorMessage(error: unknown): string {
   if (isServerFailure(error)) return serverFailureMessage("Couldn't load");

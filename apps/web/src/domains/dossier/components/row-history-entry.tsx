@@ -3,8 +3,8 @@ import {
   HISTORY_OP_LABELS,
   historyChangedFieldsLine,
 } from "@/domains/dossier/lib/history-labels";
-import { ActorMention } from "@/shared/ui/actor-mention";
-import { RelativeTime } from "@/shared/ui/relative-time";
+import { ActorMention } from "@/shared/ui/display/actor-mention";
+import { RelativeTime } from "@/shared/ui/time/relative-time";
 import type { GraphHistoryEntry } from "@watchdog/domain/schemas/graph";
 
 type RowHistoryEntryProps = {

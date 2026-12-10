@@ -1,4 +1,4 @@
-import type { EntityOption } from "@/shared/ui/entity-combobox";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
 import {
   EDGE_PREDICATES,
   EDGE_PREDICATE_GROUPS,

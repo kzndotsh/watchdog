@@ -19,7 +19,7 @@ vi.mock("@/domains/intake/components/url-form", () => ({
   UrlForm: () => <div>URL form</div>,
 }));
 
-vi.mock("@/shared/ui/entity-combobox", () => ({
+vi.mock("@/shared/ui/fields/entity-combobox", () => ({
   EntityCombobox: ({ "aria-label": ariaLabel }: { "aria-label"?: string }) => (
     <select aria-label={ariaLabel} />
   ),

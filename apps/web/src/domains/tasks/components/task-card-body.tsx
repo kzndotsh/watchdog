@@ -2,8 +2,8 @@ import { CalendarIcon } from "lucide-react";
 
 import type { TaskEntityLabel, TaskRecord } from "@/domains/tasks/types";
 import { cn } from "@/lib/utils";
-import { Eyebrow } from "@/shared/ui/eyebrow";
-import { LocalDateTime } from "@/shared/ui/local-date-time";
+import { Eyebrow } from "@/shared/ui/display/eyebrow";
+import { LocalDateTime } from "@/shared/ui/time/local-date-time";
 import {
   EntityKindIcon,
   TASK_PRIORITY_TONE_MAP,

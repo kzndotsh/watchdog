@@ -7,10 +7,10 @@ import {
   type PickerPort,
 } from "@/shared/hooks/use-picker-source";
 import { useWorkCase } from "@/shared/hooks/use-route-case";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
+import { WithTooltip } from "@/shared/ui/display/with-tooltip";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
+import { SearchedEntityCombobox } from "@/shared/ui/fields/searched-entity-combobox";
 import { Button } from "@/shared/ui/primitives/button";
-import { SearchedEntityCombobox } from "@/shared/ui/searched-entity-combobox";
-import { WithTooltip } from "@/shared/ui/with-tooltip";
 import {
   entityDisplayLabel,
   parseOptionalTrimmedUuid,

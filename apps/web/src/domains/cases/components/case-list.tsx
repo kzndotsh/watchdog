@@ -26,19 +26,19 @@ import {
   type AppAction,
 } from "@/shared/lib/app-action";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
-import { ActionsContextMenu } from "@/shared/ui/actions-context-menu";
+import { ActionsContextMenu } from "@/shared/ui/actions/actions-context-menu";
+import { RowActionsMenu } from "@/shared/ui/actions/row-actions-menu";
+import { Chip } from "@/shared/ui/display/chip";
+import { EmptyState } from "@/shared/ui/feedback/empty-state";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import { PendingRegion } from "@/shared/ui/feedback/pending-region";
+import { SearchField } from "@/shared/ui/fields/search-field";
+import { Button } from "@/shared/ui/primitives/button";
 import {
   CASE_CARD_ACTIVE_CLASS,
   CASE_CARD_SHELL_CLASS,
   CASE_CREATE_SHELL_CLASS,
-} from "@/shared/ui/case-card-shell";
-import { Chip } from "@/shared/ui/chip";
-import { EmptyState } from "@/shared/ui/empty-state";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { PendingRegion } from "@/shared/ui/pending-region";
-import { Button } from "@/shared/ui/primitives/button";
-import { RowActionsMenu } from "@/shared/ui/row-actions-menu";
-import { SearchField } from "@/shared/ui/search-field";
+} from "@/shared/ui/shells/case-card-shell";
 import { CardGridSkeleton } from "@/shared/ui/skeletons";
 
 type CaseCardProps = {

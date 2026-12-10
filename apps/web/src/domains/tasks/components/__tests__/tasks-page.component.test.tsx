@@ -11,7 +11,7 @@ import type {
   TasksSearchPatch,
 } from "@/domains/tasks/lib/tasks-search";
 import type { TaskListItem } from "@/domains/tasks/types";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import { buildEntityRecord, buildTaskListItem } from "@/testing/records";
 import { taskList } from "@watchdog/domain/schemas/feed";
 import { testCaseId } from "@watchdog/domain/schemas/testing";
@@ -34,7 +34,7 @@ vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => vi.fn(),
 }));
 
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });

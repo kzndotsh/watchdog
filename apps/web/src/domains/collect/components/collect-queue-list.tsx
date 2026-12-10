@@ -4,14 +4,14 @@ import type { CollectRow, CollectState } from "@/domains/collect/types";
 import { outcomeDisplay } from "@/domains/jobs/lib/playbook-run-view";
 import type { ListDensity } from "@/shared/lib/list/list-display-store";
 import { queueRowCopyActions } from "@/shared/lib/queue-row-actions";
-import { ActionsContextMenu } from "@/shared/ui/actions-context-menu";
-import { Chip } from "@/shared/ui/chip";
-import { groupItemsByDay } from "@/shared/ui/group-by-day";
-import { QueueDayGroup } from "@/shared/ui/queue-day-group";
-import { QueueRow } from "@/shared/ui/queue-row";
-import { QueueRowInstantMeta } from "@/shared/ui/queue-row-instant-meta";
-import { QueueRowTitle } from "@/shared/ui/queue-row-title";
-import { StatusDot } from "@/shared/ui/status-dot";
+import { ActionsContextMenu } from "@/shared/ui/actions/actions-context-menu";
+import { Chip } from "@/shared/ui/display/chip";
+import { StatusDot } from "@/shared/ui/display/status-dot";
+import { groupItemsByDay } from "@/shared/ui/queue/group-by-day";
+import { QueueDayGroup } from "@/shared/ui/queue/queue-day-group";
+import { QueueRow } from "@/shared/ui/queue/queue-row";
+import { QueueRowInstantMeta } from "@/shared/ui/queue/queue-row-instant-meta";
+import { QueueRowTitle } from "@/shared/ui/queue/queue-row-title";
 import { StatusBadge, type DisplayStatus } from "@/shared/ui/vocab";
 
 function collectStateToDisplayStatus(

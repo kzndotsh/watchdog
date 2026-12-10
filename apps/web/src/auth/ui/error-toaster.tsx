@@ -12,7 +12,7 @@ import {
 import { useEffect } from "react";
 
 import { firstNonEmpty } from "@/lib/utils";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 import { authErrorDetails } from "./auth-error";
 

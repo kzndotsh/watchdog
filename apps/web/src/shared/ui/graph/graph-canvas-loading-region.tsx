@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
+import { LoadingRegion } from "@/shared/ui/feedback/loading-region";
 import { GraphCanvasPendingShell } from "@/shared/ui/graph/graph-canvas-pending-shell";
 import { GRAPH_CANVAS_PAGE_SHELL_CLASS } from "@/shared/ui/graph/graph-canvas-shell-classes";
-import { LoadingRegion } from "@/shared/ui/loading-region";
 
 type GraphCanvasLoadingRegionProps = {
   label?: string;

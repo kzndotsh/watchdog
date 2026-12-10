@@ -1,6 +1,6 @@
 import { ArrowUpRightIcon } from "lucide-react";
 
-import { Chip } from "@/shared/ui/chip";
+import { Chip } from "@/shared/ui/display/chip";
 
 /** Separate from readiness: the entry sends the viewer's input to a third party. */
 export function LibraryEgressMark() {

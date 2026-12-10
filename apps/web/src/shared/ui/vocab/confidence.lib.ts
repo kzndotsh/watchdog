@@ -1,4 +1,4 @@
-import type { ChipTone } from "@/shared/ui/chip";
+import type { ChipTone } from "@/shared/ui/display/chip";
 import { optionsFromLabels } from "@/shared/ui/vocab/title-case";
 import {
   CONFIDENCE_TIERS,

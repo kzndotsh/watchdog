@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { Chip } from "@/shared/ui/chip";
+import { Chip } from "@/shared/ui/display/chip";
 import { CLAIM_CLASS_TONES } from "@/shared/ui/vocab/kind.lib";
 import { CLAIM_CLASS_LABELS } from "@watchdog/domain/schemas/shared";
 import type { ClaimClass } from "@watchdog/domain/schemas/shared";

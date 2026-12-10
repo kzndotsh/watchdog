@@ -15,6 +15,7 @@ import type {
 import { entityRowActions } from "@/domains/entities/lib/entity-row-actions";
 import type { EntityListItem, EntityRecord } from "@/domains/entities/types";
 import { cn } from "@/lib/utils";
+import { RowActionsMenu } from "@/shared/ui/actions/row-actions-menu";
 import {
   DataTableColumnHeader,
   EditableSelectCell,
@@ -22,15 +23,14 @@ import {
 } from "@/shared/ui/data-table";
 import type { ServerTableFeatures } from "@/shared/ui/data-table/server-table-features";
 import { createTableActionsContext } from "@/shared/ui/data-table/table-actions-context";
+import { WithTooltip } from "@/shared/ui/display/with-tooltip";
 import { NotesIconCell } from "@/shared/ui/identifiers/notes-icon-cell";
 import { Button } from "@/shared/ui/primitives/button";
 import {
   formatFullLocalDateTime,
   formatRelativeTime,
-} from "@/shared/ui/relative-time.lib";
-import { RowActionsMenu } from "@/shared/ui/row-actions-menu";
+} from "@/shared/ui/time/relative-time.lib";
 import { ENTITY_KIND_OPTIONS, EntityKindGlyph } from "@/shared/ui/vocab";
-import { WithTooltip } from "@/shared/ui/with-tooltip";
 import {
   entityDisplayLabel,
   trimmedEntityKindSchema,

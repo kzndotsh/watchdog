@@ -5,7 +5,7 @@ import { invalidateAfterEntityChanged } from "@/app/lib/query-invalidation";
 import { entityChangedOpts } from "@/domains/entities/lib/entity-invalidation-opts";
 import { orpc } from "@/lib/orpc-client";
 import { couldnt, errMessage } from "@/lib/utils";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 export type DeleteIdentifierTarget = {
   id: string;

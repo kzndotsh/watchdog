@@ -4,7 +4,7 @@ import { authClient } from "@/auth/client";
 import { usersKeys } from "@/domains/settings/queries";
 import { couldnt, errMessage, messageOr } from "@/lib/utils";
 import { TOAST_SESSIONS_REVOKED } from "@/shared/lib/toast-copy";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 /** Sign a user out of every session (variable: the user id), then refresh the user list. */
 export function useRevokeUserSessions() {

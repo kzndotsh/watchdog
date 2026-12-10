@@ -2,7 +2,7 @@ import { useCallback } from "react";
 
 import { useRestoreCase } from "@/domains/cases/hooks/use-restore-case";
 import type { CaseRecord } from "@/domains/cases/types";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 /** How long the Restore toast stays up after a delete. */
 const UNDO_TOAST_MS = 8000;

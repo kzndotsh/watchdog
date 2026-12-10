@@ -14,7 +14,7 @@ import {
   LIBRARY_ENTRY_COLUMNS_CLASS,
   LIBRARY_ENTRY_MAIN_CLASS,
   LIBRARY_ENTRY_TOP_CLASS,
-} from "@/shared/ui/library-shell";
+} from "@/shared/ui/shells/library-shell";
 
 export type LibraryEntryLayoutProps = {
   entry: LibraryEntry;

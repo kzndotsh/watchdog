@@ -5,7 +5,7 @@ import { LibraryKindChip } from "@/domains/library/components/library-kind-chip"
 import { LibraryKindTile } from "@/domains/library/components/library-kind-tile";
 import { LibraryReadinessBadge } from "@/domains/library/components/library-readiness-badge";
 import type { LibraryEntry } from "@/domains/library/types";
-import { LIBRARY_CARD_CLASS } from "@/shared/ui/library-shell";
+import { LIBRARY_CARD_CLASS } from "@/shared/ui/shells/library-shell";
 
 function CardBody({
   entry,

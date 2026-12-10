@@ -5,8 +5,8 @@ import { Input } from "#ui/components/input";
 import { Textarea } from "#ui/components/textarea";
 import { entityPickerPort } from "@/domains/entities/queries";
 import type { TaskDialogForm } from "@/domains/tasks/components/task-form-dialog-form";
-import { FieldSelect } from "@/shared/ui/field-select";
-import { SearchedEntityCombobox } from "@/shared/ui/searched-entity-combobox";
+import { FieldSelect } from "@/shared/ui/fields/field-select";
+import { SearchedEntityCombobox } from "@/shared/ui/fields/searched-entity-combobox";
 import { TASK_PRIORITY_OPTIONS, TASK_STATUS_OPTIONS } from "@/shared/ui/vocab";
 import {
   trimmedTaskPrioritySchema,

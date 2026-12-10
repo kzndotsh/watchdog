@@ -16,12 +16,12 @@ import { clampSelectId } from "@/domains/jobs/lib/clamp-select";
 import type { CapListItem } from "@/domains/jobs/types";
 import { cn } from "@/lib/utils";
 import type { PickerPort } from "@/shared/hooks/use-picker-source";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
+import { WithTooltip } from "@/shared/ui/display/with-tooltip";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
+import { SearchedEntityCombobox } from "@/shared/ui/fields/searched-entity-combobox";
 import { ListFilterChips, ListFiltersButton } from "@/shared/ui/list";
 import { Button } from "@/shared/ui/primitives/button";
-import { SearchedEntityCombobox } from "@/shared/ui/searched-entity-combobox";
 import { kindLabel } from "@/shared/ui/vocab/kind.lib";
-import { WithTooltip } from "@/shared/ui/with-tooltip";
 
 type CapRunFormValues = {
   capabilityId: string;

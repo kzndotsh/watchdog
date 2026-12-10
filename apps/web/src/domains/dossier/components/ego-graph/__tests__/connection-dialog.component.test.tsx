@@ -16,7 +16,7 @@ const offeredPeers = vi.hoisted(() => [
 /** The peer the combobox showed on each committed render. */
 const committedPeers = vi.hoisted(() => [] as string[]);
 
-vi.mock("@/shared/ui/searched-entity-combobox", () => ({
+vi.mock("@/shared/ui/fields/searched-entity-combobox", () => ({
   SearchedEntityCombobox: ({
     value,
     onValueChange,
@@ -48,7 +48,7 @@ vi.mock("@/shared/ui/searched-entity-combobox", () => ({
   },
 }));
 
-vi.mock("@/shared/ui/field-combobox", () => ({
+vi.mock("@/shared/ui/fields/field-combobox", () => ({
   FieldCombobox: ({ "aria-label": ariaLabel }: { "aria-label"?: string }) => (
     <input aria-label={ariaLabel} readOnly value="related_to|forward" />
   ),

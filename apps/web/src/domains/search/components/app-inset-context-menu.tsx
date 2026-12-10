@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { useSearchUi } from "@/domains/search/hooks/use-search-ui";
-import { ActionsContextMenu } from "@/shared/ui/actions-context-menu";
+import { ActionsContextMenu } from "@/shared/ui/actions/actions-context-menu";
 
 /** Inset `#app-main` fallback ContextMenu (app chrome only). */
 export function AppInsetContextMenu({ children }: { children: ReactNode }) {

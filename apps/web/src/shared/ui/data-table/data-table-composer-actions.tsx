@@ -1,8 +1,8 @@
 import { CheckIcon, InfoIcon, XIcon } from "lucide-react";
 
 import { TableCell } from "#ui/components/table";
+import { WithTooltip } from "@/shared/ui/display/with-tooltip";
 import { Button } from "@/shared/ui/primitives/button";
-import { WithTooltip } from "@/shared/ui/with-tooltip";
 
 type DataTableComposerActionsProps = {
   isBusy: boolean;

@@ -7,7 +7,7 @@ import { useState } from "react";
 import { authClient } from "@/auth/client";
 import { apiKeyPlugin } from "@/auth/plugins/api-key";
 import { couldnt, errMessage, firstNonEmpty } from "@/lib/utils";
-import { DestructiveConfirmDialog } from "@/shared/ui/destructive-confirm-dialog";
+import { DestructiveConfirmDialog } from "@/shared/ui/feedback/destructive-confirm-dialog";
 
 export interface DeleteApiKeyDialogProps {
   open: boolean;

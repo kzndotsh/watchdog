@@ -17,13 +17,13 @@ vi.mock("@/lib/orpc-client", async () =>
 
 // Linked titles come from `evidence.getMany` (#559): never the Case's whole Evidence list.
 
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });
 
 import { ClaimsSection } from "@/domains/dossier/components/claims-section";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import {
   lastProcedureInput,
   matchesChoice,

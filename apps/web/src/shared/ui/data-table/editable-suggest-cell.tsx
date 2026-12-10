@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 
 import { cn } from "@/lib/utils";
-import { CONTROL_CELL_SHELL } from "@/shared/ui/control-chrome";
-import type { FieldSelectOption } from "@/shared/ui/field-select";
+import { CONTROL_CELL_SHELL } from "@/shared/ui/fields/control-chrome";
+import type { FieldSelectOption } from "@/shared/ui/fields/field-select";
 import {
   Combobox,
   ComboboxContent,

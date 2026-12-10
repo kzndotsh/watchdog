@@ -37,7 +37,7 @@ vi.mock("#ui/components/dropdown-menu", () => ({
 
 import { entityRowActions } from "@/domains/entities/lib/entity-row-actions";
 import type { EntityRecord } from "@/domains/entities/types";
-import { RowActionsMenu } from "@/shared/ui/row-actions-menu";
+import { RowActionsMenu } from "@/shared/ui/actions/row-actions-menu";
 import { testId } from "@watchdog/domain/test-kit";
 
 const ENTITY: EntityRecord = {

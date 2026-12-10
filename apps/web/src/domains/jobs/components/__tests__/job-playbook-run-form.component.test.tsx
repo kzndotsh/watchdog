@@ -18,7 +18,7 @@ vi.mock("@tanstack/react-router", () => ({
   ),
 }));
 
-vi.mock("@/shared/ui/entity-combobox", () => ({
+vi.mock("@/shared/ui/fields/entity-combobox", () => ({
   EntityCombobox: () => null,
 }));
 

@@ -3,7 +3,7 @@ import type { KeyboardEvent, ReactNode } from "react";
 
 import { Input } from "#ui/components/input";
 import { cn } from "@/lib/utils";
-import { CONTROL_CELL } from "@/shared/ui/control-chrome";
+import { CONTROL_CELL } from "@/shared/ui/fields/control-chrome";
 
 type Props = {
   value: string;

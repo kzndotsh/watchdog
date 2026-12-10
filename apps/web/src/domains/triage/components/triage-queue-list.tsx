@@ -9,15 +9,15 @@ import {
 } from "@/domains/triage/lib/queue-run-groups";
 import type { ListDensity } from "@/shared/lib/list/list-display-store";
 import { queueRowCopyActions } from "@/shared/lib/queue-row-actions";
-import { ActionsContextMenu } from "@/shared/ui/actions-context-menu";
-import { Chip } from "@/shared/ui/chip";
-import { CollapsibleRowTrigger } from "@/shared/ui/collapsible-row-trigger";
-import { groupItemsByDay } from "@/shared/ui/group-by-day";
-import { QueueDayGroup } from "@/shared/ui/queue-day-group";
-import { QueueRow } from "@/shared/ui/queue-row";
-import { QueueRowInstantMeta } from "@/shared/ui/queue-row-instant-meta";
-import { QueueRowTitle } from "@/shared/ui/queue-row-title";
-import { StatusDot } from "@/shared/ui/status-dot";
+import { ActionsContextMenu } from "@/shared/ui/actions/actions-context-menu";
+import { Chip } from "@/shared/ui/display/chip";
+import { CollapsibleRowTrigger } from "@/shared/ui/display/collapsible-row-trigger";
+import { StatusDot } from "@/shared/ui/display/status-dot";
+import { groupItemsByDay } from "@/shared/ui/queue/group-by-day";
+import { QueueDayGroup } from "@/shared/ui/queue/queue-day-group";
+import { QueueRow } from "@/shared/ui/queue/queue-row";
+import { QueueRowInstantMeta } from "@/shared/ui/queue/queue-row-instant-meta";
+import { QueueRowTitle } from "@/shared/ui/queue/queue-row-title";
 import { playbookLabel } from "@/shared/ui/vocab";
 import type { ProposalQueueItem } from "@watchdog/server/core/proposals";
 

@@ -43,7 +43,7 @@ import {
   useRecordsByIds,
   type PickerPort,
 } from "@/shared/hooks/use-picker-source";
-import { ClickableIdChip } from "@/shared/ui/clickable-id-chip";
+import { ClickableIdChip } from "@/shared/ui/display/clickable-id-chip";
 import {
   evidenceLabel,
   type EvidenceOption,

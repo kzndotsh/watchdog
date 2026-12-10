@@ -16,16 +16,16 @@ import { listPending } from "@/shared/lib/list-pending";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
 import { queryLoadError } from "@/shared/lib/query-load-error";
 import { isQueryPlaceholderData } from "@/shared/lib/query-placeholder";
-import { ActorMention } from "@/shared/ui/actor-mention";
-import { resolveSelectValue } from "@/shared/ui/control-chrome";
-import { EmptyState } from "@/shared/ui/empty-state";
-import { Eyebrow } from "@/shared/ui/eyebrow";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { LoadMore } from "@/shared/ui/load-more";
-import { PendingRegion } from "@/shared/ui/pending-region";
-import { RelativeTime } from "@/shared/ui/relative-time";
-import { SectionHeaderBar } from "@/shared/ui/section-header-bar";
+import { ActorMention } from "@/shared/ui/display/actor-mention";
+import { Eyebrow } from "@/shared/ui/display/eyebrow";
+import { SectionHeaderBar } from "@/shared/ui/display/section-header-bar";
+import { EmptyState } from "@/shared/ui/feedback/empty-state";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import { LoadMore } from "@/shared/ui/feedback/load-more";
+import { PendingRegion } from "@/shared/ui/feedback/pending-region";
+import { resolveSelectValue } from "@/shared/ui/fields/control-chrome";
 import { DashboardActivitySkeletonLayout } from "@/shared/ui/skeletons";
+import { RelativeTime } from "@/shared/ui/time/relative-time";
 import {
   StatusBadge,
   TaskStatusBadge,

@@ -21,9 +21,9 @@ import { Label } from "#ui/components/label";
 import { Skeleton } from "#ui/components/skeleton";
 import { Spinner } from "#ui/components/spinner";
 import { DelayedSkeleton } from "@/auth/ui/delayed-skeleton";
-import { FormSection } from "@/shared/ui/form-section";
+import { toast } from "@/shared/ui/feedback/toast";
+import { FormSection } from "@/shared/ui/fields/form-section";
 import { Button } from "@/shared/ui/primitives/button";
-import { toast } from "@/shared/ui/toast";
 
 import { PasswordStrengthMeter } from "../../password-strength-meter";
 

@@ -44,7 +44,7 @@ export { DossierOverviewSkeletonLayout } from "./dossier/dossier-overview-skelet
 export { DossierNotesSkeletonLayout } from "./dossier/dossier-notes-skeleton-layout";
 export { DossierPanelSkeletonLayout } from "./dossier/dossier-panel-skeleton-layout";
 export { DossierConnectionsSkeletonLayout } from "./dossier/dossier-connections-skeleton-layout";
-export { LoadingRegion } from "@/shared/ui/loading-region";
+export { LoadingRegion } from "@/shared/ui/feedback/loading-region";
 export { SettingsCredentialsSkeleton } from "./settings/settings-credentials-skeleton";
 export { SettingsMembersSkeleton } from "./settings/settings-members-skeleton";
 

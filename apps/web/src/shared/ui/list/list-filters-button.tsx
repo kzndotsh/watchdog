@@ -10,10 +10,10 @@ import { activeFilterKeys } from "@/shared/lib/list/list-filters";
 import { isFilterKey, isQueryValue } from "@/shared/lib/list/list-guards";
 import type { AnyFilterSource, ListHandle } from "@/shared/lib/list/list-types";
 import { prefetchImport } from "@/shared/lib/preload-import";
+import { TabCount } from "@/shared/ui/display/tab-count";
 import { loadFiltersBody } from "@/shared/ui/list/parts/load-popover-bodies";
 import { PopoverBodyFallback } from "@/shared/ui/list/parts/popover-body-fallback";
 import { Button } from "@/shared/ui/primitives/button";
-import { TabCount } from "@/shared/ui/tab-count";
 import {
   emptyFilterValue,
   isActiveFilterValue,

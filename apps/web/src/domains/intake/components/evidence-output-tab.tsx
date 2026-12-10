@@ -1,8 +1,8 @@
 import { Spinner } from "#ui/components/spinner";
 import type { latestEnrichOutput } from "@/domains/intake/lib/evidence";
 import { ArtifactContent } from "@/domains/jobs/components/artifact-content";
-import { EmptyState } from "@/shared/ui/empty-state";
-import { IdChip } from "@/shared/ui/id-chip";
+import { IdChip } from "@/shared/ui/display/id-chip";
+import { EmptyState } from "@/shared/ui/feedback/empty-state";
 import { ENRICHED_MD_ARTIFACT } from "@watchdog/domain/schemas/jobs";
 
 type EvidenceOutputTabProps = {

@@ -23,12 +23,12 @@ import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis"
 import { queryLoadError } from "@/shared/lib/query-load-error";
 import { placeholderDataForQueryKey } from "@/shared/lib/query-placeholder";
 import { TOAST_COPIED } from "@/shared/lib/toast-copy";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { FieldSelect } from "@/shared/ui/field-select";
-import { FormSection } from "@/shared/ui/form-section";
-import { PendingRegion } from "@/shared/ui/pending-region";
+import { RowActionsMenu } from "@/shared/ui/actions/row-actions-menu";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import { PendingRegion } from "@/shared/ui/feedback/pending-region";
+import { FieldSelect } from "@/shared/ui/fields/field-select";
+import { FormSection } from "@/shared/ui/fields/form-section";
 import { Button } from "@/shared/ui/primitives/button";
-import { RowActionsMenu } from "@/shared/ui/row-actions-menu";
 import { SettingsMembersSkeleton } from "@/shared/ui/skeletons";
 import {
   canManageTeam,

@@ -9,12 +9,12 @@ import { buildCreateIdentifierData } from "@/domains/entities/lib/identifier-wri
 import { orpc } from "@/lib/orpc-client";
 import { errMessage } from "@/lib/utils";
 import { tableComposerKeyDown } from "@/shared/ui/data-table";
+import { toast } from "@/shared/ui/feedback/toast";
 import { isHandleWithoutPlatform } from "@/shared/ui/identifiers/commit-identifier-field";
 import {
   identifierCreateCanSubmit,
   useIdentifierCreateForm,
 } from "@/shared/ui/identifiers/identifier-composer";
-import { toast } from "@/shared/ui/toast";
 import { HANDLE_REQUIRES_PLATFORM } from "@watchdog/domain/schemas/graph";
 import { normalizeIdentifierPlatform } from "@watchdog/domain/schemas/shared";
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Eyebrow } from "@/shared/ui/eyebrow";
+import { Eyebrow } from "@/shared/ui/display/eyebrow";
 import { Button, type ButtonSize } from "@/shared/ui/primitives/button";
 
 export type AtomEntry = {

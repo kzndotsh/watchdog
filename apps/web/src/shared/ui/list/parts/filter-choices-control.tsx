@@ -6,7 +6,7 @@ import {
   SelectValue,
 } from "#ui/components/select";
 import { cn } from "@/lib/utils";
-import { CONTROL_TRIGGER } from "@/shared/ui/control-chrome";
+import { CONTROL_TRIGGER } from "@/shared/ui/fields/control-chrome";
 import type { ChoicesFilter } from "@watchdog/domain/schemas/shared";
 
 type FilterChoicesControlProps = {

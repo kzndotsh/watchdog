@@ -1,7 +1,7 @@
 import { Field } from "#ui/components/field";
 import { Label } from "#ui/components/label";
 import { Skeleton } from "#ui/components/skeleton";
-import { FormSection } from "@/shared/ui/form-section";
+import { FormSection } from "@/shared/ui/fields/form-section";
 import { SETTINGS_MEMBERS_SKELETON_ROWS } from "@/shared/ui/skeletons/constants";
 
 /** One member row: name line + `email · role` line, and the row actions button. */

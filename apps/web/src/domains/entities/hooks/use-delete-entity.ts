@@ -5,7 +5,7 @@ import { invalidateAfterEntityChanged } from "@/app/lib/query-invalidation";
 import type { EntityRecord } from "@/domains/entities/types";
 import { orpc } from "@/lib/orpc-client";
 import { couldnt, errMessage } from "@/lib/utils";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 type DeletedEntity = Pick<EntityRecord, "id" | "name" | "slug">;
 

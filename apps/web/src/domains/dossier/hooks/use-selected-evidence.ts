@@ -5,7 +5,7 @@ import { evidenceByIdQuery } from "@/domains/intake/queries";
 import type { EvidenceRecord } from "@/domains/intake/types";
 import { couldnt, errMessage } from "@/lib/utils";
 import { TOAST_EVIDENCE_SELECTION_GONE } from "@/shared/lib/toast-copy";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 type SelectedEvidenceArgs = {
   readonly caseId: string;

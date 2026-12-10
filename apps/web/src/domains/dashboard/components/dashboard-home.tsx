@@ -29,8 +29,8 @@ import { listPending } from "@/shared/lib/list-pending";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
 import { combinedQueryLoadError } from "@/shared/lib/query-load-error";
 import { anyQueryPlaceholderData } from "@/shared/lib/query-placeholder";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { PendingRegion } from "@/shared/ui/pending-region";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import { PendingRegion } from "@/shared/ui/feedback/pending-region";
 import {
   DashboardActivityPanelSkeleton,
   DashboardOverviewSkeleton,

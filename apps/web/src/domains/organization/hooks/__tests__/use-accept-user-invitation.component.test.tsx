@@ -17,7 +17,7 @@ afterEach(() => {
 vi.mock("@/auth/client", () => ({
   authClient: { organization: { acceptInvitation, setActive } },
 }));
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });
@@ -25,7 +25,7 @@ vi.mock("@/shared/ui/toast", async () => {
 import { useAcceptUserInvitation } from "@/domains/organization/hooks/use-accept-user-invitation";
 import { organizationKeys } from "@/domains/organization/queries";
 import { runAuthMutation } from "@/shared/lib/__tests__/helpers/auth-mutation-harness";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 const INVITATION = { id: "inv-1", organizationId: "org-7" };
 

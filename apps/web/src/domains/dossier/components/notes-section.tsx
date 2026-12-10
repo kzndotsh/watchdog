@@ -4,8 +4,8 @@ import { useEntityProseFields } from "@/domains/dossier/hooks/use-entity-prose-f
 import type { EntityRecord } from "@/domains/entities/types";
 import { useUnsavedGuard } from "@/shared/hooks/use-unsaved-guard";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
+import { UnsavedChangesDialog } from "@/shared/ui/feedback/unsaved-changes-dialog";
 import { RichTextEditor } from "@/shared/ui/rich-text";
-import { UnsavedChangesDialog } from "@/shared/ui/unsaved-changes-dialog";
 
 type NotesSectionProps = {
   caseId: string;

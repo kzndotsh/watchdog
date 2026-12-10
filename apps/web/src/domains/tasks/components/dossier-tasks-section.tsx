@@ -11,7 +11,7 @@ import { taskListView } from "@/domains/tasks/queries";
 import { cn } from "@/lib/utils";
 import { useList } from "@/shared/hooks/list/use-list";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
 
 type DossierTasksSectionProps = {
   caseId: string;

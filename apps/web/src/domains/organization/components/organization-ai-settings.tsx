@@ -11,7 +11,7 @@ import { Switch } from "#ui/components/switch";
 import { useUpdateOrganizationSettings } from "@/domains/organization/hooks/use-update-organization-settings";
 import { organizationSettingsQuery } from "@/domains/organization/queries";
 import { couldnt, errMessage } from "@/lib/utils";
-import { FormSection } from "@/shared/ui/form-section";
+import { FormSection } from "@/shared/ui/fields/form-section";
 
 /**
  * The organization's Open in switch (default on). Off hides "Open in

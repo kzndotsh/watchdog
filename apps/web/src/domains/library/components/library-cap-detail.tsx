@@ -14,7 +14,7 @@ import {
   PROVIDER_TIER_LABELS,
 } from "@/domains/library/lib/cap-detail";
 import type { LibraryEntry } from "@/domains/library/types";
-import { ExternalHostLink } from "@/shared/ui/external-host-link";
+import { ExternalHostLink } from "@/shared/ui/display/external-host-link";
 
 export type LibraryCapDetailProps = {
   entry: LibraryEntry;

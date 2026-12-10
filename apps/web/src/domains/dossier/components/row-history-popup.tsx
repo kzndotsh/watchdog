@@ -7,10 +7,10 @@ import {
 } from "@/domains/entities/history/queries";
 import { couldnt, errMessage } from "@/lib/utils";
 import { useListFeed } from "@/shared/hooks/list/use-list-feed";
-import { ActorMention } from "@/shared/ui/actor-mention";
-import { InlineLoading } from "@/shared/ui/inline-loading";
+import { ActorMention } from "@/shared/ui/display/actor-mention";
+import { InlineLoading } from "@/shared/ui/feedback/inline-loading";
 import { Button } from "@/shared/ui/primitives/button";
-import { RelativeTime } from "@/shared/ui/relative-time";
+import { RelativeTime } from "@/shared/ui/time/relative-time";
 import {
   graphHistoryList,
   type GraphHistoryAttribution,

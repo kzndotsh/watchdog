@@ -1,7 +1,7 @@
 import { Building2Icon, ServerIcon, UserIcon } from "lucide-react";
 import type { ComponentType } from "react";
 
-import type { ChipTone } from "@/shared/ui/chip";
+import type { ChipTone } from "@/shared/ui/display/chip";
 import { optionsFromLabels } from "@/shared/ui/vocab/title-case";
 import {
   ENTITY_KINDS,

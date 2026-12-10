@@ -1,6 +1,6 @@
 import type { IntakeEvidenceActions } from "@/domains/intake/hooks/use-intake-actions";
+import { WithTooltip } from "@/shared/ui/display/with-tooltip";
 import { Button } from "@/shared/ui/primitives/button";
-import { WithTooltip } from "@/shared/ui/with-tooltip";
 import {
   DEFAULT_ALLOWED_EGRESS,
   allowsEgressClass,

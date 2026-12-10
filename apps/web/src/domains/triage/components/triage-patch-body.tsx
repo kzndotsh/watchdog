@@ -16,8 +16,8 @@ import { setOpsTicked, toggleOpSkip } from "@/domains/triage/lib/op-selection";
 import { cn } from "@/lib/utils";
 import type { PickerPort } from "@/shared/hooks/use-picker-source";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
-import { EntityMention } from "@/shared/ui/entity-mention";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
+import { EntityMention } from "@/shared/ui/display/entity-mention";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
 import type { EvidenceOption } from "@/shared/ui/intake/evidence-option";
 import { kindLabel } from "@/shared/ui/vocab/kind.lib";
 import {

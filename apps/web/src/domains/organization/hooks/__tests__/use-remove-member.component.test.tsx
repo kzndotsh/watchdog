@@ -6,7 +6,7 @@ const removeMember = vi.hoisted(() => vi.fn());
 vi.mock("@/auth/client", () => ({
   authClient: { organization: { removeMember } },
 }));
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });
@@ -14,7 +14,7 @@ vi.mock("@/shared/ui/toast", async () => {
 import { useRemoveMember } from "@/domains/organization/hooks/use-remove-member";
 import { organizationKeys } from "@/domains/organization/queries";
 import { runAuthMutation } from "@/shared/lib/__tests__/helpers/auth-mutation-harness";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 const SEED = [
   organizationKeys.team(),

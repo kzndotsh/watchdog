@@ -16,7 +16,7 @@ vi.mock("#ui/components/sidebar", () => ({
   SidebarTrigger: () => <button type="button">Menu</button>,
 }));
 
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });
@@ -51,7 +51,7 @@ import {
   type CollectSearch,
 } from "@/domains/collect/lib/collect-search";
 import { TOAST_COLLECT_SELECTION_GONE } from "@/shared/lib/toast-copy";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import {
   matchesChoice,
   matchesQ,

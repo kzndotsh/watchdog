@@ -11,12 +11,12 @@ import {
 import { summarizePatchOpData } from "@/domains/triage/lib/patch-op-summary";
 import { cn } from "@/lib/utils";
 import { useWorkCase } from "@/shared/hooks/use-route-case";
-import { Chip } from "@/shared/ui/chip";
-import { CollapsibleRowTrigger } from "@/shared/ui/collapsible-row-trigger";
-import { IdChip } from "@/shared/ui/id-chip";
+import { Chip } from "@/shared/ui/display/chip";
+import { CollapsibleRowTrigger } from "@/shared/ui/display/collapsible-row-trigger";
+import { IdChip } from "@/shared/ui/display/id-chip";
+import { SectionHeaderBar } from "@/shared/ui/display/section-header-bar";
 import type { EvidenceOption } from "@/shared/ui/intake/evidence-option";
 import { Button } from "@/shared/ui/primitives/button";
-import { SectionHeaderBar } from "@/shared/ui/section-header-bar";
 import { PATCH_RESOURCE_META, PatchOpBadge } from "@/shared/ui/vocab";
 import {
   patchOpResource,

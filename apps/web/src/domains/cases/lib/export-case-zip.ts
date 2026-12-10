@@ -1,6 +1,6 @@
 import { couldnt } from "@/lib/utils";
 import { caseExportZipPath } from "@/shared/lib/api-urls";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 export const TOAST_EXPORT_QUEUED =
   "Large export started. It will appear in Recent activity when it is ready.";

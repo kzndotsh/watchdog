@@ -14,7 +14,8 @@ import { orpc } from "@/lib/orpc-client";
 import { couldnt, errMessage } from "@/lib/utils";
 import { useUnsavedGuard } from "@/shared/hooks/use-unsaved-guard";
 import { fieldErrorList, fieldInvalid } from "@/shared/lib/field-errors";
-import { LocalDateTime } from "@/shared/ui/local-date-time";
+import { StatusDot } from "@/shared/ui/display/status-dot";
+import { UnsavedChangesDialog } from "@/shared/ui/feedback/unsaved-changes-dialog";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -26,8 +27,7 @@ import {
   AlertDialogTitle,
 } from "@/shared/ui/primitives/alert-dialog";
 import { Button } from "@/shared/ui/primitives/button";
-import { StatusDot } from "@/shared/ui/status-dot";
-import { UnsavedChangesDialog } from "@/shared/ui/unsaved-changes-dialog";
+import { LocalDateTime } from "@/shared/ui/time/local-date-time";
 import { putCredentialInputSchema } from "@watchdog/domain/schemas/caps";
 import type { CredentialSlot } from "@watchdog/server/core/vault";
 

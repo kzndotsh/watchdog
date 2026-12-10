@@ -10,7 +10,8 @@ import {
 import { Input } from "#ui/components/input";
 import type { EntityRecord } from "@/domains/entities/types";
 import { useUnsavedGuard } from "@/shared/hooks/use-unsaved-guard";
-import { FieldSelect } from "@/shared/ui/field-select";
+import { UnsavedChangesDialog } from "@/shared/ui/feedback/unsaved-changes-dialog";
+import { FieldSelect } from "@/shared/ui/fields/field-select";
 import { Button } from "@/shared/ui/primitives/button";
 import {
   Dialog,
@@ -20,7 +21,6 @@ import {
   DialogTitle,
 } from "@/shared/ui/primitives/dialog";
 import { RichTextEditor } from "@/shared/ui/rich-text";
-import { UnsavedChangesDialog } from "@/shared/ui/unsaved-changes-dialog";
 import { ENTITY_KIND_OPTIONS } from "@/shared/ui/vocab";
 import {
   trimmedEntityKindSchema,

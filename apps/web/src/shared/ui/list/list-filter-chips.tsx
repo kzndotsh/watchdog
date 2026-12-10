@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { filterChipLabel } from "@/shared/lib/list/list-copy";
 import { activeFilterKeys } from "@/shared/lib/list/list-filters";
 import type { AnyFilterSource, ListHandle } from "@/shared/lib/list/list-types";
-import { Chip } from "@/shared/ui/chip";
+import { Chip } from "@/shared/ui/display/chip";
 import { Button } from "@/shared/ui/primitives/button";
 import type { AnyListDef, FilterKey } from "@watchdog/domain/schemas/shared";
 

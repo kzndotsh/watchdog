@@ -24,16 +24,16 @@ import { runOutcomeDisplay } from "@/domains/jobs/lib/playbook-run-view";
 import { jobProviderCallsQuery } from "@/domains/jobs/queries";
 import type { CapProviderInfo } from "@/domains/jobs/types";
 import { cn } from "@/lib/utils";
-import { ActiveTabBody } from "@/shared/ui/active-tab-body";
-import { ActorMention } from "@/shared/ui/actor-mention";
-import { CodeBlock } from "@/shared/ui/code-block";
-import { DetailContextHeader } from "@/shared/ui/detail-context-header";
-import { DetailContextSep } from "@/shared/ui/detail-context-sep";
-import { DetailEmpty } from "@/shared/ui/detail-empty";
-import { EmptyState } from "@/shared/ui/empty-state";
-import { FormInlineWarning } from "@/shared/ui/form-inline-message";
-import { JsonView } from "@/shared/ui/json-view";
-import { TabCount } from "@/shared/ui/tab-count";
+import { ActiveTabBody } from "@/shared/ui/detail/active-tab-body";
+import { CodeBlock } from "@/shared/ui/detail/code-block";
+import { DetailContextHeader } from "@/shared/ui/detail/detail-context-header";
+import { DetailContextSep } from "@/shared/ui/detail/detail-context-sep";
+import { DetailEmpty } from "@/shared/ui/detail/detail-empty";
+import { JsonView } from "@/shared/ui/detail/json-view";
+import { ActorMention } from "@/shared/ui/display/actor-mention";
+import { TabCount } from "@/shared/ui/display/tab-count";
+import { EmptyState } from "@/shared/ui/feedback/empty-state";
+import { FormInlineWarning } from "@/shared/ui/fields/form-inline-message";
 import {
   StatusInk,
   capabilityLabel,

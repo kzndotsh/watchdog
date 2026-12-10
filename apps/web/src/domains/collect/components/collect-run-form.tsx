@@ -11,7 +11,7 @@ import {
 import type { CapRunPrefill } from "@/domains/jobs/lib/cap-run-input";
 import type { CapListItem, PlaybookListItem } from "@/domains/jobs/types";
 import type { PickerPort } from "@/shared/hooks/use-picker-source";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
 
 export type CollectRunFormProps = {
   runMode: CollectRunMode;

@@ -23,7 +23,7 @@ vi.mock("#ui/components/sidebar", () => ({
   ),
 }));
 
-vi.mock("@/shared/ui/with-tooltip", () => ({
+vi.mock("@/shared/ui/display/with-tooltip", () => ({
   WithTooltip: ({ children }: { children: React.ReactNode }) => children,
 }));
 

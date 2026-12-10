@@ -16,9 +16,10 @@ import type {
 import { entityPickerPort } from "@/domains/entities/queries";
 import { evidencePickerPort } from "@/domains/intake/queries";
 import { isConfirmedBlocked } from "@/shared/lib/confirmed-evidence";
-import { FieldCombobox } from "@/shared/ui/field-combobox";
-import { FieldSelect } from "@/shared/ui/field-select";
-import { FormInlineWarning } from "@/shared/ui/form-inline-message";
+import { FieldCombobox } from "@/shared/ui/fields/field-combobox";
+import { FieldSelect } from "@/shared/ui/fields/field-select";
+import { FormInlineWarning } from "@/shared/ui/fields/form-inline-message";
+import { SearchedEntityCombobox } from "@/shared/ui/fields/searched-entity-combobox";
 import { SearchedEvidencePicker } from "@/shared/ui/intake/searched-evidence-picker";
 import { Button } from "@/shared/ui/primitives/button";
 import {
@@ -28,7 +29,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/ui/primitives/dialog";
-import { SearchedEntityCombobox } from "@/shared/ui/searched-entity-combobox";
 import { CONFIDENCE_OPTIONS } from "@/shared/ui/vocab";
 import {
   ANY_KIND_PEERS,

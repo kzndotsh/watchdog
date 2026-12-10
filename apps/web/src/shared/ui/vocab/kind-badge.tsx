@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
-import { Chip } from "@/shared/ui/chip";
+import { Chip } from "@/shared/ui/display/chip";
 import { EntityKindIcon } from "@/shared/ui/vocab/entity-kind-icon";
 import {
   isEntityKind,

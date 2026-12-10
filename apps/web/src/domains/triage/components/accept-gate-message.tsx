@@ -1,4 +1,4 @@
-import { FormInlineWarning } from "@/shared/ui/form-inline-message";
+import { FormInlineWarning } from "@/shared/ui/fields/form-inline-message";
 import { CONFIRMED_REQUIRES_EVIDENCE } from "@watchdog/domain/policy/confirmed-evidence";
 
 export function AcceptGateMessage({

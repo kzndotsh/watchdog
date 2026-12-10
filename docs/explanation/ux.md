@@ -32,7 +32,7 @@ The shell (Page, header, toolbar) stays mounted; only the data region swaps stat
 | Failure | Surface |
 | --- | --- |
 | Field validation | Input or Field helper, never a toast |
-| Transient mutation fail / OK | Toast (`shared/ui/toast`) |
+| Transient mutation fail / OK | Toast (`shared/ui/feedback/toast`) |
 | Region or route load fail | `FetchErrorAlert` in the data region |
 | Blocking policy (e.g. dual-control) | Inline Alert, not a toast |
 | Destructive confirm fail | Inline error inside the dialog; stay open |

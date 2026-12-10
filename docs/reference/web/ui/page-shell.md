@@ -1,6 +1,6 @@
 # UI: page shell
 
-`Page`, `PageHeader`, the trail, and who owns them. Pixel measurements live in the components (`shared/layout/`, `shared/ui/split-view.tsx`), not here.
+`Page`, `PageHeader`, the trail, and who owns them. Pixel measurements live in the components (`shared/layout/`, `shared/ui/queue/split-view.tsx`), not here.
 
 ## Page shell
 

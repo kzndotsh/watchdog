@@ -1,6 +1,6 @@
 import { Skeleton } from "#ui/components/skeleton";
 import { cn } from "@/lib/utils";
-import { LoadingRegion } from "@/shared/ui/loading-region";
+import { LoadingRegion } from "@/shared/ui/feedback/loading-region";
 import {
   RICH_TEXT_TOOLBAR_MIN_HEIGHT_CLASS,
   shellMinHeight,

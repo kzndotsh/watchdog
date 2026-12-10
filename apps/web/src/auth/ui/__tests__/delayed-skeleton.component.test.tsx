@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { DelayedSkeleton } from "@/auth/ui/delayed-skeleton";
 import { SKELETON_DELAY_CLASS } from "@/shared/lib/skeleton-delay";
-import { LoadingRegion } from "@/shared/ui/loading-region";
+import { LoadingRegion } from "@/shared/ui/feedback/loading-region";
 
 describe("skeleton show-delay structure", () => {
   it("DelayedSkeleton keeps the skeleton mounted inside the delay wrapper", () => {

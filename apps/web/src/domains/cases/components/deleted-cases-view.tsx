@@ -18,11 +18,11 @@ import { useList } from "@/shared/hooks/list/use-list";
 import { useListDisplay } from "@/shared/hooks/list/use-list-display";
 import { Page } from "@/shared/layout/page";
 import { PageHeader } from "@/shared/layout/page-header";
+import { WithTooltip } from "@/shared/ui/display/with-tooltip";
 import { ListBody, ListCount, ListToolbar } from "@/shared/ui/list";
-import { LocalDateTime } from "@/shared/ui/local-date-time";
 import { Button } from "@/shared/ui/primitives/button";
 import { QueueSkeleton } from "@/shared/ui/skeletons";
-import { WithTooltip } from "@/shared/ui/with-tooltip";
+import { LocalDateTime } from "@/shared/ui/time/local-date-time";
 import type { deletedCaseList } from "@watchdog/domain/schemas/cases";
 import type {
   ListSearch,

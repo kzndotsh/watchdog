@@ -1,7 +1,7 @@
 import { Separator } from "#ui/components/separator";
 import { Skeleton } from "#ui/components/skeleton";
 import { cn } from "@/lib/utils";
-import { CARD_SURFACE } from "@/shared/ui/form-section";
+import { CARD_SURFACE } from "@/shared/ui/fields/form-section";
 import {
   SETTINGS_CREDENTIALS_SKELETON_CONNECTED_ROWS,
   SETTINGS_CREDENTIALS_SKELETON_DISCONNECTED_ROWS,

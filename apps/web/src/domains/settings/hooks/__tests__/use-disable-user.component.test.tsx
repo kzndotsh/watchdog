@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 const banUser = vi.hoisted(() => vi.fn());
 
 vi.mock("@/auth/client", () => ({ authClient: { admin: { banUser } } }));
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });
@@ -12,7 +12,7 @@ import { useDisableUser } from "@/domains/settings/hooks/use-disable-user";
 import { credentialsKeys, usersKeys } from "@/domains/settings/queries";
 import { runAuthMutation } from "@/shared/lib/__tests__/helpers/auth-mutation-harness";
 import { TOAST_USER_DISABLED } from "@/shared/lib/toast-copy";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 const SEED = [usersKeys.all, credentialsKeys.all];
 

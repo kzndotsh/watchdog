@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import type { ComponentType } from "react";
 
-import type { ChipTone } from "@/shared/ui/chip";
+import type { ChipTone } from "@/shared/ui/display/chip";
 import {
   patchOpVerbLabel,
   patchResourceLabel,

@@ -6,7 +6,7 @@ import { useCasesContext } from "@/domains/cases/hooks/use-cases-context";
 import { collectRunTargetValue } from "@/domains/collect/lib/collect-run-target";
 import { runBlockedReason } from "@/domains/library/lib/library-readiness";
 import type { LibraryEntry } from "@/domains/library/types";
-import { FieldSelect } from "@/shared/ui/field-select";
+import { FieldSelect } from "@/shared/ui/fields/field-select";
 import { Button } from "@/shared/ui/primitives/button";
 
 export type LibraryRunOnProps = {

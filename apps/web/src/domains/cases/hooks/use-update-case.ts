@@ -8,7 +8,7 @@ import { buildUpdateCaseData } from "@/domains/cases/lib/case-write";
 import { orpc } from "@/lib/orpc-client";
 import { couldnt, errMessage } from "@/lib/utils";
 import { TOAST_CASE_UPDATED } from "@/shared/lib/toast-copy";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import type { EgressClass } from "@watchdog/domain/schemas/shared";
 
 /** Update a Case (name, description, allowed egress). A rename can change the slug, so it re-routes. */

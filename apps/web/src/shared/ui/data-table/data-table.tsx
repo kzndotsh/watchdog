@@ -30,7 +30,7 @@ import {
 import { cn } from "@/lib/utils";
 import type { AppAction } from "@/shared/lib/app-action";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
-import { ActionsContextMenu } from "@/shared/ui/actions-context-menu";
+import { ActionsContextMenu } from "@/shared/ui/actions/actions-context-menu";
 import { TABLE_BODY_SKELETON_ROW_COUNT } from "@/shared/ui/skeletons";
 
 import { ColumnSortContext } from "./column-sort-context";

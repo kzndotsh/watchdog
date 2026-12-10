@@ -8,8 +8,8 @@ import { Label } from "#ui/components/label";
 import { Spinner } from "#ui/components/spinner";
 import { UserAvatar } from "@/auth/ui/user/user-avatar";
 import { cn, couldnt, errMessage, firstNonEmpty } from "@/lib/utils";
+import { toast } from "@/shared/ui/feedback/toast";
 import { Button } from "@/shared/ui/primitives/button";
-import { toast } from "@/shared/ui/toast";
 
 export interface ChangeAvatarProps {
   className?: string;

@@ -10,6 +10,7 @@ import type { ReactNode } from "react";
 import { copyText } from "@/shared/hooks/use-copy-text";
 import { isConfirmedBlocked } from "@/shared/lib/confirmed-evidence";
 import { TOAST_COPIED, TOAST_COULDNT_COPY } from "@/shared/lib/toast-copy";
+import { RowActionsMenu } from "@/shared/ui/actions/row-actions-menu";
 import {
   DataTableColumnHeader,
   EditableSelectCell,
@@ -19,6 +20,7 @@ import {
 } from "@/shared/ui/data-table";
 import type { ServerTableFeatures } from "@/shared/ui/data-table/server-table-features";
 import { createTableActionsContext } from "@/shared/ui/data-table/table-actions-context";
+import { toast } from "@/shared/ui/feedback/toast";
 import {
   tryCommitIdentifierPlatform,
   tryCommitIdentifierType,
@@ -31,9 +33,7 @@ import {
 import { IdentifierNotesCell } from "@/shared/ui/identifiers/identifier-notes-cell";
 import { identifierRowActions } from "@/shared/ui/identifiers/identifier-row-actions";
 import { Button } from "@/shared/ui/primitives/button";
-import { RelativeTime } from "@/shared/ui/relative-time";
-import { RowActionsMenu } from "@/shared/ui/row-actions-menu";
-import { toast } from "@/shared/ui/toast";
+import { RelativeTime } from "@/shared/ui/time/relative-time";
 import {
   CONFIDENCE_OPTIONS,
   IDENTIFIER_PLATFORM_OPTIONS,

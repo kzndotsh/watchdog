@@ -4,7 +4,7 @@ import { invalidateAfterOrganizationChange } from "@/app/lib/query-invalidation"
 import { authClient } from "@/auth/client";
 import { organizationKeys } from "@/domains/organization/queries";
 import { couldnt, errMessage, messageOr } from "@/lib/utils";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 /** Remove a member (variable: member id or email), then refresh the team list. */
 export function useRemoveMember() {

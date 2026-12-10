@@ -30,6 +30,7 @@ import { CreateOrganizationForm } from "@/domains/organization/components/create
 import { OrgAvatar } from "@/domains/organization/components/org-avatar";
 import { useReloadIntoOrganization } from "@/domains/organization/hooks/use-reload-into-organization";
 import { couldnt } from "@/lib/utils";
+import { toast } from "@/shared/ui/feedback/toast";
 import {
   Dialog,
   DialogContent,
@@ -37,7 +38,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/ui/primitives/dialog";
-import { toast } from "@/shared/ui/toast";
 
 /** Sidebar control for the active organization: switch, or create another. */
 export function OrgSwitcher() {

@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import type { ListOption, ListRefSource } from "@/shared/lib/list/list-types";
-import { CONTROL_HEIGHT } from "@/shared/ui/control-chrome";
+import { CONTROL_HEIGHT } from "@/shared/ui/fields/control-chrome";
 import {
   Combobox,
   ComboboxContent,
