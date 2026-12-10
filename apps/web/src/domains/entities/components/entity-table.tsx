@@ -149,7 +149,7 @@ function EntityTableActive({
   const createButton = (
     <Button
       type="button"
-      size="sm"
+      size="lg"
       onClick={() => {
         if (isComposing) {
           closeComposer();
