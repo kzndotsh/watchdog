@@ -35,18 +35,19 @@ function CollectQueueRowSkeleton({
             <Skeleton className={cn(CHIP_SIZE_CLASS.md, "w-9 shrink-0")} />
           ) : null}
         </div>
-        {shouldShowHint ? (
-          <span className="text-fg-secondary truncate text-xs">
-            <Skeleton className="inline-block h-3 w-28 max-w-[70%] align-middle" />
-          </span>
-        ) : null}
-        <QueueRowMeta>
-          <Skeleton className="inline-block h-3 w-14 align-middle tabular-nums" />
-          <span aria-hidden>·</span>
-          <Skeleton className="inline-block h-3 w-12 align-middle" />
-          <span aria-hidden>·</span>
+        <QueueRowMeta className="flex-nowrap">
+          <Skeleton className="inline-block h-3 w-14 shrink-0 align-middle tabular-nums" />
+          {shouldShowHint ? (
+            <>
+              <span aria-hidden>·</span>
+              <Skeleton className="inline-block h-3 w-28 max-w-[50%] align-middle" />
+            </>
+          ) : null}
           <Skeleton
-            className={cn(CHIP_SIZE_CLASS.md, "w-[4.5rem] shrink-0 opacity-80")}
+            className={cn(
+              CHIP_SIZE_CLASS.md,
+              "ml-auto w-[4.5rem] shrink-0 opacity-80"
+            )}
           />
         </QueueRowMeta>
       </span>

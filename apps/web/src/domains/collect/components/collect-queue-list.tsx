@@ -117,12 +117,11 @@ export function CollectQueueList({
                     )}
                     {runOutcomeChip(row)}
                   </div>
-                  {row.hint !== null && row.hint !== "" ? (
-                    <span className="text-fg-secondary truncate text-xs">
-                      {row.hint}
-                    </span>
-                  ) : null}
-                  <QueueRowInstantMeta value={row.when} id={row.id} />
+                  <QueueRowInstantMeta
+                    value={row.when}
+                    id={row.id}
+                    summary={row.hint}
+                  />
                 </QueueRow>
               </li>
             );

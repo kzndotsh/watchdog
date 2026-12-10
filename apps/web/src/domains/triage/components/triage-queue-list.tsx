@@ -51,11 +51,13 @@ function ProposalRow({ proposal, selectedId, density, onSelect }: RowProps) {
         <QueueRowTitle className="font-sans">
           {proposalTitle(proposal)}
         </QueueRowTitle>
-        <span className="text-muted-foreground truncate text-xs">
-          {opLabel(proposal.opCounts)}
-          {proposal.evidenceCount > 0 ? ` · ${proposal.evidenceCount} ev` : ""}
-        </span>
-        <QueueRowInstantMeta value={proposal.createdAt} id={proposal.id} />
+        <QueueRowInstantMeta
+          value={proposal.createdAt}
+          id={proposal.id}
+          summary={`${opLabel(proposal.opCounts)}${
+            proposal.evidenceCount > 0 ? ` · ${proposal.evidenceCount} ev` : ""
+          }`}
+        />
       </QueueRow>
     </li>
   );
