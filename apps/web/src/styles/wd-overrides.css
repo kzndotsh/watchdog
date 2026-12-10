@@ -35,6 +35,29 @@
   Select triggers: border tint + outer ring.
   Writing fields: border tint only (no outer ring — avoids border + halo double line).
 */
+/*
+  Resting field edge at 3:1 (WCAG 1.4.11). Borderless table-cell editors opt out with
+  `border-transparent`; an invalid field keeps its destructive edge. Sits above the focus rules so
+  they still win.
+*/
+:is(
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="select-trigger"],
+  [data-slot="input-group"],
+  [data-slot="checkbox"],
+  [data-slot="radio-group-item"],
+  [data-slot="combobox-chips"],
+  [data-slot="rich-text-editor"]
+):not(
+  .border-transparent,
+  [aria-invalid="true"],
+  [data-invalid],
+  [data-checked]
+) {
+  border-color: var(--field-edge);
+}
+
 [data-slot="select-trigger"]:focus-visible,
 [data-slot="field-trigger"]:focus-visible,
 .wd-field-trigger:focus-visible {

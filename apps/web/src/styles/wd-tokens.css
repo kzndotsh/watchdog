@@ -34,6 +34,9 @@
   /* App chrome (the sidebar): a step off the canvas in light so the working area reads as the
      page; the canvas itself in dark, where the hairline is enough. */
   --wd-chrome: oklch(0.975 0 0);
+  /* Field edge: 3:1 against every surface a field sits on (WCAG 1.4.11), because the edge is
+     all that marks an input as one. Set in wd-overrides.css: shadcn also fills with --input. */
+  --wd-field-edge: oklch(0.64 0 0);
   /* Interaction overlays: laid over whatever surface the row or control sits on. */
   --wd-overlay-1: oklch(0 0 0 / 4%);
   --wd-overlay-2: oklch(0 0 0 / 7%);
@@ -77,6 +80,7 @@
   --line-subtle: var(--wd-gray-4); /* row and section dividers */
   --line: var(--wd-gray-5); /* control edges */
   --line-strong: var(--wd-gray-6); /* hovered or emphasised control edge */
+  --field-edge: var(--wd-field-edge); /* input, select, checkbox border */
   --fg: var(--wd-gray-10);
   --fg-secondary: var(--wd-gray-9);
   --fg-tertiary: var(--wd-gray-8);
