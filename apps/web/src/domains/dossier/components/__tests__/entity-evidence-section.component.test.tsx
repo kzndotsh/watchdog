@@ -25,7 +25,7 @@ import { evidenceList } from "@watchdog/domain/schemas/evidence";
 import { testCaseId } from "@watchdog/domain/schemas/testing";
 import { testId } from "@watchdog/domain/test-kit";
 
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });
@@ -54,7 +54,7 @@ vi.mock("@/domains/intake/components/dump-dialogs", () => ({
 
 import { EntityEvidenceSection } from "@/domains/dossier/components/entity-evidence-section";
 import { TOAST_EVIDENCE_SELECTION_GONE } from "@/shared/lib/toast-copy";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import { procedureDouble } from "@/testing/orpc-client";
 import { preloadSharedLazyChunks } from "@/testing/shared-lazy-chunks";
 

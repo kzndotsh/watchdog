@@ -13,7 +13,8 @@ import {
   TOAST_IMPORT_FAILED,
   TOAST_IMPORT_LOADING,
 } from "@/shared/lib/toast-copy";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import { toast } from "@/shared/ui/feedback/toast";
 import { Button } from "@/shared/ui/primitives/button";
 import {
   Dialog,
@@ -23,7 +24,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/ui/primitives/dialog";
-import { toast } from "@/shared/ui/toast";
 
 type Props = {
   open: boolean;

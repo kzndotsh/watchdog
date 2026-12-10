@@ -7,7 +7,7 @@ import { EvidenceDetailHeader } from "@/domains/intake/components/evidence-detai
 import { EvidenceHeaderActions } from "@/domains/intake/components/evidence-header-actions";
 import type { IntakeEvidenceActions } from "@/domains/intake/hooks/use-intake-actions";
 import type { EvidenceRecord } from "@/domains/intake/types";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
 import { capabilityLabel } from "@/shared/ui/vocab";
 import {
   emptyEntityPickerPort,

@@ -23,7 +23,7 @@ import type { CollectQueueItem } from "@watchdog/server/core/jobs";
 
 const toastInfo = vi.hoisted(() => vi.fn());
 
-vi.mock("@/shared/ui/toast", () => ({ toast: { info: toastInfo } }));
+vi.mock("@/shared/ui/feedback/toast", () => ({ toast: { info: toastInfo } }));
 
 // The Run form's side reads: not what these tests are about.
 vi.mock("@/domains/entities/queries", () => ({

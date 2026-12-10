@@ -1,6 +1,6 @@
 import { Skeleton } from "#ui/components/skeleton";
 import { cn } from "@/lib/utils";
-import { CHIP_SIZE_CLASS } from "@/shared/ui/chip";
+import { CHIP_SIZE_CLASS } from "@/shared/ui/display/chip";
 import { ENTITY_NODE_SHELL_CLASS } from "@/shared/ui/graph/entity-node-chrome";
 import { kindBorder } from "@/shared/ui/graph/graph-styles";
 import type { EntityKind } from "@watchdog/domain/schemas/shared";

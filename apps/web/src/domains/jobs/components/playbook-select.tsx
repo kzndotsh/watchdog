@@ -15,7 +15,7 @@ import {
 } from "@/domains/jobs/lib/playbook-select-group";
 import type { PlaybookListItem } from "@/domains/jobs/types";
 import { cn } from "@/lib/utils";
-import { CONTROL_HEIGHT } from "@/shared/ui/control-chrome";
+import { CONTROL_HEIGHT } from "@/shared/ui/fields/control-chrome";
 import {
   Combobox,
   ComboboxCollection,

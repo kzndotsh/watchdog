@@ -19,7 +19,7 @@ import { orpc } from "@/lib/orpc-client";
 import { couldnt, errMessage } from "@/lib/utils";
 import { useList } from "@/shared/hooks/list/use-list";
 import { scopeOptionalUuid } from "@/shared/lib/query-ingress";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import { patchNeedsConfidence } from "@watchdog/domain/policy/patch-needs-confidence";
 import {
   acceptProposalInputSchema,

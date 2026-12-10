@@ -5,8 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "#ui/components/card";
 import { CreateCaseForm } from "@/domains/cases/components/create-case-form";
 import { useOpenFirstCase } from "@/domains/cases/hooks/use-open-first-case";
 import { deletionPolicyQuery } from "@/domains/cases/queries";
+import { toast } from "@/shared/ui/feedback/toast";
 import { Button } from "@/shared/ui/primitives/button";
-import { toast } from "@/shared/ui/toast";
 
 /**
  * Onboarding's second step: "Create your first Case". Shown on `/onboarding` once the user

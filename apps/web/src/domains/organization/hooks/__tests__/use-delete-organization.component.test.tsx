@@ -15,7 +15,7 @@ afterEach(() => {
 vi.mock("@/auth/client", () => ({
   authClient: { organization: { delete: deleteOrganization } },
 }));
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });

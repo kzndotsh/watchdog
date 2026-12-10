@@ -9,7 +9,7 @@ vi.mock("@/lib/orpc-client", async () =>
 
 import { testId } from "@watchdog/domain/test-kit";
 
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });

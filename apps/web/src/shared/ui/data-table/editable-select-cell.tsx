@@ -1,8 +1,11 @@
 import type { KeyboardEvent } from "react";
 
 import { cn } from "@/lib/utils";
-import { CONTROL_CELL } from "@/shared/ui/control-chrome";
-import { FieldSelect, type FieldSelectOption } from "@/shared/ui/field-select";
+import { CONTROL_CELL } from "@/shared/ui/fields/control-chrome";
+import {
+  FieldSelect,
+  type FieldSelectOption,
+} from "@/shared/ui/fields/field-select";
 
 export type { FieldSelectOption as EditableSelectOption };
 

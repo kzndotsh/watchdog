@@ -4,9 +4,9 @@ import { DashedEmpty } from "@/domains/dashboard/components/dashed-empty";
 import { isTaskDueOverdue } from "@/domains/tasks/lib/due-date";
 import type { TaskRecord } from "@/domains/tasks/types";
 import { cn } from "@/lib/utils";
-import { LocalDateTime } from "@/shared/ui/local-date-time";
+import { SectionHeaderBar } from "@/shared/ui/display/section-header-bar";
 import { Button } from "@/shared/ui/primitives/button";
-import { SectionHeaderBar } from "@/shared/ui/section-header-bar";
+import { LocalDateTime } from "@/shared/ui/time/local-date-time";
 import type { ListTotal } from "@watchdog/domain/schemas/shared";
 
 /** "and 12 more" / "and 990+ more" under the list, from the read's capped total. */

@@ -4,9 +4,9 @@ import { Field, FieldGroup, FieldLabel } from "#ui/components/field";
 import { Input } from "#ui/components/input";
 import type { ConnectionComposerValues } from "@/domains/entities/lib/connection-composer";
 import { entityPickerPort } from "@/domains/entities/queries";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
-import { FieldCombobox } from "@/shared/ui/field-combobox";
-import { SearchedEntityCombobox } from "@/shared/ui/searched-entity-combobox";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
+import { FieldCombobox } from "@/shared/ui/fields/field-combobox";
+import { SearchedEntityCombobox } from "@/shared/ui/fields/searched-entity-combobox";
 import {
   ANY_KIND_PEERS,
   clampEdgePhrase,

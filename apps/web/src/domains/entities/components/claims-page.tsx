@@ -17,10 +17,10 @@ import { useList } from "@/shared/hooks/list/use-list";
 import { useListDisplay } from "@/shared/hooks/list/use-list-display";
 import { useRecordsByIds } from "@/shared/hooks/use-picker-source";
 import { ListScreen } from "@/shared/layout/list-screen";
-import { Chip } from "@/shared/ui/chip";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
-import { EntityMention } from "@/shared/ui/entity-mention";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
+import { Chip } from "@/shared/ui/display/chip";
+import { EntityMention } from "@/shared/ui/display/entity-mention";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
 import { ListBody, ListToolbar } from "@/shared/ui/list";
 import {
   ClaimClassBadge,

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { useUnsavedGuard } from "@/shared/hooks/use-unsaved-guard";
-import { UnsavedChangesDialog } from "@/shared/ui/unsaved-changes-dialog";
+import { UnsavedChangesDialog } from "@/shared/ui/feedback/unsaved-changes-dialog";
 import {
   createTestRouter,
   destroyTestRouter,

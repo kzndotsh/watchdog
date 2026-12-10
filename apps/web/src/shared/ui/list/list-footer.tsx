@@ -5,8 +5,8 @@ import type {
   ListMore,
   ListStatus,
 } from "@/shared/lib/list/list-types";
+import { LoadMore } from "@/shared/ui/feedback/load-more";
 import { ListCount } from "@/shared/ui/list/list-count";
-import { LoadMore } from "@/shared/ui/load-more";
 
 type ListFooterProps = {
   readonly status: ListStatus;

@@ -7,10 +7,10 @@ import type { LibraryEntry, LibraryEntryKind } from "@/domains/library/types";
 import { Page } from "@/shared/layout/page";
 import { PageHeader } from "@/shared/layout/page-header";
 import { RouteNotFoundCenter } from "@/shared/layout/route-not-found-center";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { LIBRARY_ENTRY_PAGE_CLASS } from "@/shared/ui/library-shell";
-import { LoadingRegion } from "@/shared/ui/loading-region";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import { LoadingRegion } from "@/shared/ui/feedback/loading-region";
 import { Button } from "@/shared/ui/primitives/button";
+import { LIBRARY_ENTRY_PAGE_CLASS } from "@/shared/ui/shells/library-shell";
 import { LibraryEntrySkeleton } from "@/shared/ui/skeletons/library/library-entry-skeleton";
 
 export type LibraryEntryLoaderProps = {

@@ -3,9 +3,9 @@ import { Link } from "@tanstack/react-router";
 import { TRIAGE_PENDING_SEARCH } from "@/config/nav";
 import { DashedEmpty } from "@/domains/dashboard/components/dashed-empty";
 import { proposalTitle } from "@/domains/triage/lib/filters";
+import { SectionHeaderBar } from "@/shared/ui/display/section-header-bar";
 import { Button } from "@/shared/ui/primitives/button";
-import { RelativeTime } from "@/shared/ui/relative-time";
-import { SectionHeaderBar } from "@/shared/ui/section-header-bar";
+import { RelativeTime } from "@/shared/ui/time/relative-time";
 import type { ProposalQueueItem } from "@watchdog/server/core/proposals";
 
 function TriageBody({

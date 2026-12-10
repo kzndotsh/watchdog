@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 import { GuideSection } from "@/routes/_protected/ui/-guide-chrome";
-import { Eyebrow } from "@/shared/ui/eyebrow";
+import { Eyebrow } from "@/shared/ui/display/eyebrow";
 import { STATUS_TONES } from "@/shared/ui/vocab/status.lib";
 import {
   TASK_PRIORITY_TONE_MAP,

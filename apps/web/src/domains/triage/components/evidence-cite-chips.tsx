@@ -2,12 +2,12 @@ import { PaperclipIcon } from "lucide-react";
 import { useMemo } from "react";
 
 import { cn } from "@/lib/utils";
-import { Chip } from "@/shared/ui/chip";
+import { Chip } from "@/shared/ui/display/chip";
+import { WithTooltip } from "@/shared/ui/display/with-tooltip";
 import {
   evidenceLabel,
   type EvidenceOption,
 } from "@/shared/ui/intake/evidence-option";
-import { WithTooltip } from "@/shared/ui/with-tooltip";
 
 type EvidenceCiteChipsProps = {
   options: readonly EvidenceOption[];

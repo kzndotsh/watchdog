@@ -34,19 +34,19 @@ import { listPending } from "@/shared/lib/list-pending";
 import type { ListTagSource } from "@/shared/lib/list/list-types";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
 import { combinedQueryLoadError } from "@/shared/lib/query-load-error";
-import { DetailSelectionError } from "@/shared/ui/detail-selection-error";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { InlineLoading } from "@/shared/ui/inline-loading";
+import { DetailSelectionError } from "@/shared/ui/detail/detail-selection-error";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import { InlineLoading } from "@/shared/ui/feedback/inline-loading";
+import { PendingRegion } from "@/shared/ui/feedback/pending-region";
 import { ListQueue } from "@/shared/ui/list/list-queue";
 // Not the `@/shared/ui/list` barrel: a queue never loads `ListTable` and its table chunk.
 import { ListToolbar } from "@/shared/ui/list/list-toolbar";
-import { PendingRegion } from "@/shared/ui/pending-region";
+import { SplitView } from "@/shared/ui/queue/split-view";
 import {
   CollectDetailSkeleton,
   CollectQueueSkeleton,
   COLLECT_QUEUE_SKELETON_ROW_COUNT,
 } from "@/shared/ui/skeletons";
-import { SplitView } from "@/shared/ui/split-view";
 import { capabilityLabel, playbookLabel } from "@/shared/ui/vocab";
 
 const EMPTY_CAPS: CapListItem[] = [];

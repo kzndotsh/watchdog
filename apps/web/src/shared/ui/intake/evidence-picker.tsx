@@ -9,7 +9,7 @@ import {
 import { cn } from "@/lib/utils";
 import type { PickerSource } from "@/shared/hooks/use-picker-source";
 import { prefetchImport } from "@/shared/lib/preload-import";
-import { Chip } from "@/shared/ui/chip";
+import { Chip } from "@/shared/ui/display/chip";
 import { loadEvidenceChecklist } from "@/shared/ui/intake/evidence-checklist-load";
 import {
   evidenceLabel,

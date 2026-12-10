@@ -14,7 +14,7 @@ vi.mock("@/lib/orpc-client", async () =>
   (await import("@/testing/orpc-client")).orpcClientModuleDouble()
 );
 
-vi.mock("@/shared/ui/field-combobox", () => ({
+vi.mock("@/shared/ui/fields/field-combobox", () => ({
   FieldCombobox: ({
     value,
     onValueChange,
@@ -39,7 +39,7 @@ vi.mock("@/shared/ui/field-combobox", () => ({
   ),
 }));
 
-vi.mock("@/shared/ui/entity-combobox", () => ({
+vi.mock("@/shared/ui/fields/entity-combobox", () => ({
   EntityCombobox: ({
     value,
     onValueChange,

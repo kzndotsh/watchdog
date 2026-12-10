@@ -2,6 +2,30 @@
 
 Which atom for which need, the keyboard contracts, and the traps. The atoms themselves are in `apps/web/src/shared/ui/` (code and JSDoc are the registry); the style guide and specimen page is **`/ui`**. New atoms go in `shared/ui/` and get a `/ui` specimen. One file exports one component (`watchdog/one-component-per-file`); a family of related pieces is a folder of such files with an `index.ts` barrel that callers import from (`skeletons/`: one file per skeleton, grouped by screen, the barrel keeps `@/shared/ui/skeletons` stable), and a helper used by two or more of them lives in a `parts/` folder beside them. `shared/ui` never fetches, mutates, or routes (`guidance`: nothing enforces it) and imports no domain code (`watchdog/shared-ui-no-domain-imports`; a domain-shaped helper it needs lives in `shared/`).
 
+## Where an atom lives
+
+`shared/ui/` has no files at its top level. An atom goes in the folder that names what it is for, with its test in that folder's `__tests__/`:
+
+| Folder | Holds |
+| --- | --- |
+| `actions/` | Action icons, shortcut chords, row and context menus |
+| `data-table/` | The table and its cells |
+| `detail/` | Detail pane chrome: context header, footer, empty state, meta grid, timeline, code and JSON views |
+| `display/` | Read-only pieces: chips, ids, mentions, labels, status dot, tooltip, external links |
+| `feedback/` | Toasts, error alerts, empty and pending states, confirm dialogs |
+| `fields/` | Form fields, comboboxes, form sections, the search field, control chrome |
+| `graph/` | Shared graph chrome |
+| `identifiers/` | Identifier cells, composer and actions |
+| `intake/` | Evidence pickers and options |
+| `list/` | The declared-list kit: toolbar, table, body, Queue column, count |
+| `primitives/` | Watchdog wrappers over vendored shadcn |
+| `queue/` | Queue column pieces and `SplitView` |
+| `rich-text/` | The rich text editor |
+| `shells/` | Class constants shared by a screen and its skeleton |
+| `skeletons/` | Skeleton layouts |
+| `time/` | Relative and local timestamps |
+| `vocab/` | Product vocabulary: kind, confidence, status, priority, patch op |
+
 ## Which atom
 
 | Need | Use |

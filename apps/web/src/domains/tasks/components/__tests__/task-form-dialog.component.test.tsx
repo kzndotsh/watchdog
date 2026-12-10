@@ -20,7 +20,7 @@ const offeredEntities = vi.hoisted(() => [
   { id: "11111111-1111-4111-8111-00000000001e", name: "Target Alpha" },
 ]);
 
-vi.mock("@/shared/ui/searched-entity-combobox", () => ({
+vi.mock("@/shared/ui/fields/searched-entity-combobox", () => ({
   SearchedEntityCombobox: ({
     value,
     onValueChange,
@@ -50,7 +50,7 @@ vi.mock("@/shared/ui/searched-entity-combobox", () => ({
 /** The status the select showed on each committed render. */
 const committedStatuses = vi.hoisted(() => [] as string[]);
 
-vi.mock("@/shared/ui/field-select", () => ({
+vi.mock("@/shared/ui/fields/field-select", () => ({
   FieldSelect: ({
     value,
     options,

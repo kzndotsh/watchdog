@@ -1,6 +1,6 @@
 import { identifierListView } from "@/domains/entities/identifiers/queries";
 import { useList } from "@/shared/hooks/list/use-list";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
 import { IdentifierValueCopyControl } from "@/shared/ui/identifiers/identifier-cells";
 import { ListFooter } from "@/shared/ui/list/list-footer";
 import { LoadingRegion, TableBodySkeletonLayout } from "@/shared/ui/skeletons";

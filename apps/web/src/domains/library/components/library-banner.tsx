@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { LIBRARY_BANNER_CLASS } from "@/shared/ui/library-shell";
+import { LIBRARY_BANNER_CLASS } from "@/shared/ui/shells/library-shell";
 
 export type LibraryBannerProps = {
   label: string;

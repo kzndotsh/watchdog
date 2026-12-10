@@ -14,7 +14,7 @@ import {
 import { placeholderDataForQueryKey } from "@/shared/lib/query-placeholder";
 import { GC_DEFAULT, STALE_DEFAULT } from "@/shared/lib/query-stale";
 import { normalizeEntitySlug } from "@/shared/lib/route-slug";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
 import { entityList } from "@watchdog/domain/schemas/graph";
 import type { EntityKind } from "@watchdog/domain/schemas/shared";
 

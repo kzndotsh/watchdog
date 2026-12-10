@@ -18,13 +18,13 @@ import {
 import type { EvidenceRecord } from "@/domains/intake/types";
 import { cn } from "@/lib/utils";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
-import { ExternalUrl } from "@/shared/ui/external-url";
-import { IdChip } from "@/shared/ui/id-chip";
-import { MetaGrid } from "@/shared/ui/meta-grid";
-import { MetaGridItem } from "@/shared/ui/meta-grid-item";
-import { MetaRow } from "@/shared/ui/meta-row";
+import { MetaGrid } from "@/shared/ui/detail/meta-grid";
+import { MetaGridItem } from "@/shared/ui/detail/meta-grid-item";
+import { MetaRow } from "@/shared/ui/detail/meta-row";
+import { ExternalUrl } from "@/shared/ui/display/external-url";
+import { IdChip } from "@/shared/ui/display/id-chip";
 import { Button } from "@/shared/ui/primitives/button";
-import { RelativeTime } from "@/shared/ui/relative-time";
+import { RelativeTime } from "@/shared/ui/time/relative-time";
 import { KindBadge } from "@/shared/ui/vocab";
 
 function EvidencePreviewBody({

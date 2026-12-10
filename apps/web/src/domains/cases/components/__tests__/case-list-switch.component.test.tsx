@@ -8,7 +8,7 @@ import {
   readLastCaseId,
 } from "@/domains/cases/lib/active-case";
 import type { CaseRecord } from "@/domains/cases/types";
-import { Toaster } from "@/shared/ui/toast";
+import { Toaster } from "@/shared/ui/feedback/toast";
 
 vi.mock("@/shared/layout/app-breadcrumbs", () => ({
   AppBreadcrumbs: () => null,

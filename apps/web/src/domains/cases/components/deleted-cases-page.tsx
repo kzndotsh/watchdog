@@ -5,7 +5,7 @@ import { DeletedCasesView } from "@/domains/cases/components/deleted-cases-view"
 import { deletionPolicyQuery } from "@/domains/cases/queries";
 import { Page } from "@/shared/layout/page";
 import { PageHeader } from "@/shared/layout/page-header";
-import { InlineLoading } from "@/shared/ui/inline-loading";
+import { InlineLoading } from "@/shared/ui/feedback/inline-loading";
 import type { deletedCaseList } from "@watchdog/domain/schemas/cases";
 import type {
   ListSearch,

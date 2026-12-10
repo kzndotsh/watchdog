@@ -24,9 +24,9 @@ import { usePaletteCommands } from "@/shared/hooks/use-palette-commands";
 import { ListScreen } from "@/shared/layout/list-screen";
 import type { AppAction } from "@/shared/lib/app-action";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import { PendingRegion } from "@/shared/ui/feedback/pending-region";
 import { ListToolbar } from "@/shared/ui/list/list-toolbar";
-import { PendingRegion } from "@/shared/ui/pending-region";
 import { Button } from "@/shared/ui/primitives/button";
 import { BoardSkeleton } from "@/shared/ui/skeletons";
 

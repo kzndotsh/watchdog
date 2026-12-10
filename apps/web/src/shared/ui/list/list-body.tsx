@@ -2,10 +2,10 @@ import type { ReactNode } from "react";
 
 import type { ListHandle } from "@/shared/lib/list/list-types";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import { PendingRegion } from "@/shared/ui/feedback/pending-region";
 import { ListEmpty } from "@/shared/ui/list/list-empty";
 import { ListFooter } from "@/shared/ui/list/list-footer";
-import { PendingRegion } from "@/shared/ui/pending-region";
 import type { AnyListDef, FilterKey } from "@watchdog/domain/schemas/shared";
 
 type ListBodyProps<D extends AnyListDef, Item, K extends FilterKey<D>> = {

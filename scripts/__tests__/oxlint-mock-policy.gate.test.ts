@@ -66,7 +66,7 @@ const MOCK_OK: Record<string, string> = {
   ),
   "boundary-toast.test.ts": lines(
     HEAD,
-    'vi.mock("@/shared/ui/toast", () => ({}));'
+    'vi.mock("@/shared/ui/feedback/toast", () => ({}));'
   ),
   "package.test.ts": lines(
     HEAD,

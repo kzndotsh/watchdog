@@ -13,13 +13,13 @@ import {
 import { useCaseOverviewData } from "@/domains/dashboard/hooks/use-case-overview-data";
 import { cn } from "@/lib/utils";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
-import { EmptyState } from "@/shared/ui/empty-state";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { FormSection } from "@/shared/ui/form-section";
-import { RelativeTime } from "@/shared/ui/relative-time";
-import { TabCount } from "@/shared/ui/tab-count";
-import { TimelineDot } from "@/shared/ui/timeline-dot";
-import { TimelineSpine } from "@/shared/ui/timeline-spine";
+import { TimelineDot } from "@/shared/ui/detail/timeline-dot";
+import { TimelineSpine } from "@/shared/ui/detail/timeline-spine";
+import { TabCount } from "@/shared/ui/display/tab-count";
+import { EmptyState } from "@/shared/ui/feedback/empty-state";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import { FormSection } from "@/shared/ui/fields/form-section";
+import { RelativeTime } from "@/shared/ui/time/relative-time";
 import type { ActivityKind } from "@watchdog/domain/schemas/feed";
 import type { ListTotal } from "@watchdog/domain/schemas/shared";
 

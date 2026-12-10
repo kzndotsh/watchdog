@@ -9,7 +9,7 @@ import { groupCapsByCategory } from "@/domains/jobs/lib/cap-match";
 import { capInfoRows, type CapInfoRow } from "@/domains/jobs/lib/cap-run-view";
 import type { CapListItem } from "@/domains/jobs/types";
 import { cn } from "@/lib/utils";
-import { CONTROL_HEIGHT } from "@/shared/ui/control-chrome";
+import { CONTROL_HEIGHT } from "@/shared/ui/fields/control-chrome";
 import {
   Combobox,
   ComboboxCollection,

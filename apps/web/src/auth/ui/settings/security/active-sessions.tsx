@@ -7,7 +7,7 @@ import { Separator } from "#ui/components/separator";
 import { Skeleton } from "#ui/components/skeleton";
 import { DelayedSkeleton } from "@/auth/ui/delayed-skeleton";
 import { cn } from "@/lib/utils";
-import { CARD_SURFACE } from "@/shared/ui/form-section";
+import { CARD_SURFACE } from "@/shared/ui/fields/form-section";
 
 import { ActiveSession } from "./active-session";
 

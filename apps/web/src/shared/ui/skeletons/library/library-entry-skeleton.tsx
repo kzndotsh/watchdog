@@ -7,7 +7,7 @@ import {
   LIBRARY_ENTRY_BACK_ROW_CLASS,
   LIBRARY_ENTRY_BOX_CLASS,
   LIBRARY_ENTRY_MAIN_CLASS,
-} from "@/shared/ui/library-shell";
+} from "@/shared/ui/shells/library-shell";
 
 const FLOW_BOX_COUNT = 3;
 const ASIDE_ROW_COUNT = 5;

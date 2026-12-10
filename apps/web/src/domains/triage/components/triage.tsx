@@ -11,15 +11,15 @@ import type {
 import { useListDisplay } from "@/shared/hooks/list/use-list-display";
 import { Page } from "@/shared/layout/page";
 import { PageHeader } from "@/shared/layout/page-header";
-import { DetailSelectionError } from "@/shared/ui/detail-selection-error";
+import { DetailSelectionError } from "@/shared/ui/detail/detail-selection-error";
+import { PendingRegion } from "@/shared/ui/feedback/pending-region";
 import { ListQueue } from "@/shared/ui/list/list-queue";
 // Not the `@/shared/ui/list` barrel: a queue never loads `ListTable` and its table chunk.
 import { ListToolbar } from "@/shared/ui/list/list-toolbar";
-import { PendingRegion } from "@/shared/ui/pending-region";
 import { Button } from "@/shared/ui/primitives/button";
+import { SplitView } from "@/shared/ui/queue/split-view";
 import { QueueSkeleton } from "@/shared/ui/skeletons";
-import { SplitView } from "@/shared/ui/split-view";
-import { TriageDetailSkeleton } from "@/shared/ui/triage-detail-skeleton";
+import { TriageDetailSkeleton } from "@/shared/ui/skeletons/triage-detail-skeleton";
 
 type TriageProps = {
   /** The route's validated search: the queue's view and `proposalId`. */

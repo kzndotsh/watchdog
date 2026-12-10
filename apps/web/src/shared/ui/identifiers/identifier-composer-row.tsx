@@ -16,7 +16,6 @@ import {
   type PickerPort,
 } from "@/shared/hooks/use-picker-source";
 import { isConfirmedBlocked } from "@/shared/lib/confirmed-evidence";
-import { Chip } from "@/shared/ui/chip";
 import {
   DataTableComposerActions,
   DataTableComposerRow,
@@ -24,8 +23,10 @@ import {
   EditableSuggestCell,
   EditableTextCell,
 } from "@/shared/ui/data-table";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
-import { FormInlineWarning } from "@/shared/ui/form-inline-message";
+import { Chip } from "@/shared/ui/display/chip";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
+import { FormInlineWarning } from "@/shared/ui/fields/form-inline-message";
+import { SearchedEntityCombobox } from "@/shared/ui/fields/searched-entity-combobox";
 import { isHandleWithoutPlatform } from "@/shared/ui/identifiers/commit-identifier-field";
 import {
   PLATFORM_OPTIONS,
@@ -42,7 +43,6 @@ import {
 } from "@/shared/ui/intake/evidence-option";
 import { SearchedEvidencePicker } from "@/shared/ui/intake/searched-evidence-picker";
 import { Button } from "@/shared/ui/primitives/button";
-import { SearchedEntityCombobox } from "@/shared/ui/searched-entity-combobox";
 import {
   identifierPlatformOptionMatchesQuery,
   CONFIDENCE_OPTIONS,

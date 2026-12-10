@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
-import { SectionLabel } from "@/shared/ui/section-label";
+import { SectionLabel } from "@/shared/ui/display/section-label";
 
 export const GUIDE_NAV = [
   { id: "foundations", label: "Foundations" },

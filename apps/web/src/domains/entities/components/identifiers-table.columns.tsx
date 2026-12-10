@@ -7,6 +7,7 @@ import type {
 
 import type { CaseIdentifierRecord } from "@/domains/entities/identifiers/types";
 import { isConfirmedBlocked } from "@/shared/lib/confirmed-evidence";
+import { RowActionsMenu } from "@/shared/ui/actions/row-actions-menu";
 import {
   DataTableColumnHeader,
   EditableSelectCell,
@@ -15,6 +16,7 @@ import {
 } from "@/shared/ui/data-table";
 import type { ServerTableFeatures } from "@/shared/ui/data-table/server-table-features";
 import { createTableActionsContext } from "@/shared/ui/data-table/table-actions-context";
+import { toast } from "@/shared/ui/feedback/toast";
 import {
   tryCommitIdentifierPlatform,
   tryCommitIdentifierType,
@@ -40,8 +42,6 @@ import {
 } from "@/shared/ui/identifiers/identifier-evidence-cell";
 import { IdentifierNotesCell } from "@/shared/ui/identifiers/identifier-notes-cell";
 import { identifierRowActions } from "@/shared/ui/identifiers/identifier-row-actions";
-import { RowActionsMenu } from "@/shared/ui/row-actions-menu";
-import { toast } from "@/shared/ui/toast";
 import {
   CONFIDENCE_OPTIONS,
   EntityKindGlyph,

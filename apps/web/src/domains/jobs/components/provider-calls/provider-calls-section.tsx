@@ -6,12 +6,12 @@ import { listPending } from "@/shared/lib/list-pending";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
 import { queryEnabledFlag } from "@/shared/lib/query-enabled";
 import { queryLoadError } from "@/shared/lib/query-load-error";
-import { EmptyState } from "@/shared/ui/empty-state";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { FormInlineWarning } from "@/shared/ui/form-inline-message";
-import { IdChip } from "@/shared/ui/id-chip";
-import { InlineLoading } from "@/shared/ui/inline-loading";
-import { PendingRegion } from "@/shared/ui/pending-region";
+import { IdChip } from "@/shared/ui/display/id-chip";
+import { EmptyState } from "@/shared/ui/feedback/empty-state";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import { InlineLoading } from "@/shared/ui/feedback/inline-loading";
+import { PendingRegion } from "@/shared/ui/feedback/pending-region";
+import { FormInlineWarning } from "@/shared/ui/fields/form-inline-message";
 import type {
   ProviderCallCacheHit,
   ProviderCallList,

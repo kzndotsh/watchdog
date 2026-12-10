@@ -23,13 +23,13 @@ import { listPending } from "@/shared/lib/list-pending";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
 import { queryLoadError } from "@/shared/lib/query-load-error";
 import { isQueryPlaceholderData } from "@/shared/lib/query-placeholder";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
-import { CARD_SURFACE } from "@/shared/ui/form-section";
-import { LocalDateTime } from "@/shared/ui/local-date-time";
-import { PendingRegion } from "@/shared/ui/pending-region";
+import { StatusDot } from "@/shared/ui/display/status-dot";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
+import { PendingRegion } from "@/shared/ui/feedback/pending-region";
+import { CARD_SURFACE } from "@/shared/ui/fields/form-section";
 import { Button } from "@/shared/ui/primitives/button";
 import { SettingsCredentialsSkeleton } from "@/shared/ui/skeletons";
-import { StatusDot } from "@/shared/ui/status-dot";
+import { LocalDateTime } from "@/shared/ui/time/local-date-time";
 import type { CredentialSlot } from "@watchdog/server/core/vault";
 
 const EMPTY_CREDENTIAL_SLOTS: CredentialSlot[] = [];

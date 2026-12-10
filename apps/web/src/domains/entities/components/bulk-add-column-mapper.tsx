@@ -6,7 +6,7 @@ import {
   type IdentifierPasteTable,
   type IdentifierPasteTarget,
 } from "@/domains/entities/lib/parse-identifier-paste";
-import { FieldSelect } from "@/shared/ui/field-select";
+import { FieldSelect } from "@/shared/ui/fields/field-select";
 
 type BulkAddColumnMapperProps = {
   table: IdentifierPasteTable;

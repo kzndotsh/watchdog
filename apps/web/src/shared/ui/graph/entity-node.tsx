@@ -1,10 +1,10 @@
 import { cn } from "@/lib/utils";
 import type { AppAction } from "@/shared/lib/app-action";
-import { EYEBROW_CLASS } from "@/shared/ui/eyebrow";
+import { RowActionsMenu } from "@/shared/ui/actions/row-actions-menu";
+import { EYEBROW_CLASS } from "@/shared/ui/display/eyebrow";
 import { ENTITY_NODE_SHELL_CLASS } from "@/shared/ui/graph/entity-node-chrome";
 import { kindBorder } from "@/shared/ui/graph/graph-styles";
 import type { EntityNodeData } from "@/shared/ui/graph/types";
-import { RowActionsMenu } from "@/shared/ui/row-actions-menu";
 import { KindBadge } from "@/shared/ui/vocab";
 
 type EntityNodeProps = {

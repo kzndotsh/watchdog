@@ -11,7 +11,7 @@ import { PageHeader } from "@/shared/layout/page-header";
 import { listPending } from "@/shared/lib/list-pending";
 import { placeholderDeemphasisClass } from "@/shared/lib/placeholder-deemphasis";
 import { queryLoadError } from "@/shared/lib/query-load-error";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
 import { GraphCanvasLoadingRegion } from "@/shared/ui/graph/graph-canvas-loading-region";
 
 // Only a cut snapshot shows it: its chunk (and the counts read) loads then, not with the route.

@@ -5,7 +5,7 @@ import { caseGraphLayout } from "@/domains/entities/components/case-graph/case-g
 import type { GraphSnapshot } from "@/domains/entities/edges/types";
 import { cn } from "@/lib/utils";
 import { useWorkCase } from "@/shared/hooks/use-route-case";
-import { EmptyState } from "@/shared/ui/empty-state";
+import { EmptyState } from "@/shared/ui/feedback/empty-state";
 import { GraphCanvas } from "@/shared/ui/graph/graph-canvas";
 import { GRAPH_CANVAS_PAGE_SHELL_CLASS } from "@/shared/ui/graph/graph-canvas-shell-classes";
 import type { GraphNode } from "@/shared/ui/graph/types";

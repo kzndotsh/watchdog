@@ -4,7 +4,7 @@ import { Checkbox } from "#ui/components/checkbox";
 import { Input } from "#ui/components/input";
 import { cn, couldnt } from "@/lib/utils";
 import type { PickerSource } from "@/shared/hooks/use-picker-source";
-import { Eyebrow } from "@/shared/ui/eyebrow";
+import { Eyebrow } from "@/shared/ui/display/eyebrow";
 import {
   evidenceLabel,
   type EvidenceOption,

@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { formatOpaqueId } from "@/shared/ui/display/format-opaque-id";
+import { groupItemsByDay } from "@/shared/ui/queue/group-by-day";
 import { titleCase } from "@watchdog/domain/schemas/shared";
-
-import { formatOpaqueId } from "../format-opaque-id.ts";
-import { groupItemsByDay } from "../group-by-day.ts";
 
 describe("shared display helpers", () => {
   it("groups items by day", () => {

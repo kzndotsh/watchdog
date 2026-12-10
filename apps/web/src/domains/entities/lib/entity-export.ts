@@ -3,7 +3,7 @@ import { couldnt } from "@/lib/utils";
 import { entityMarkdownExportPath } from "@/shared/lib/api-urls";
 import { dossierPath } from "@/shared/lib/case-path";
 import { TOAST_COPIED } from "@/shared/lib/toast-copy";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import type { OpenInDestination } from "@watchdog/domain/schemas/shared";
 
 const EXTERNAL_AI_URL_MAX = 1800;

@@ -5,8 +5,8 @@ import {
   filterActionsForSurface,
   type AppAction,
 } from "@/shared/lib/app-action";
-import { ActionsContextMenu } from "@/shared/ui/actions-context-menu";
-import { RowActionsMenu } from "@/shared/ui/row-actions-menu";
+import { ActionsContextMenu } from "@/shared/ui/actions/actions-context-menu";
+import { RowActionsMenu } from "@/shared/ui/actions/row-actions-menu";
 
 type TargetActionsHostProps = {
   actions: readonly AppAction[];

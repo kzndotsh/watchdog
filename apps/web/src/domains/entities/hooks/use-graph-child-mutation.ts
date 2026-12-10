@@ -4,7 +4,7 @@ import { useStaleVersionToast } from "@/app/hooks/use-stale-version-toast";
 import { invalidateAfterEntityChanged } from "@/app/lib/query-invalidation";
 import type { EntityScope } from "@/domains/entities/types";
 import { couldnt, errMessage } from "@/lib/utils";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 /** What a screen hooks onto a Graph child write; every field is optional. */
 export type GraphChildMutationCallbacks = {

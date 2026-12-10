@@ -16,7 +16,7 @@ vi.mock("@/app/lib/query-invalidation", () => ({
   invalidateAfterTaskMutation: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });

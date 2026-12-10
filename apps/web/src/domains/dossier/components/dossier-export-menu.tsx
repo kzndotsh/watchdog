@@ -12,8 +12,8 @@ import { useOpenIn } from "@/domains/dossier/hooks/use-open-in";
 import { copyEntityMarkdown } from "@/domains/entities/lib/entity-export";
 import { couldnt, errMessage } from "@/lib/utils";
 import { entityMarkdownExportPath } from "@/shared/lib/api-urls";
+import { toast } from "@/shared/ui/feedback/toast";
 import { Button } from "@/shared/ui/primitives/button";
-import { toast } from "@/shared/ui/toast";
 
 async function handleCopyMarkdown(caseId: string, entitySlug: string) {
   try {

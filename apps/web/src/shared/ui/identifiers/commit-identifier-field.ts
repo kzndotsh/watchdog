@@ -1,4 +1,4 @@
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import { validateIdentifierWrite } from "@watchdog/domain/schemas/graph";
 import {
   normalizeIdentifierPlatform,

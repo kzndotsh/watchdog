@@ -7,8 +7,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "#ui/components/card";
 import { FieldDescription } from "#ui/components/field";
 import { Spinner } from "#ui/components/spinner";
 import { cn } from "@/lib/utils";
+import { toast } from "@/shared/ui/feedback/toast";
 import { Button } from "@/shared/ui/primitives/button";
-import { toast } from "@/shared/ui/toast";
 
 import { OpenEmailButton } from "./open-email-button";
 

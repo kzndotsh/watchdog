@@ -6,7 +6,7 @@ import { TriagePatchBody } from "@/domains/triage/components/triage-patch-body";
 import { useTriageDetailForms } from "@/domains/triage/hooks/use-triage-detail-forms";
 import type { AcceptFormValues } from "@/domains/triage/types";
 import { useRecordsByIdsState } from "@/shared/hooks/use-picker-source";
-import { DetailEmpty } from "@/shared/ui/detail-empty";
+import { DetailEmpty } from "@/shared/ui/detail/detail-empty";
 import type { ProposalRecord } from "@watchdog/server/core/proposals";
 
 type TriageDetailProps = {

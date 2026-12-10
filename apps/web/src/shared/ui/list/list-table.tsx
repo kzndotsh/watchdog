@@ -6,7 +6,7 @@ import type { ListDensity } from "@/shared/lib/list/list-display-store";
 import type { ListHandle } from "@/shared/lib/list/list-types";
 import { DataTable } from "@/shared/ui/data-table/data-table";
 import type { ServerTableFeatures } from "@/shared/ui/data-table/server-table-features";
-import { FetchErrorAlert } from "@/shared/ui/fetch-error-alert";
+import { FetchErrorAlert } from "@/shared/ui/feedback/fetch-error-alert";
 import { ListEmpty } from "@/shared/ui/list/list-empty";
 import { ListFooter } from "@/shared/ui/list/list-footer";
 import type { AnyListDef, FilterKey } from "@watchdog/domain/schemas/shared";

@@ -21,7 +21,7 @@ import { useSlugAvailability } from "@/domains/organization/hooks/use-slug-avail
 import { useUpdateOrganization } from "@/domains/organization/hooks/use-update-organization";
 import { organizationKeys } from "@/domains/organization/queries";
 import { couldnt, errMessage } from "@/lib/utils";
-import { FormSection } from "@/shared/ui/form-section";
+import { FormSection } from "@/shared/ui/fields/form-section";
 import {
   AlertDialog,
   AlertDialogCancel,

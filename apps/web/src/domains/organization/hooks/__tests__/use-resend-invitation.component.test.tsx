@@ -5,7 +5,7 @@ const inviteMember = vi.hoisted(() => vi.fn());
 vi.mock("@/auth/client", () => ({
   authClient: { organization: { inviteMember } },
 }));
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });
@@ -13,7 +13,7 @@ vi.mock("@/shared/ui/toast", async () => {
 import { useResendInvitation } from "@/domains/organization/hooks/use-resend-invitation";
 import { organizationKeys } from "@/domains/organization/queries";
 import { runAuthMutation } from "@/shared/lib/__tests__/helpers/auth-mutation-harness";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 const SEED = [organizationKeys.team(), organizationKeys.userInvitations()];
 

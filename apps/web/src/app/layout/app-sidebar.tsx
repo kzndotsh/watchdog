@@ -41,7 +41,7 @@ import { OrgSwitcher } from "@/domains/organization/components/org-switcher";
 import { SearchButton } from "@/domains/search/components/search-button";
 import { modeLabel, useThemeMode } from "@/shared/layout/theme-toggle";
 import { caseRouteScreen } from "@/shared/lib/case-path";
-import { WithTooltip } from "@/shared/ui/with-tooltip";
+import { WithTooltip } from "@/shared/ui/display/with-tooltip";
 import { trimmedOrUndefined } from "@watchdog/domain/schemas/shared";
 
 function userDisplayName(user: {

@@ -18,10 +18,10 @@ import { buildPlaybookSeedView } from "@/domains/jobs/lib/playbook-seed-view";
 import type { PlaybookListItem } from "@/domains/jobs/types";
 import { cn } from "@/lib/utils";
 import type { PickerPort } from "@/shared/hooks/use-picker-source";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
+import { WithTooltip } from "@/shared/ui/display/with-tooltip";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
 import { ListFilterChips, ListFiltersButton } from "@/shared/ui/list";
 import { Button } from "@/shared/ui/primitives/button";
-import { WithTooltip } from "@/shared/ui/with-tooltip";
 
 /** The Playbook filters have no `ref` or `tags` filter, so they need no option source. */
 const NO_SOURCES = {};

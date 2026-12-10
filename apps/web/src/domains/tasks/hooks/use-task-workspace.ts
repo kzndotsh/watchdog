@@ -38,7 +38,7 @@ import {
   TOAST_TASK_DELETED,
   TOAST_TASK_UPDATED,
 } from "@/shared/lib/toast-copy";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import {
   taskDeleteInputSchema as deleteTaskInputSchema,
   taskReorderInputSchema as reorderTasksInputSchema,

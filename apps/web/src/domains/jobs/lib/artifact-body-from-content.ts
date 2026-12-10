@@ -1,4 +1,4 @@
-import type { ArtifactPreviewBody } from "@/shared/ui/artifact-preview";
+import type { ArtifactPreviewBody } from "@/shared/ui/detail/artifact-preview";
 
 /** Sentinel distinct from any possible artifact text content. */
 export const ARTIFACT_LOADING = Symbol("artifact-loading");

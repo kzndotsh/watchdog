@@ -5,7 +5,8 @@ import { FileDropZone } from "@/domains/intake/components/file-drop-zone";
 import { PasteForm } from "@/domains/intake/components/paste-form";
 import { UrlForm } from "@/domains/intake/components/url-form";
 import type { PickerPort } from "@/shared/hooks/use-picker-source";
-import type { EntityOption } from "@/shared/ui/entity-combobox";
+import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
+import { SearchedEntityCombobox } from "@/shared/ui/fields/searched-entity-combobox";
 import { Button } from "@/shared/ui/primitives/button";
 import {
   Dialog,
@@ -15,7 +16,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/ui/primitives/dialog";
-import { SearchedEntityCombobox } from "@/shared/ui/searched-entity-combobox";
 
 export type DumpModal = "file" | "paste" | "url";
 

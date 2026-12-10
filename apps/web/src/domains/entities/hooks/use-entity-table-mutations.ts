@@ -18,7 +18,7 @@ import {
   TOAST_ENTITY_CREATED,
   TOAST_ENTITY_UPDATED,
 } from "@/shared/lib/toast-copy";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import type { EntityKind } from "@watchdog/domain/schemas/shared";
 
 type UpdateEntityVars = {

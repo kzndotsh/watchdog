@@ -21,7 +21,7 @@ const webSrc = path.join(import.meta.dirname, "../..");
 const MUST_COMPILE = [
   { file: "shared/ui/data-table/data-table.tsx", component: "DataTable" },
   // Destructures props with defaults: the shape that regressed in #389.
-  { file: "shared/ui/section-header-bar.tsx", component: "SectionHeaderBar" },
+  { file: "shared/ui/display/section-header-bar.tsx", component: "SectionHeaderBar" },
   // The list standard (#551): every list screen renders through these, and the compiler is
   // what keeps a toolbar keystroke from re-rendering every row.
   { file: "shared/ui/list/list-toolbar.tsx", component: "ListToolbar" },

@@ -24,7 +24,7 @@ vi.mock("@/shared/layout/providers", () => ({
   ),
 }));
 
-vi.mock("@/shared/ui/toast", () => ({
+vi.mock("@/shared/ui/feedback/toast", () => ({
   Toaster: () => null,
 }));
 

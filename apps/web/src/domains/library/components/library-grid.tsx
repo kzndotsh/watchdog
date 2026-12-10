@@ -3,7 +3,7 @@ import type { LibraryGroup } from "@/domains/library/types";
 import {
   LIBRARY_CARD_GRID_CLASS,
   LIBRARY_GROUP_HEADING_CLASS,
-} from "@/shared/ui/library-shell";
+} from "@/shared/ui/shells/library-shell";
 
 function CardGrid({
   group,

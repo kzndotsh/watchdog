@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { authClient } from "@/auth/client";
 import { organizationKeys } from "@/domains/organization/queries";
 import { couldnt, errMessage, messageOr } from "@/lib/utils";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 /** Decline an invitation addressed to the signed-in user (variable: its id), then refresh the list. */
 export function useDeclineInvitation() {

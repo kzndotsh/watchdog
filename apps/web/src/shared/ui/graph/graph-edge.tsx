@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-import { Eyebrow } from "@/shared/ui/eyebrow";
+import { Eyebrow } from "@/shared/ui/display/eyebrow";
 import {
   getFloatingEdgeParams,
   graphNodeRect,

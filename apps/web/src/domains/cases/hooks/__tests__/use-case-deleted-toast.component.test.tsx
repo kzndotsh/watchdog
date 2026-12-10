@@ -3,7 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { Toaster } from "@/shared/ui/toast";
+import { Toaster } from "@/shared/ui/feedback/toast";
 import { buildCaseRecord, buildRestoredCaseRecord } from "@/testing/records";
 
 vi.mock("@/lib/orpc-client", async () =>

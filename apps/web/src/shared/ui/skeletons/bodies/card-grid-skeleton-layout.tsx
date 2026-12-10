@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import {
   CASE_CARD_MIN_HEIGHT_CLASS,
   CASE_CARD_SHELL_CLASS,
-} from "@/shared/ui/case-card-shell";
+} from "@/shared/ui/shells/case-card-shell";
 import { CARD_GRID_SKELETON_SLOT_COUNT } from "@/shared/ui/skeletons/constants";
 
 export function CardGridSkeletonLayout({

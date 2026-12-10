@@ -4,10 +4,10 @@ import {
   runStepTally,
 } from "@/domains/jobs/lib/playbook-run-view";
 import { cn } from "@/lib/utils";
+import { TimelineDot } from "@/shared/ui/detail/timeline-dot";
+import { TimelineSpine } from "@/shared/ui/detail/timeline-spine";
+import { SectionLabel } from "@/shared/ui/display/section-label";
 import { Button } from "@/shared/ui/primitives/button";
-import { SectionLabel } from "@/shared/ui/section-label";
-import { TimelineDot } from "@/shared/ui/timeline-dot";
-import { TimelineSpine } from "@/shared/ui/timeline-spine";
 import {
   StatusInk,
   capabilityLabel,

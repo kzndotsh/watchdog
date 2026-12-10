@@ -9,7 +9,7 @@ vi.mock("@/lib/orpc-client", async () =>
 
 import { testId } from "@watchdog/domain/test-kit";
 
-vi.mock("@/shared/ui/toast", () => ({
+vi.mock("@/shared/ui/feedback/toast", () => ({
   toast: {
     success: vi.fn(),
     warning: vi.fn(),
@@ -28,7 +28,7 @@ vi.mock("@/app/lib/query-invalidation", () => ({
 
 import { invalidateAfterEvidenceMutation } from "@/app/lib/query-invalidation";
 import { uploadFileEvidence } from "@/domains/intake/lib/upload-file";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 const useMutationMock = vi.hoisted(() => vi.fn());
 

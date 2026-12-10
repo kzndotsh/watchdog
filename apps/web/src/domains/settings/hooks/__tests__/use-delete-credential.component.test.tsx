@@ -5,7 +5,7 @@ const onFailed = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/orpc-client", async () =>
   (await import("@/testing/orpc-client")).orpcClientModuleDouble()
 );
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });
@@ -13,7 +13,7 @@ vi.mock("@/shared/ui/toast", async () => {
 import { useDeleteCredential } from "@/domains/settings/hooks/use-delete-credential";
 import { credentialsKeys, usersKeys } from "@/domains/settings/queries";
 import { runAuthMutation } from "@/shared/lib/__tests__/helpers/auth-mutation-harness";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 import { procedureDouble } from "@/testing/orpc-client";
 
 const deleteCredentialFn = procedureDouble("credentials.delete");

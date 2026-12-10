@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { JobDetailSkeleton } from "@/shared/ui/evidence-detail-skeleton";
+import { JobDetailSkeleton } from "@/shared/ui/skeletons/evidence-detail-skeleton";
 
 /** Collect detail column — composes JobDetailSkeleton (PendingRegion owns LoadingRegion). */
 export function CollectDetailSkeleton({ className }: { className?: string }) {

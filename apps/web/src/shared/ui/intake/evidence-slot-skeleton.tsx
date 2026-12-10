@@ -2,9 +2,9 @@ import { PaperclipIcon } from "lucide-react";
 
 import { Skeleton } from "#ui/components/skeleton";
 import { cn } from "@/lib/utils";
+import { WithTooltip } from "@/shared/ui/display/with-tooltip";
+import { LoadingRegion } from "@/shared/ui/feedback/loading-region";
 import { EVIDENCE_PICKER_TRIGGER_CLASS } from "@/shared/ui/intake/evidence-picker-trigger-class";
-import { LoadingRegion } from "@/shared/ui/loading-region";
-import { WithTooltip } from "@/shared/ui/with-tooltip";
 
 type EvidenceSlotSkeletonProps = {
   mode: "cite" | "pick";

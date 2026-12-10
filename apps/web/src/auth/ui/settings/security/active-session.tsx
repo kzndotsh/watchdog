@@ -6,9 +6,9 @@ import { LogOut, Monitor, Smartphone, X } from "lucide-react";
 import { Card, CardContent } from "#ui/components/card";
 import { Spinner } from "#ui/components/spinner";
 import { firstNonEmpty } from "@/lib/utils";
+import { toast } from "@/shared/ui/feedback/toast";
 import { Button } from "@/shared/ui/primitives/button";
-import { formatRelativeTime } from "@/shared/ui/relative-time.lib";
-import { toast } from "@/shared/ui/toast";
+import { formatRelativeTime } from "@/shared/ui/time/relative-time.lib";
 
 export interface ActiveSessionProps {
   activeSession: Session;

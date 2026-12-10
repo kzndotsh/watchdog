@@ -19,7 +19,7 @@ vi.mock("@tanstack/react-router", async (importOriginal) => {
   };
 });
 
-vi.mock("@/shared/ui/split-view", () => ({
+vi.mock("@/shared/ui/queue/split-view", () => ({
   SplitView: ({
     list,
     detail,
@@ -38,7 +38,7 @@ vi.mock("@/shared/ui/rich-text", () => ({
   RichTextEditor: () => <div>Rich text editor</div>,
 }));
 
-vi.mock("@/shared/ui/entity-combobox", () => ({
+vi.mock("@/shared/ui/fields/entity-combobox", () => ({
   EntityCombobox: () => <div>Entity combobox</div>,
 }));
 

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/shared/ui/toast", async () => {
+vi.mock("@/shared/ui/feedback/toast", async () => {
   const { toastModuleDouble } = await import("@/testing/toast-double");
   return toastModuleDouble();
 });
@@ -12,7 +12,7 @@ import {
   TOAST_EXPORT_QUEUED,
   TOAST_RAW_BODIES_REFUSED,
 } from "@/domains/cases/lib/export-case-zip";
-import { toast } from "@/shared/ui/toast";
+import { toast } from "@/shared/ui/feedback/toast";
 
 const CASE_ID = "11111111-1111-4111-8111-111111111111";
 

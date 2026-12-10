@@ -5,7 +5,7 @@ import { createRouter as createTanStackRouter } from "@tanstack/react-router";
 import { createAppQueryClient } from "@/app/lib/query-client";
 import { requestCspNonce } from "@/lib/csp-nonce";
 import { RouteError } from "@/shared/layout/route-error";
-import { DefaultRoutePendingShell } from "@/shared/ui/default-route-pending-shell";
+import { DefaultRoutePendingShell } from "@/shared/ui/feedback/default-route-pending-shell";
 
 import { routeTree } from "./routeTree.gen";
 
