@@ -13,6 +13,8 @@ type ListFooterProps = {
   readonly count: ListCountValue;
   readonly more: ListMore;
   readonly noun: { readonly one: string; readonly many: string };
+  /** Pads by the inset: a body that runs edge to edge (a Queue column) has no page padding. */
+  readonly hasInset?: boolean;
 };
 
 /**
@@ -21,13 +23,20 @@ type ListFooterProps = {
  * The row stays mounted in every state (it holds the count's live region) and shows nothing
  * while the list is pending, failed or empty.
  */
-export function ListFooter({ status, count, more, noun }: ListFooterProps) {
+export function ListFooter({
+  status,
+  count,
+  more,
+  noun,
+  hasInset = false,
+}: ListFooterProps) {
   const isShown = status === "ready";
   return (
     <div
       data-slot="list-footer"
       className={cn(
         "text-muted-foreground flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1 text-xs",
+        hasInset && "px-inset",
         !isShown && "min-h-0"
       )}
     >
