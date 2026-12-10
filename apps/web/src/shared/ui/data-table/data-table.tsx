@@ -37,10 +37,12 @@ import { ColumnSortContext } from "./column-sort-context";
 import type { ServerTableFeatures } from "./server-table-features";
 
 /**
- * A table is a box on the page's inset line, so its first and last cells pad by the inset:
- * cell text starts where a card's label and a boxed list row's text do.
+ * A table is a box on the page's inset line, so the first and last cell of every row pad by the
+ * inset: cell text starts where a card's label and a boxed list row's text do. Set on the table,
+ * not per cell, so rows a caller appends (the add row, a composer, the empty state) follow too.
  */
-const EDGE_CELL_CLASS = "first:pl-inset last:pr-inset";
+const EDGE_CELL_CLASS =
+  "[&_tr>*:first-child]:pl-inset [&_tr>*:last-child]:pr-inset";
 
 /** The table `DataTable` renders: server mode (`useListTable`, a declared list). */
 export type DataTableTable<TData extends RowData> = ReactTable<
@@ -113,10 +115,7 @@ function cellsOf(
   cells: readonly { readonly id: string; readonly content: ReactNode }[]
 ): ReactNode {
   return cells.map((cell) => (
-    <TableCell
-      key={cell.id}
-      className={cn("min-w-0 overflow-hidden", EDGE_CELL_CLASS)}
-    >
+    <TableCell key={cell.id} className="min-w-0 overflow-hidden">
       {cell.content}
     </TableCell>
   ));
@@ -232,10 +231,7 @@ function renderTableBodyRows<TData extends RowData>({
     return Array.from({ length: skeletonRows }).map((_, rowIndex) => (
       <TableRow key={`skeleton-${rowIndex}`} className="hover:bg-transparent">
         {leafColumns.map((col, colIndex) => (
-          <TableCell
-            key={col.id}
-            className={cn("overflow-hidden", EDGE_CELL_CLASS)}
-          >
+          <TableCell key={col.id} className="overflow-hidden">
             <Skeleton
               className={cn(
                 "h-2.5",
@@ -262,10 +258,7 @@ function renderTableBodyRows<TData extends RowData>({
             data-slot="data-table-expanded-row"
             className="hover:bg-transparent"
           >
-            <TableCell
-              colSpan={leafColumns.length}
-              className={cn("bg-surface", EDGE_CELL_CLASS)}
-            >
+            <TableCell colSpan={leafColumns.length} className="bg-surface">
               {renderExpanded(row.original)}
             </TableCell>
           </TableRow>
@@ -351,7 +344,7 @@ export function DataTable<TData extends RowData>({
           {pendingLabel}
         </span>
       ) : null}
-      <Table className="w-full table-fixed">
+      <Table className={cn("w-full table-fixed", EDGE_CELL_CLASS)}>
         <colgroup>
           {leafColumns.map((col) => (
             <col
@@ -366,7 +359,7 @@ export function DataTable<TData extends RowData>({
               {headerRow.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  className={cn("min-w-0 overflow-hidden", EDGE_CELL_CLASS)}
+                  className="min-w-0 overflow-hidden"
                   aria-sort={header.ariaSort}
                 >
                   <ColumnSortContext value={header.sorted}>
