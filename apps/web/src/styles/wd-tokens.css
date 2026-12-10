@@ -1,7 +1,13 @@
 /*
-  Watchdog color system — OKLCH reference ramps → semantic roles.
-  Dark-first; cool charcoal surfaces (hue ~250) + steel-cyan accent (hue ~220).
-  Selection / triage signal is amber (hue ~75). No violet brand.
+  Watchdog colour system ("Carbon"), in three tiers:
+    1. Primitives (--wd-*): values, named by hue and step. Never used in a component.
+       Light values live here; wd-dark.css overrides the same names for dark.
+    2. Semantic roles (--canvas, --fg-secondary, --selected ...): one job each.
+       Defined once, below, and the only colour names new component code uses.
+    3. shadcn names (--background, --muted, --primary ...): what the vendored
+       primitives read. Each points at a semantic role.
+  Neutrals carry no hue. The primary action is a neutral solid, so the only
+  colour on screen is meaning: amber (needs you), green, red, cyan (running), blue (links, focus).
 */
 
 :root {
@@ -12,166 +18,169 @@
   /* Hi-DPI / large viewports (e.g. 4K) — subtle bump; overridden by user display scale */
   --wd-viewport-font-factor: 1;
 
-  /* --- Reference: cool neutral --- */
-  --wd-neutral-50: oklch(0.985 0.004 250);
-  --wd-neutral-100: oklch(0.96 0.006 250);
-  --wd-neutral-200: oklch(0.91 0.01 250);
-  --wd-neutral-300: oklch(0.82 0.014 250);
-  --wd-neutral-400: oklch(0.68 0.018 250);
-  --wd-neutral-500: oklch(0.55 0.02 250);
-  --wd-neutral-600: oklch(0.42 0.018 250);
-  --wd-neutral-700: oklch(0.32 0.016 250);
-  --wd-neutral-800: oklch(0.24 0.014 250);
-  --wd-neutral-900: oklch(0.19 0.012 250);
-  --wd-neutral-950: oklch(0.14 0.01 250);
+  /* --- Tier 1: primitives (light) --- */
+  /* Neutral steps: 1 canvas · 2 surface · 3 raised · 4 subtle fill and divider · 5 control edge
+     · 6 strong edge · 7 disabled text · 8 tertiary text · 9 secondary text · 10 text */
+  --wd-gray-1: oklch(0.985 0 0);
+  --wd-gray-2: oklch(1 0 0);
+  --wd-gray-3: oklch(1 0 0);
+  --wd-gray-4: oklch(0.94 0 0);
+  --wd-gray-5: oklch(0.89 0 0);
+  --wd-gray-6: oklch(0.8 0 0);
+  --wd-gray-7: oklch(0.7 0 0);
+  --wd-gray-8: oklch(0.5 0 0);
+  --wd-gray-9: oklch(0.45 0 0);
+  --wd-gray-10: oklch(0.2 0 0);
+  /* Interaction overlays: laid over whatever surface the row or control sits on. */
+  --wd-overlay-1: oklch(0 0 0 / 4%);
+  --wd-overlay-2: oklch(0 0 0 / 7%);
+  --wd-overlay-3: oklch(0 0 0 / 10%);
+  /* The one solid: primary action fill and its label. */
+  --wd-solid: oklch(0.2 0 0);
+  --wd-on-solid: oklch(0.985 0 0);
+  /* Hues: 3 tint · 9 glyph, fill and status text · 11 text on a tint · contrast = label on a 9 fill */
+  --wd-blue-9: oklch(0.58 0.16 258);
+  --wd-blue-11: oklch(0.48 0.16 258);
+  --wd-amber-3: oklch(0.72 0.14 78 / 15%);
+  --wd-amber-9: oklch(0.5 0.105 78);
+  --wd-amber-11: oklch(0.44 0.09 78);
+  --wd-amber-contrast: oklch(0.99 0 0);
+  --wd-green-3: oklch(0.68 0.14 155 / 15%);
+  --wd-green-9: oklch(0.52 0.13 155);
+  --wd-green-11: oklch(0.45 0.11 155);
+  --wd-green-contrast: oklch(0.99 0 0);
+  --wd-red-3: oklch(0.64 0.19 22 / 15%);
+  --wd-red-9: oklch(0.55 0.2 22);
+  --wd-red-11: oklch(0.45 0.17 22);
+  --wd-cyan-3: oklch(0.6 0.1 205 / 15%);
+  --wd-cyan-9: oklch(0.5 0.08 205);
+  --wd-cyan-11: oklch(0.42 0.065 205);
 
-  /* --- Reference: steel cyan accent --- */
-  --wd-accent-50: oklch(0.96 0.02 220);
-  --wd-accent-100: oklch(0.91 0.04 220);
-  --wd-accent-200: oklch(0.84 0.06 220);
-  --wd-accent-300: oklch(0.76 0.09 220);
-  --wd-accent-400: oklch(0.68 0.11 220);
-  --wd-accent-500: oklch(0.6 0.12 220);
-  --wd-accent-600: oklch(0.48 0.11 220);
-  --wd-accent-700: oklch(0.4 0.1 220);
-  --wd-accent-800: oklch(0.32 0.08 220);
-  --wd-accent-900: oklch(0.26 0.06 220);
-  --wd-accent-950: oklch(0.18 0.04 220);
+  /* --- Tier 2: semantic roles (shared by light and dark) --- */
+  --canvas: var(--wd-gray-1); /* page, sidebar, reading pane */
+  --surface: var(--wd-gray-2); /* lists, tables, cards */
+  --raised: var(--wd-gray-3); /* menus, popovers, dialogs */
+  --field: var(--wd-gray-1); /* input background */
+  --fill: var(--wd-gray-4); /* chips, key hints, quiet solid buttons */
+  --line-subtle: var(--wd-gray-4); /* row and section dividers */
+  --line: var(--wd-gray-5); /* control edges */
+  --line-strong: var(--wd-gray-6); /* hovered or emphasised control edge */
+  --fg: var(--wd-gray-10);
+  --fg-secondary: var(--wd-gray-9);
+  --fg-tertiary: var(--wd-gray-8);
+  --fg-disabled: var(--wd-gray-7);
+  --hover: var(--wd-overlay-1);
+  --pressed: var(--wd-overlay-2);
+  --current: var(--wd-overlay-2); /* the current nav item */
+  --selected: var(--wd-overlay-3); /* the selected row */
+  --solid: var(--wd-solid);
+  --on-solid: var(--wd-on-solid);
+  --link: var(--wd-blue-11);
+  --focus: var(--wd-blue-9);
+  --attention: var(--wd-amber-9); /* needs you, and nothing else */
+  --positive: var(--wd-green-9);
+  --negative: var(--wd-red-9);
+  --running: var(--wd-cyan-9);
 
-  /* --- Reference: amber signal (selection / possible) --- */
-  --wd-signal-50: oklch(0.97 0.02 75);
-  --wd-signal-100: oklch(0.93 0.05 75);
-  --wd-signal-200: oklch(0.88 0.09 75);
-  --wd-signal-300: oklch(0.82 0.12 75);
-  --wd-signal-400: oklch(0.78 0.14 75);
-  --wd-signal-500: oklch(0.72 0.14 75);
-  --wd-signal-600: oklch(0.62 0.13 75);
-  --wd-signal-700: oklch(0.52 0.12 75);
-  --wd-signal-800: oklch(0.42 0.1 75);
-  --wd-signal-900: oklch(0.34 0.08 75);
-
-  /* --- Reference: success (confirmed / active) --- */
-  --wd-success-400: oklch(0.76 0.14 155);
-  --wd-success-500: oklch(0.68 0.14 155);
-  --wd-success-600: oklch(0.55 0.13 155);
-  --wd-success-700: oklch(0.45 0.11 155);
-
-  /* --- Reference: info --- */
-  --wd-info-400: oklch(0.76 0.1 230);
-  --wd-info-500: oklch(0.68 0.12 230);
-  --wd-info-600: oklch(0.55 0.12 230);
-  --wd-info-700: oklch(0.45 0.1 230);
-
-  /* --- Reference: danger --- */
-  --wd-danger-400: oklch(0.72 0.17 25);
-  --wd-danger-500: oklch(0.64 0.19 25);
-  --wd-danger-600: oklch(0.55 0.2 25);
-  --wd-danger-700: oklch(0.45 0.17 25);
-
-  /* --- Light semantic (shadcn) --- */
-  --background: var(--wd-neutral-50);
-  --foreground: var(--wd-neutral-950);
-  --card: var(--wd-neutral-50);
-  --card-foreground: var(--wd-neutral-950);
-  --popover: oklch(1 0.002 250);
-  --popover-foreground: var(--wd-neutral-950);
-  --primary: var(--wd-accent-600);
-  --primary-foreground: oklch(0.98 0.01 220);
-  --secondary: var(--wd-neutral-100);
-  --secondary-foreground: var(--wd-neutral-900);
-  --muted: var(--wd-neutral-100);
-  /* L 0.52 (neutral-500 is 0.55): 4.31:1 on --muted, below AA */
-  --muted-foreground: oklch(0.52 0.02 250);
-  --accent: var(--wd-neutral-100);
-  --accent-foreground: var(--wd-neutral-900);
-  --destructive: var(--wd-danger-600);
-  /* Resting strokes — same quiet mix SelectTrigger used to apply locally */
-  --border: color-mix(in oklab, var(--wd-neutral-200) 40%, transparent);
-  --input: var(--border);
-  --ring: var(--wd-accent-500);
-  --chart-1: var(--wd-accent-500);
-  --chart-2: var(--wd-success-500);
-  --chart-3: var(--wd-signal-500);
-  --chart-4: var(--wd-info-500);
-  --chart-5: var(--wd-danger-500);
+  /* --- Tier 3: shadcn names, for the vendored primitives --- */
+  --background: var(--canvas);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --popover: var(--raised);
+  --popover-foreground: var(--fg);
+  --primary: var(--solid);
+  --primary-foreground: var(--on-solid);
+  --secondary: var(--fill);
+  --secondary-foreground: var(--fg);
+  --muted: var(--fill);
+  --muted-foreground: var(--fg-secondary);
+  --accent: var(--fill);
+  --accent-foreground: var(--fg);
+  --destructive: var(--negative);
+  --border: var(--line-subtle);
+  --input: var(--line);
+  --ring: var(--focus);
+  --chart-1: var(--wd-blue-9);
+  --chart-2: var(--wd-green-9);
+  --chart-3: var(--wd-amber-9);
+  --chart-4: var(--wd-cyan-9);
+  --chart-5: var(--wd-red-9);
   --radius: 0.375rem;
-  --sidebar: var(--wd-neutral-50);
-  --sidebar-foreground: var(--wd-neutral-900);
-  --sidebar-primary: var(--wd-accent-600);
-  --sidebar-primary-foreground: oklch(0.98 0.01 220);
-  --sidebar-accent: var(--wd-neutral-100);
-  --sidebar-accent-foreground: var(--wd-neutral-900);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--wd-accent-500);
+  --sidebar: var(--canvas);
+  --sidebar-foreground: var(--fg);
+  --sidebar-primary: var(--solid);
+  --sidebar-primary-foreground: var(--on-solid);
+  --sidebar-accent: var(--fill);
+  --sidebar-accent-foreground: var(--fg);
+  --sidebar-border: var(--line-subtle);
+  --sidebar-ring: var(--focus);
+
+  --signal: var(--attention);
+  --signal-foreground: var(--wd-amber-contrast);
+  --success: var(--positive);
+  --success-foreground: var(--wd-green-contrast);
+  --warning: var(--attention);
+  --warning-foreground: var(--wd-amber-contrast);
 
   /* Domain: confidence */
-  --confidence-confirmed: var(--wd-success-600);
-  --confidence-confirmed-fg: var(--wd-success-700);
-  --confidence-confirmed-bg: oklch(0.68 0.14 155 / 15%);
-  --confidence-possible: var(--wd-signal-600);
-  --confidence-possible-fg: var(--wd-signal-700);
-  --confidence-possible-bg: oklch(0.72 0.14 75 / 15%);
-  --confidence-unverified: var(--wd-neutral-500);
-  --confidence-unverified-fg: var(--wd-neutral-500);
-  --confidence-unverified-bg: var(--wd-neutral-100);
+  --confidence-confirmed: var(--wd-green-9);
+  --confidence-confirmed-fg: var(--wd-green-11);
+  --confidence-confirmed-bg: var(--wd-green-3);
+  --confidence-possible: var(--wd-amber-9);
+  --confidence-possible-fg: var(--wd-amber-11);
+  --confidence-possible-bg: var(--wd-amber-3);
+  --confidence-unverified: var(--fg-tertiary);
+  --confidence-unverified-fg: var(--fg-secondary);
+  --confidence-unverified-bg: var(--fill);
 
   /* Domain: identifier status + retract */
-  --status-disproved: var(--wd-danger-600);
-  --status-disproved-fg: var(--wd-danger-700);
-  --status-disproved-bg: oklch(0.64 0.19 25 / 15%);
-  --status-current: var(--wd-success-600);
-  --status-current-fg: var(--wd-success-700);
-  --status-current-bg: oklch(0.68 0.14 155 / 15%);
-  --status-former: var(--wd-signal-600);
-  --status-former-fg: var(--wd-signal-700);
-  --status-former-bg: oklch(0.72 0.14 75 / 15%);
-  --status-unknown: var(--wd-neutral-500);
-  --status-unknown-fg: var(--wd-neutral-600);
-  --status-unknown-bg: var(--wd-neutral-100);
-  --status-contested: var(--wd-signal-600);
-  --status-contested-fg: var(--wd-signal-700);
-  --status-contested-bg: oklch(0.72 0.14 75 / 15%);
-  --status-retracted: var(--wd-neutral-500);
-  --status-retracted-fg: var(--wd-neutral-600);
-  --status-retracted-bg: var(--wd-neutral-100);
+  --status-disproved: var(--wd-red-9);
+  --status-disproved-fg: var(--wd-red-11);
+  --status-disproved-bg: var(--wd-red-3);
+  --status-current: var(--wd-green-9);
+  --status-current-fg: var(--wd-green-11);
+  --status-current-bg: var(--wd-green-3);
+  --status-former: var(--wd-amber-9);
+  --status-former-fg: var(--wd-amber-11);
+  --status-former-bg: var(--wd-amber-3);
+  --status-unknown: var(--fg-tertiary);
+  --status-unknown-fg: var(--fg-secondary);
+  --status-unknown-bg: var(--fill);
+  --status-contested: var(--wd-amber-9);
+  --status-contested-fg: var(--wd-amber-11);
+  --status-contested-bg: var(--wd-amber-3);
+  --status-retracted: var(--fg-tertiary);
+  --status-retracted-fg: var(--fg-secondary);
+  --status-retracted-bg: var(--fill);
 
-  /* Domain: job lifecycle status */
-  --status-queued: var(--wd-neutral-500);
-  --status-queued-fg: var(--wd-neutral-600);
-  --status-queued-bg: var(--wd-neutral-100);
-  --status-running: var(--wd-accent-600);
-  --status-running-fg: var(--wd-accent-700);
-  --status-running-bg: oklch(0.6 0.12 220 / 15%);
-  --status-succeeded: var(--wd-success-600);
-  --status-succeeded-fg: var(--wd-success-700);
-  --status-succeeded-bg: oklch(0.68 0.14 155 / 15%);
-  --status-failed: var(--wd-danger-600);
-  --status-failed-fg: var(--wd-danger-700);
-  --status-failed-bg: oklch(0.64 0.19 25 / 15%);
-  --status-cancelled: var(--wd-neutral-500);
-  --status-cancelled-fg: var(--wd-neutral-600);
-  --status-cancelled-bg: var(--wd-neutral-100);
-  --status-pending: var(--wd-signal-600);
-  --status-pending-fg: var(--wd-signal-700);
-  --status-pending-bg: oklch(0.72 0.14 75 / 15%);
-  --status-accepted: var(--wd-success-600);
-  --status-accepted-fg: var(--wd-success-700);
-  --status-accepted-bg: oklch(0.68 0.14 155 / 15%);
-  --status-rejected: var(--wd-danger-600);
-  --status-rejected-fg: var(--wd-danger-700);
-  --status-rejected-bg: oklch(0.64 0.19 25 / 15%);
+  /* Domain: job and proposal lifecycle */
+  --status-queued: var(--fg-tertiary);
+  --status-queued-fg: var(--fg-secondary);
+  --status-queued-bg: var(--fill);
+  --status-running: var(--wd-cyan-9);
+  --status-running-fg: var(--wd-cyan-11);
+  --status-running-bg: var(--wd-cyan-3);
+  --status-succeeded: var(--wd-green-9);
+  --status-succeeded-fg: var(--wd-green-11);
+  --status-succeeded-bg: var(--wd-green-3);
+  --status-failed: var(--wd-red-9);
+  --status-failed-fg: var(--wd-red-11);
+  --status-failed-bg: var(--wd-red-3);
+  --status-cancelled: var(--fg-tertiary);
+  --status-cancelled-fg: var(--fg-secondary);
+  --status-cancelled-bg: var(--fill);
+  --status-pending: var(--wd-amber-9);
+  --status-pending-fg: var(--wd-amber-11);
+  --status-pending-bg: var(--wd-amber-3);
+  --status-accepted: var(--wd-green-9);
+  --status-accepted-fg: var(--wd-green-11);
+  --status-accepted-bg: var(--wd-green-3);
+  --status-rejected: var(--wd-red-9);
+  --status-rejected-fg: var(--wd-red-11);
+  --status-rejected-bg: var(--wd-red-3);
 
-  /* Domain: signal (selection / triage) + success/warning shortcuts */
-  /* Fill and text: L 0.52 keeps text-signal AA on --background (signal-500, 0.72, was 2.43:1) */
-  --signal: oklch(0.52 0.14 75);
-  --signal-foreground: var(--wd-neutral-950);
-  /* L 0.52 (success-600 is 0.55): 4.37:1 on --background, below AA */
-  --success: oklch(0.52 0.13 155);
-  --success-foreground: var(--wd-success-700);
-  --warning: var(--wd-signal-600);
-  --warning-foreground: var(--wd-signal-700);
-
-  /* Kind accents — EntityKind + EvidenceKind + IdentifierType + ClaimClass */
+  /* Kind accents: a categorical set for EntityKind, EvidenceKind, IdentifierType and ClaimClass glyphs */
   --kind-person: oklch(0.52 0.12 250);
   --kind-org: oklch(0.5 0.1 230);
   --kind-infra: oklch(0.5 0.09 200);
@@ -184,17 +193,17 @@
   --kind-domain: oklch(0.5 0.09 200);
   --kind-ip: oklch(0.5 0.1 190);
   --kind-credential: oklch(0.52 0.14 15);
-  --kind-file: oklch(0.45 0.02 250);
+  --kind-file: var(--fg-tertiary);
   --kind-url_archive: var(--kind-url);
   --kind-attestation: oklch(0.52 0.1 55);
-  --kind-other: var(--wd-neutral-500);
+  --kind-other: var(--kind-unknown);
   --kind-observation: oklch(0.52 0.1 55);
   --kind-assessment: oklch(0.52 0.1 220);
   --kind-allegation: oklch(0.52 0.16 25);
-  --kind-unknown: var(--wd-neutral-500);
+  --kind-unknown: var(--fg-tertiary);
 
-  --graph-canvas-bg: oklch(0.985 0.008 250);
-  --graph-canvas-dot: oklch(0.86 0.012 250);
+  --graph-canvas-bg: var(--canvas);
+  --graph-canvas-dot: var(--wd-gray-5);
 
   /* Motion tokens — Emil-first tool timing */
   --duration-fast: 100ms;

@@ -1,34 +1,34 @@
 ---
 version: alpha
 name: Watchdog
-description: Dense, quiet, exact operator UI for long OSINT investigation sessions. Dark-first, flat surfaces, one cyan accent, one amber signal.
+description: Dense, quiet, exact operator UI for long OSINT investigation sessions. Dark-first, neutral surfaces, a neutral primary action, colour only for meaning.
 # BEGIN GENERATED design tokens
 # Written by `pnpm generate:design` from the CSS; do not edit by hand.
 colors:
   # Dark theme (primary scene): apps/web/src/styles/wd-dark.css
-  background: "oklch(0.19 0.012 250)"
-  foreground: "oklch(0.96 0.01 250)"
-  surface-raised: "oklch(0.23 0.012 250)"
-  muted: "oklch(0.26 0.014 250)"
-  muted-foreground: "oklch(0.68 0.02 250)"
-  primary: "oklch(0.72 0.12 220)"
-  on-primary: "oklch(0.18 0.02 250)"
-  ring: "oklch(0.68 0.11 220)"
-  signal: "oklch(0.78 0.14 75)"
-  success: "oklch(0.76 0.13 155)"
-  destructive: "oklch(0.76 0.16 25)"
+  background: "oklch(0.145 0 0)"
+  foreground: "oklch(0.95 0 0)"
+  surface-raised: "oklch(0.215 0 0)"
+  muted: "oklch(0.25 0 0)"
+  muted-foreground: "oklch(0.75 0 0)"
+  primary: "oklch(0.95 0 0)"
+  on-primary: "oklch(0.145 0 0)"
+  ring: "oklch(0.7 0.13 258)"
+  signal: "oklch(0.8 0.13 78)"
+  success: "oklch(0.76 0.14 155)"
+  destructive: "oklch(0.72 0.17 22)"
   # Light theme: apps/web/src/styles/wd-tokens.css
-  light-background: "oklch(0.985 0.004 250)"
-  light-foreground: "oklch(0.14 0.01 250)"
-  light-muted: "oklch(0.96 0.006 250)"
-  light-muted-foreground: "oklch(0.52 0.02 250)"
-  light-surface-raised: "oklch(1 0.002 250)"
-  light-primary: "oklch(0.48 0.11 220)"
-  light-on-primary: "oklch(0.98 0.01 220)"
-  light-ring: "oklch(0.6 0.12 220)"
-  light-signal: "oklch(0.52 0.14 75)"
+  light-background: "oklch(0.985 0 0)"
+  light-foreground: "oklch(0.2 0 0)"
+  light-muted: "oklch(0.94 0 0)"
+  light-muted-foreground: "oklch(0.45 0 0)"
+  light-surface-raised: "oklch(1 0 0)"
+  light-primary: "oklch(0.2 0 0)"
+  light-on-primary: "oklch(0.985 0 0)"
+  light-ring: "oklch(0.58 0.16 258)"
+  light-signal: "oklch(0.5 0.105 78)"
   light-success: "oklch(0.52 0.13 155)"
-  light-destructive: "oklch(0.55 0.2 25)"
+  light-destructive: "oklch(0.55 0.2 22)"
 typography:
   # Tailwind's text-*, font-*, leading-* and tracking-* scale (tailwindcss/theme.css); text-2xs and the families (--font-sans / --font-mono) from wd-theme.css. Sizes are rem, so they scale with --wd-display-scale.
   dossier-heading:
@@ -192,15 +192,16 @@ Anti-references: generic SaaS dashboards, decorative AI gradients and glow, term
 
 ## Colors
 
-- OKLCH everywhere. Neutrals are lightly tinted cool (hue ~250), never pure gray. Dark mode is charcoal, not black.
-- **One accent:** steel-cyan (hue ~220) for primary actions, focus, and live state. **One signal:** amber (hue ~75) for selection and "needs you". No violet brand.
+- OKLCH everywhere. The palette is **Carbon**: neutrals carry no hue, and dark mode is near-black (`canvas` L 0.145).
+- **Three tiers** in `apps/web/src/styles/wd-tokens.css`. Primitives (`--wd-gray-1`..`10`, `--wd-overlay-*`, `--wd-solid`, and the `3` / `9` / `11` steps of `amber`, `green`, `red`, `cyan`, `blue`) hold values and are never used in a component; `wd-dark.css` only overrides them. Semantic roles hold one job each and are mapped once for both themes. The shadcn names (`background`, `muted`, `primary`, ...) point at roles and exist for the vendored primitives.
+- **Roles.** Surfaces: `canvas` (page, sidebar, reading pane), `surface` (lists, tables, cards), `raised` (menus, popovers, dialogs), `field` (inputs), `fill` (chips, key hints). Lines: `line-subtle` (dividers), `line` (control edges), `line-strong`. Text: `fg`, `fg-secondary`, `fg-tertiary` (meta, placeholders), `fg-disabled`. Interaction overlays: `hover`, `pressed`, `current` (the current nav item), `selected` (the selected row). New component code uses these (`text-fg-secondary`, `border-line`, `hover:bg-hover`), never an opacity tint of `muted`, `foreground` or `border`. A role is used only for its job; when a job has no role, add one.
+- **No accent hue.** The primary action is the neutral `solid` fill (`primary`), one per view. Colour appears only where it means something: amber `signal` is "needs you" and nothing else, green is done or confirmed, red is failed or destructive, cyan is running, and blue is links (`text-link`) and the focus ring. Selection is the neutral `selected` overlay, not amber.
 - Status and domain meaning come from tokens (`--status-*`, `--confidence-*`, `--kind-*`), never raw palette classes. Each has a `-fg` and `-bg` variant.
 - **Status is never color-only.** Every status has its own glyph shape; color reinforces it.
-- Hover on `--accent` is muted, not cyan. Cyan means primary or state, nothing else.
-- Contrast fixes change OKLCH **L only**; keep hue and chroma stable.
-- Key palettes and their front-matter tokens. Dark: neutrals `background`, `foreground`, `surface-raised` (popovers, menus, tooltips), `muted`, `muted-foreground`; accent `primary` with `on-primary` and `ring`; signal `signal`; status `success` and `destructive`. Light: the same roles as `light-*` (`light-background`, `light-foreground`, `light-surface-raised`, `light-muted`, `light-muted-foreground`, `light-primary`, `light-on-primary`, `light-ring`, `light-signal`, `light-success`, `light-destructive`). The `--wd-*` ramps, `card`, `border` and the domain `-fg` / `-bg` tokens stay in CSS only.
-- Contrast is linted for the pairs in `components` (`surface`, `text-muted`, `popover`, `button-primary`, `text-primary`, `text-signal`, `text-success`, `text-destructive`, and their `light-*` twins). Every text pair is AA. Three light tokens were darkened by L only (hue and chroma kept) to get there: `light-signal` 0.72 to 0.52 (2.43:1 to 5.38:1 on `light-background`), `light-success` 0.55 to 0.52 (4.37:1 to 4.95:1) and `light-muted-foreground` 0.55 to 0.52 (4.31:1 to 4.90:1 on `light-muted`, 4.64:1 to 5.27:1 on `light-background`). `light-signal` is also the selection wash and fill, which stays amber and reads a little stronger. Dark is unchanged. `apps/web/src/styles/__tests__/contrast.test.ts` asserts the ratios from the CSS.
-- Bind to semantic tokens (`background`, `card`, `popover`, `primary`, `accent`, `muted`, `destructive`, `border`/`input`, `sidebar-*`), not the `--wd-*` ramps. Modal dialog panels use `card`; menus and popovers use `popover`; Triage selection uses `signal`.
+- Contrast fixes change OKLCH **L only**; keep the hue. Every primitive stays inside sRGB.
+- Front-matter tokens. Dark: `background`, `foreground`, `surface-raised`, `muted`, `muted-foreground`, `primary` with `on-primary`, `ring`, `signal`, `success`, `destructive`. Light: the same roles as `light-*`. The `--wd-*` primitives, the other roles and the domain `-fg` / `-bg` tokens stay in CSS only.
+- Contrast is linted for the pairs in `components`, and `apps/web/src/styles/__tests__/contrast.test.ts` asserts AA (4.5:1) from the CSS for both themes, including text on the backgrounds it renders on (tertiary text on a selected row and on a hovered menu item, tinted status chips). Light mode holds the same ratios but has not had a design pass.
+- Bind to roles or shadcn names, not the `--wd-*` primitives. Modal dialog panels use `card`; menus and popovers use `popover`.
 
 ## Typography
 
@@ -231,7 +232,7 @@ Sizes are rem, so every size here scales with `--wd-display-scale` (the `typogra
 
 ## Elevation & Depth
 
-Flat. Cards match the page (`--card` = `--background`); separation comes from borders, alignment, and whitespace, not shadow. The only raised surfaces are popovers, menus, and tooltips (`surface-raised`). Selection is an amber wash (`bg-signal/10`), never a pulse or a side bar; a thin left bar (`bg-status-running`) means state (a live job), not decoration.
+Flat. Depth is one surface step: `canvas`, then `surface` for lists and cards, then `raised` for popovers, menus, and tooltips; separation comes from that step, borders, alignment, and whitespace, not shadow. Selection is the neutral overlay (`bg-selected`), never a pulse or a side bar; a thin left bar (`bg-status-running`) means state (a live job), not decoration.
 
 ## Shapes
 
