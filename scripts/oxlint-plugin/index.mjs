@@ -39,6 +39,7 @@ import { noOpaqueIdSlice } from "./rules/no-opaque-id-slice.mjs";
 import { noReimplementedCustodyMessage } from "./rules/no-reimplemented-custody-message.mjs";
 import { noRepoWrapper } from "./rules/no-repo-wrapper.mjs";
 import { noTestCasts } from "./rules/no-test-casts.mjs";
+import { noTestGlobalDefine } from "./rules/no-test-global-define.mjs";
 import { noTestImportsInProduction } from "./rules/no-test-imports-in-production.mjs";
 import { noTestSleep } from "./rules/no-test-sleep.mjs";
 import { noTsExtensionImport } from "./rules/no-ts-extension-import.mjs";
@@ -92,6 +93,7 @@ export default {
     "no-cross-domain-relative-imports": noCrossDomainRelativeImports,
     "no-internal-module-mock": noInternalModuleMock,
     "no-test-casts": noTestCasts,
+    "no-test-global-define": noTestGlobalDefine,
     "no-test-sleep": noTestSleep,
   },
 };
