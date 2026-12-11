@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 
 import { cn } from "@/lib/utils";
 import { CONTROL_CELL_SHELL } from "@/shared/ui/fields/control-chrome";
@@ -75,13 +75,11 @@ export function EditableSuggestCell({
   onKeyDown: externalKeyDown,
 }: EditableSuggestCellProps) {
   const shouldSkipBlurCommit = useRef(false);
-  const items = useMemo(() => {
-    const next = [...options];
-    if (value && !next.some((o) => o.value === value)) {
-      next.unshift({ value, label: value });
-    }
-    return next;
-  }, [options, value]);
+  // A value outside the options still shows, as its own first option.
+  const items =
+    value && !options.some((o) => o.value === value)
+      ? [{ value, label: value }, ...options]
+      : options;
 
   const [inputValue, setInputValue] = useState(
     () => optionFor(items, value)?.label ?? value

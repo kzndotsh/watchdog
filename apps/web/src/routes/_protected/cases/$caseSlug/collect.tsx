@@ -1,5 +1,5 @@
 import { createFileRoute, getRouteApi } from "@tanstack/react-router";
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 
 import { Collect } from "@/domains/collect/components/collect";
 import { parseCollectRunTarget } from "@/domains/collect/lib/collect-run-target";
@@ -15,7 +15,7 @@ function CollectPage() {
   // `run` is a one-shot link from the Library: Collect opens the Run form on it, then the
   // URL forgets it so a reload or a share does not reopen the form.
   const { run } = search;
-  const runTarget = useMemo(() => parseCollectRunTarget(run), [run]);
+  const runTarget = parseCollectRunTarget(run);
   const hasRun = run !== undefined;
   useEffect(() => {
     if (hasRun) onSearchChange({ run: undefined });

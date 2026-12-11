@@ -1,5 +1,4 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useMemo } from "react";
 
 import { entityPickerPort } from "@/domains/entities/queries";
 import { urlDumpsQuery } from "@/domains/intake/queries";
@@ -20,16 +19,14 @@ const EMPTY_CREDENTIAL_SLOTS: never[] = [];
  */
 export function useCollectRunInputs(caseId: string, isRunOpen: boolean) {
   const queryClient = useQueryClient();
-  const entityPort = useMemo(() => entityPickerPort(caseId), [caseId]);
+  const entityPort = entityPickerPort(caseId);
   const urlDumpsRead = useQuery(urlDumpsQuery(caseId, isRunOpen));
   const credentialsQuery = useQuery(credentialsListQuery());
-  const configuredCredentials = useMemo(() => {
-    const names = new Set<string>();
-    for (const slot of credentialsQuery.data ?? EMPTY_CREDENTIAL_SLOTS) {
-      if (slot.configured) names.add(slot.name);
-    }
-    return names;
-  }, [credentialsQuery.data]);
+  const names = new Set<string>();
+  for (const slot of credentialsQuery.data ?? EMPTY_CREDENTIAL_SLOTS) {
+    if (slot.configured) names.add(slot.name);
+  }
+  const configuredCredentials = names;
   const credentialsPending = listPending(credentialsQuery);
   const credentialsError = credentialsQuery.isError;
   const credentialsLoadError = queryLoadError(
@@ -37,10 +34,10 @@ export function useCollectRunInputs(caseId: string, isRunOpen: boolean) {
     credentialsPending,
     "Failed to load credentials"
   );
-  const retryCredentials = useCallback(() => {
+  const retryCredentials = () => {
     if (!credentialsError) return;
     void queryClient.invalidateQueries({ queryKey: credentialsKeys.all });
-  }, [credentialsError, queryClient]);
+  };
 
   return {
     entityPort,

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { toast } from "@/shared/ui/feedback/toast";
 
@@ -63,21 +63,18 @@ export function useCopyText({
     };
   }, []);
 
-  const copy = useCallback(
-    async (text: string) => {
-      const isWritten = await copyText(text, { success, failure });
-      if (!isWritten || !isMountedRef.current) return isWritten;
-      setIsCopied(true);
-      onCopied?.(text);
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-      timerRef.current = window.setTimeout(() => {
-        timerRef.current = null;
-        setIsCopied(false);
-      }, resetMs);
-      return true;
-    },
-    [resetMs, onCopied, success, failure]
-  );
+  const copy = async (text: string) => {
+    const isWritten = await copyText(text, { success, failure });
+    if (!isWritten || !isMountedRef.current) return isWritten;
+    setIsCopied(true);
+    onCopied?.(text);
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setIsCopied(false);
+    }, resetMs);
+    return true;
+  };
 
   return { copy, isCopied };
 }

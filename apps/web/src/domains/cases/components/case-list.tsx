@@ -6,7 +6,6 @@ import {
   DownloadIcon,
   PlusIcon,
 } from "lucide-react";
-import { useMemo } from "react";
 
 import { FieldError } from "#ui/components/field";
 import { CreateCaseDialog } from "@/domains/cases/components/create-case-dialog";
@@ -300,19 +299,16 @@ export function CaseList() {
   const { data: policy } = useQuery(deletionPolicyQuery());
   // Delete, restore and purge are for owners and admins; the server enforces it too.
   const canManage = policy?.canManage === true;
-  const paletteActions = useMemo<AppAction[]>(
-    () => [
-      {
-        id: "cases-new",
-        label: "New Case",
-        group: "page",
-        icon: PlusIcon,
-        keywords: "create add investigation",
-        run: openCreate,
-      },
-    ],
-    [openCreate]
-  );
+  const paletteActions: AppAction[] = [
+    {
+      id: "cases-new",
+      label: "New Case",
+      group: "page",
+      icon: PlusIcon,
+      keywords: "create add investigation",
+      run: openCreate,
+    },
+  ];
   usePaletteCommands(paletteActions);
 
   return (

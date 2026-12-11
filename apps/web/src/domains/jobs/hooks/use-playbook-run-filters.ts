@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 
 import { matchPlaybooks } from "@/domains/jobs/lib/playbook-match";
 import { playbookPickList } from "@/domains/jobs/lib/playbook-pick-list";
@@ -18,20 +18,13 @@ export function usePlaybookRunFilters(playbooks: readonly PlaybookListItem[]) {
   const [search, onSearchChange] = useLocalListSearch<typeof playbookPickList>(
     {}
   );
-  const query = useMemo(
-    () => opsOf(playbookPickList).queryOf(search),
-    [search]
-  );
-  const visiblePlaybooks = useMemo(
-    () =>
-      matchPlaybooks(playbooks, {
-        seeds: query.filters.seed,
-        egress: query.filters.egress,
-        isKeyOnlyNeeded: query.filters.needsKey,
-        isUrlDumpOnly: query.filters.urlDump,
-      }),
-    [playbooks, query]
-  );
+  const query = opsOf(playbookPickList).queryOf(search);
+  const visiblePlaybooks = matchPlaybooks(playbooks, {
+    seeds: query.filters.seed,
+    egress: query.filters.egress,
+    isKeyOnlyNeeded: query.filters.needsKey,
+    isUrlDumpOnly: query.filters.urlDump,
+  });
   const list = useBoundedList(playbookPickList, {
     rows: visiblePlaybooks,
     getId: (playbook) => playbook.id,

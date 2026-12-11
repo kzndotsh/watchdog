@@ -1,5 +1,4 @@
 import { PaperclipIcon } from "lucide-react";
-import { useMemo } from "react";
 
 import { cn } from "@/lib/utils";
 import { Chip } from "@/shared/ui/display/chip";
@@ -26,11 +25,9 @@ export function EvidenceCiteChips({
   className,
   hasIcon = false,
 }: EvidenceCiteChipsProps) {
-  const byId = useMemo(() => {
-    const map = new Map<string, EvidenceOption>();
-    for (const row of options) map.set(row.id, row);
-    return map;
-  }, [options]);
+  const map = new Map<string, EvidenceOption>();
+  for (const row of options) map.set(row.id, row);
+  const byId = map;
 
   const rows = ids
     .map((id) => byId.get(id))

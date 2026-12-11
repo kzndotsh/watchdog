@@ -1,5 +1,4 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useCallback, useMemo } from "react";
 
 import { caseGraphLayout } from "@/domains/entities/components/case-graph/case-graph-layout";
 import type { GraphSnapshot } from "@/domains/entities/edges/types";
@@ -25,20 +24,14 @@ export function CaseGraphCanvas({
   const { slug: caseSlug } = useWorkCase();
 
   // The snapshot is already the slim shape the layout reads.
-  const flow = useMemo(
-    () => caseGraphLayout({ entities, edges }),
-    [entities, edges]
-  );
+  const flow = caseGraphLayout({ entities, edges });
 
-  const handleNodeClick = useCallback(
-    (_event: React.MouseEvent, node: GraphNode) => {
-      void navigate({
-        to: "/cases/$caseSlug/entities/$entitySlug",
-        params: { caseSlug, entitySlug: node.data.slug },
-      });
-    },
-    [navigate, caseSlug]
-  );
+  const handleNodeClick = (_event: React.MouseEvent, node: GraphNode) => {
+    void navigate({
+      to: "/cases/$caseSlug/entities/$entitySlug",
+      params: { caseSlug, entitySlug: node.data.slug },
+    });
+  };
 
   if (entities.length === 0) {
     return (

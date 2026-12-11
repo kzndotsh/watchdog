@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import type { CaseRecord } from "@/domains/cases/types";
 import { slugifyName } from "@watchdog/domain/schemas/shared";
@@ -40,7 +40,7 @@ export function useCaseList() {
   const [deleteTarget, setDeleteTarget] = useState<CaseRecord | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const filtered = useMemo(() => filterCases(cases, search), [cases, search]);
+  const filtered = filterCases(cases, search);
 
   const actions = useCaseListActions(
     cases,

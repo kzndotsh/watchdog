@@ -1,6 +1,6 @@
 /* oxlint-disable react/only-export-components, react-doctor/only-export-components -- dialog + shared form validators */
 import { useForm, useSelector } from "@tanstack/react-form";
-import { useMemo, useState, type SubmitEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 
 import {
   Field,
@@ -162,26 +162,22 @@ function ConnectionForm({
         }
       : null
   );
-  const evidencePort = useMemo(() => evidencePickerPort(caseId), [caseId]);
+  const evidencePort = evidencePickerPort(caseId);
   // The peer picker's reads: the kinds the chosen relationship allows. Built once per value set,
   // here rather than in the render prop below (its queries are keyed on these values anyway).
   const peerPredicate = useSelector(form.store, (s) => s.values.predicate);
   const peerOrientation = useSelector(form.store, (s) => s.values.orientation);
-  const entityPort = useMemo(
-    () =>
-      entityPickerPort(caseId, {
-        kinds: ENTITY_KINDS.filter((kind) =>
-          peerKindAllowedForPhrase(
-            center.kind,
-            kind,
-            peerPredicate,
-            peerOrientation
-          )
-        ),
-      }),
-    [caseId, center.kind, peerPredicate, peerOrientation]
-  );
-  const excludeIds = useMemo(() => [center.id], [center.id]);
+  const entityPort = entityPickerPort(caseId, {
+    kinds: ENTITY_KINDS.filter((kind) =>
+      peerKindAllowedForPhrase(
+        center.kind,
+        kind,
+        peerPredicate,
+        peerOrientation
+      )
+    ),
+  });
+  const excludeIds = [center.id];
 
   function handleSubmit(e: SubmitEvent) {
     e.preventDefault();

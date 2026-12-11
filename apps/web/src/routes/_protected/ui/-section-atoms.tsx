@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import {
   DropdownMenu,
@@ -519,11 +519,10 @@ const ATOM_CATALOG: AtomEntry[] = [
 export function AtomsSection() {
   const [filter, setFilter] = useState("");
 
-  const visible = useMemo(() => {
-    const q = filter.trim().toLowerCase();
-    if (!q) return ATOM_CATALOG;
-    return ATOM_CATALOG.filter((a) => a.name.toLowerCase().includes(q));
-  }, [filter]);
+  const q = filter.trim().toLowerCase();
+  const visible = q
+    ? ATOM_CATALOG.filter((a) => a.name.toLowerCase().includes(q))
+    : ATOM_CATALOG;
 
   return (
     <GuideSection

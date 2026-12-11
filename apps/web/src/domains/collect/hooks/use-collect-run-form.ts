@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 
 import type { CollectRunMode } from "@/domains/collect/components/collect-run-mode-toggle";
 import type { CollectRunTarget } from "@/domains/collect/lib/collect-run-target";
@@ -43,14 +43,14 @@ export function useCollectRunForm({
     runTarget?.kind === "playbook" ? runTarget.id : undefined
   );
   // An ordinary Run must not open with the last Edit and re-run's values.
-  const handleRunOpenChange = useCallback((isOpen: boolean) => {
+  const handleRunOpenChange = (isOpen: boolean) => {
     setIsRunOpen(isOpen);
     if (!isOpen) {
       setRerun(null);
       setPlaybookId(undefined);
     }
-  }, []);
-  const handleEditAndRerun = useCallback(() => {
+  };
+  const handleEditAndRerun = () => {
     if (detailJob === null) return;
     const cap = caps.find((c) => c.id === detailJob.capabilityId);
     setRunMode("cap");
@@ -59,7 +59,7 @@ export function useCollectRunForm({
       key: (prev?.key ?? 0) + 1,
     }));
     setIsRunOpen(true);
-  }, [caps, detailJob]);
+  };
 
   return {
     runMode,

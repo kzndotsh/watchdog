@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import {
   invalidateAfterEvidenceMutation,
@@ -154,72 +154,60 @@ export function useIntakeActions({
   const { clearDumpError } = dump;
   const busy = dump.busy || pending !== null;
 
-  const evidenceActions = useMemo<IntakeEvidenceActions>(() => {
-    const pendingForSelected =
-      pending !== null && pending.evidenceId === selectedEvidenceId
-        ? pending.kind
-        : null;
+  const pendingForSelected =
+    pending !== null && pending.evidenceId === selectedEvidenceId
+      ? pending.kind
+      : null;
 
-    return {
-      isBusy: busy,
-      isProcessing: pendingForSelected === "harvest",
-      isAiProcessing: pendingForSelected === "extract",
-      isEnriching: pendingForSelected === "enrich",
-      onProcess: () => {
-        if (!selectedEvidenceId) return;
-        setPending({ kind: "harvest", evidenceId: selectedEvidenceId });
-        setActionError(null);
-        clearDumpError();
-        processMutation.mutate({ evidenceId: selectedEvidenceId });
-      },
-      onAiProcess: () => {
-        if (!selectedEvidenceId) return;
-        setPending({ kind: "extract", evidenceId: selectedEvidenceId });
-        setActionError(null);
-        clearDumpError();
-        processMutation.mutate({ evidenceId: selectedEvidenceId, isAi: true });
-      },
-      onEnrich: () => {
-        if (!selectedEvidenceId) return;
-        setPending({ kind: "enrich", evidenceId: selectedEvidenceId });
-        setActionError(null);
-        clearDumpError();
-        enrichMutation.mutate(selectedEvidenceId);
-      },
-      onHide: () => {
-        if (!selectedEvidenceId) return;
-        setActionError(null);
-        clearDumpError();
-        deleteMutation.mutate(selectedEvidenceId);
-      },
-      onRestore: () => {
-        if (!selectedEvidenceId) return;
-        setActionError(null);
-        clearDumpError();
-        restoreMutation.mutate(selectedEvidenceId);
-      },
-      isAttaching: attachMutation.isPending,
-      onAttachEntity: (nextEntityId: string) => {
-        if (!selectedEvidenceId) return;
-        setActionError(null);
-        clearDumpError();
-        attachMutation.mutate({
-          evidenceId: selectedEvidenceId,
-          entityId: nextEntityId,
-        });
-      },
-    };
-  }, [
-    busy,
-    pending,
-    selectedEvidenceId,
-    processMutation,
-    enrichMutation,
-    deleteMutation,
-    restoreMutation,
-    attachMutation,
-    clearDumpError,
-  ]);
+  const evidenceActions: IntakeEvidenceActions = {
+    isBusy: busy,
+    isProcessing: pendingForSelected === "harvest",
+    isAiProcessing: pendingForSelected === "extract",
+    isEnriching: pendingForSelected === "enrich",
+    onProcess: () => {
+      if (!selectedEvidenceId) return;
+      setPending({ kind: "harvest", evidenceId: selectedEvidenceId });
+      setActionError(null);
+      clearDumpError();
+      processMutation.mutate({ evidenceId: selectedEvidenceId });
+    },
+    onAiProcess: () => {
+      if (!selectedEvidenceId) return;
+      setPending({ kind: "extract", evidenceId: selectedEvidenceId });
+      setActionError(null);
+      clearDumpError();
+      processMutation.mutate({ evidenceId: selectedEvidenceId, isAi: true });
+    },
+    onEnrich: () => {
+      if (!selectedEvidenceId) return;
+      setPending({ kind: "enrich", evidenceId: selectedEvidenceId });
+      setActionError(null);
+      clearDumpError();
+      enrichMutation.mutate(selectedEvidenceId);
+    },
+    onHide: () => {
+      if (!selectedEvidenceId) return;
+      setActionError(null);
+      clearDumpError();
+      deleteMutation.mutate(selectedEvidenceId);
+    },
+    onRestore: () => {
+      if (!selectedEvidenceId) return;
+      setActionError(null);
+      clearDumpError();
+      restoreMutation.mutate(selectedEvidenceId);
+    },
+    isAttaching: attachMutation.isPending,
+    onAttachEntity: (nextEntityId: string) => {
+      if (!selectedEvidenceId) return;
+      setActionError(null);
+      clearDumpError();
+      attachMutation.mutate({
+        evidenceId: selectedEvidenceId,
+        entityId: nextEntityId,
+      });
+    },
+  };
 
   return {
     actionError: actionError ?? dump.dumpError,

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import { entityPickerPort } from "@/domains/entities/queries";
 import { usePickerSource } from "@/shared/hooks/use-picker-source";
@@ -23,7 +23,7 @@ export function useEntityRefSource(
   caseId: string,
   selectedId: string | null
 ): ListRefSource {
-  const port = useMemo(() => entityPickerPort(caseId), [caseId]);
+  const port = entityPickerPort(caseId);
   // The options page is read only while the Filters popover is open; the chip's title is a
   // by-id read and does not wait for it.
   const [isOpen, setIsOpen] = useState(false);

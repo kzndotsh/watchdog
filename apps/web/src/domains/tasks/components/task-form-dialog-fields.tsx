@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import { Field, FieldGroup, FieldLabel } from "#ui/components/field";
 import { Input } from "#ui/components/input";
 import { Textarea } from "#ui/components/textarea";
@@ -20,7 +18,7 @@ type TaskFormFieldsProps = {
 };
 
 export function TaskFormFields({ form, caseId, isBusy }: TaskFormFieldsProps) {
-  const entityPort = useMemo(() => entityPickerPort(caseId), [caseId]);
+  const entityPort = entityPickerPort(caseId);
   return (
     <FieldGroup>
       <form.Field name="title">

@@ -1,7 +1,7 @@
 import { useForm } from "@tanstack/react-form";
 import { Link } from "@tanstack/react-router";
 import type { SubmitEvent } from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { FieldError } from "#ui/components/field";
 import { Input } from "#ui/components/input";
@@ -81,10 +81,7 @@ export function JobCapRunForm({
     },
   });
 
-  const paste = useMemo(
-    () => (runInputLive.trim() ? detectPasteSeed(runInputLive) : null),
-    [runInputLive]
-  );
+  const paste = runInputLive.trim() ? detectPasteSeed(runInputLive) : null;
 
   const { list, sources, filtersButtonRef, visibleCaps } = useCapRunFilters(
     caps,

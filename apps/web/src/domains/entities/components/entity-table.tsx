@@ -1,5 +1,5 @@
 import { PlusIcon } from "lucide-react";
-import { lazy, Suspense, useCallback } from "react";
+import { lazy, Suspense } from "react";
 
 import { FieldError } from "#ui/components/field";
 import { TableCell } from "#ui/components/table";
@@ -73,10 +73,8 @@ function EntityTableActive({
     expandedIds,
   } = useEntityTable(active, { search, onSearchChange });
 
-  const getRowActions = useCallback(
-    (row: EntityListItem) => entityRowActions(row, tableActions),
-    [tableActions]
-  );
+  const getRowActions = (row: EntityListItem) =>
+    entityRowActions(row, tableActions);
 
   const appendRow = isComposing ? (
     <DataTableComposerRow>

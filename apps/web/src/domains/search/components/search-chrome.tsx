@@ -1,5 +1,5 @@
 import { KeyboardIcon, PanelLeftIcon, SearchIcon } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 import { useSidebar } from "#ui/components/sidebar";
 import { ShortcutsDialog } from "@/domains/search/components/shortcuts-dialog";
@@ -48,56 +48,50 @@ export function SearchChrome({ children }: { children: ReactNode }) {
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
 
-  const searchUi = useMemo(() => {
-    const openPalette = () => {
-      setIsPaletteOpen(true);
-    };
-    const togglePalette = () => {
-      setIsPaletteOpen((open) => !open);
-    };
-    const openShortcuts = () => {
-      setIsShortcutsOpen(true);
-    };
+  const openPalette = () => {
+    setIsPaletteOpen(true);
+  };
+  const togglePalette = () => {
+    setIsPaletteOpen((open) => !open);
+  };
+  const openShortcuts = () => {
+    setIsShortcutsOpen(true);
+  };
 
-    const chromeActions = [
-      registryAction("command-palette", {
-        label: "Search…",
-        icon: SearchIcon,
-        run: togglePalette,
-      }),
-      registryAction("toggle-sidebar", {
-        icon: PanelLeftIcon,
-        run: toggleSidebar,
-      }),
-      registryAction("shortcuts", { icon: KeyboardIcon, run: openShortcuts }),
-    ];
+  const chromeActions = [
+    registryAction("command-palette", {
+      label: "Search…",
+      icon: SearchIcon,
+      run: togglePalette,
+    }),
+    registryAction("toggle-sidebar", {
+      icon: PanelLeftIcon,
+      run: toggleSidebar,
+    }),
+    registryAction("shortcuts", { icon: KeyboardIcon, run: openShortcuts }),
+  ];
 
-    return {
-      openPalette,
-      togglePalette,
-      openShortcuts,
-      chromeActions,
-      paletteCommands: chromeActions.filter(
-        (action) => action.hotkey && hotkeyDef(action.hotkey).isPalette === true
-      ),
-    };
-  }, [toggleSidebar]);
+  const searchUi = {
+    openPalette,
+    togglePalette,
+    openShortcuts,
+    chromeActions,
+    paletteCommands: chromeActions.filter(
+      (action) => action.hotkey && hotkeyDef(action.hotkey).isPalette === true
+    ),
+  };
 
-  const bindings = useMemo(
-    () =>
-      hotkeyBindings({
-        // A hotkey has no trigger to return to: the dialog would refocus whatever held focus (a
-        // nav link clicked earlier) and, closed with Escape, draw its keyboard focus ring there.
-        "command-palette": () => {
-          if (document.activeElement instanceof HTMLElement) {
-            document.activeElement.blur();
-          }
-          searchUi.togglePalette();
-        },
-        shortcuts: searchUi.openShortcuts,
-      }),
-    [searchUi]
-  );
+  const bindings = hotkeyBindings({
+    // A hotkey has no trigger to return to: the dialog would refocus whatever held focus (a
+    // nav link clicked earlier) and, closed with Escape, draw its keyboard focus ring there.
+    "command-palette": () => {
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+      searchUi.togglePalette();
+    },
+    shortcuts: searchUi.openShortcuts,
+  });
 
   useGlobalHotkeys(bindings);
   useDataHotkeys();

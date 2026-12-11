@@ -1,5 +1,4 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useCallback } from "react";
 
 /** A list's URL patch: `def.toSearch(query)` (`undefined` removes a param). */
 type SearchPatch = Readonly<Record<string, unknown>>;
@@ -18,14 +17,11 @@ type SearchPatch = Readonly<Record<string, unknown>>;
  */
 export function usePatchSearch(): (patch: SearchPatch) => void {
   const navigate = useNavigate();
-  return useCallback(
-    (patch: SearchPatch) => {
-      void navigate({
-        to: ".",
-        search: (prev) => ({ ...prev, ...patch }),
-        replace: true,
-      });
-    },
-    [navigate]
-  );
+  return (patch: SearchPatch) => {
+    void navigate({
+      to: ".",
+      search: (prev) => ({ ...prev, ...patch }),
+      replace: true,
+    });
+  };
 }

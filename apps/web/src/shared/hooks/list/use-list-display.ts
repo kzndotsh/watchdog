@@ -1,5 +1,5 @@
 import type { ColumnVisibilityState } from "@tanstack/react-table";
-import { useCallback, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 
 import {
   readListDisplay,
@@ -41,11 +41,9 @@ export function useListDisplay(
   key: string,
   toggles: readonly ListDisplayToggle[] = []
 ): ListDisplay {
-  const subscribe = useCallback(
-    (onChange: () => void) => subscribeListDisplay(key, onChange),
-    [key]
-  );
-  const getSnapshot = useCallback(() => readListDisplay(key), [key]);
+  const subscribe = (onChange: () => void) =>
+    subscribeListDisplay(key, onChange);
+  const getSnapshot = () => readListDisplay(key);
   const stored = useSyncExternalStore(subscribe, getSnapshot);
 
   /** Every change is built from the latest stored value, so two in one tick both land. */

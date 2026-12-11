@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useCallback, useMemo, useState } from "react";
+import { useState } from "react";
 
 import type { CaseRecord } from "@/domains/cases/types";
 import {
@@ -51,13 +51,13 @@ export function useEntityTable(
   const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(
     () => new Set()
   );
-  const toggleExpanded = useCallback((entityId: string) => {
+  const toggleExpanded = (entityId: string) => {
     setExpandedIds((current) => {
       const next = new Set(current);
       if (!next.delete(entityId)) next.add(entityId);
       return next;
     });
-  }, []);
+  };
   const list = useList(entityListView, {
     scope: { caseId: active.id },
     search,
@@ -73,68 +73,48 @@ export function useEntityTable(
   const mutations = useEntityTableMutations(active.id);
   const composer = useEntityTableComposer(mutations.createEntity);
 
-  const onOpenEntity = useCallback(
-    (entity: Pick<EntityRecord, "slug">) => {
-      void navigate({
-        to: "/cases/$caseSlug/entities/$entitySlug",
-        params: { caseSlug, entitySlug: entity.slug },
-      });
-    },
-    [navigate, caseSlug]
-  );
+  const onOpenEntity = (entity: Pick<EntityRecord, "slug">) => {
+    void navigate({
+      to: "/cases/$caseSlug/entities/$entitySlug",
+      params: { caseSlug, entitySlug: entity.slug },
+    });
+  };
 
-  const onCopyEntityLink = useCallback(
-    (entity: EntityRecord) => {
-      void (async () => {
-        try {
-          await copyEntityLink(caseSlug, entity.slug);
-        } catch (error: unknown) {
-          toast.error(errMessage(error, couldnt("copy", "entity")));
-        }
-      })();
-    },
-    [caseSlug]
-  );
+  const onCopyEntityLink = (entity: EntityRecord) => {
+    void (async () => {
+      try {
+        await copyEntityLink(caseSlug, entity.slug);
+      } catch (error: unknown) {
+        toast.error(errMessage(error, couldnt("copy", "entity")));
+      }
+    })();
+  };
 
-  const onCopyEntityMarkdown = useCallback(
-    (entity: EntityRecord) => {
-      void (async () => {
-        try {
-          await copyEntityMarkdown(active.id, entity.slug);
-        } catch (error: unknown) {
-          toast.error(errMessage(error, couldnt("copy", "entity")));
-        }
-      })();
-    },
-    [active.id]
-  );
+  const onCopyEntityMarkdown = (entity: EntityRecord) => {
+    void (async () => {
+      try {
+        await copyEntityMarkdown(active.id, entity.slug);
+      } catch (error: unknown) {
+        toast.error(errMessage(error, couldnt("copy", "entity")));
+      }
+    })();
+  };
 
-  const tableActions = useMemo(
-    (): EntityTableActions => ({
-      caseId: active.id,
-      updateKind: mutations.updateKind,
-      updateSummary: mutations.updateSummary,
-      updateNotes: mutations.updateNotes,
-      createConnection: mutations.createConnection,
-      updateConnection: mutations.updateConnection,
-      deleteConnection: mutations.deleteConnection,
-      onOpenEntity,
-      onCopyEntityLink,
-      onCopyEntityMarkdown,
-      onDeleteEntity: setDeleteTarget,
-      expandedIds,
-      toggleExpanded,
-    }),
-    [
-      active.id,
-      mutations,
-      onOpenEntity,
-      onCopyEntityLink,
-      onCopyEntityMarkdown,
-      expandedIds,
-      toggleExpanded,
-    ]
-  );
+  const tableActions: EntityTableActions = {
+    caseId: active.id,
+    updateKind: mutations.updateKind,
+    updateSummary: mutations.updateSummary,
+    updateNotes: mutations.updateNotes,
+    createConnection: mutations.createConnection,
+    updateConnection: mutations.updateConnection,
+    deleteConnection: mutations.deleteConnection,
+    onOpenEntity,
+    onCopyEntityLink,
+    onCopyEntityMarkdown,
+    onDeleteEntity: setDeleteTarget,
+    expandedIds,
+    toggleExpanded,
+  };
 
   return {
     ...composer,

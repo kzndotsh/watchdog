@@ -1,5 +1,3 @@
-import { useCallback } from "react";
-
 import { useRestoreCase } from "@/domains/cases/hooks/use-restore-case";
 import type { CaseRecord } from "@/domains/cases/types";
 import { toast } from "@/shared/ui/feedback/toast";
@@ -15,20 +13,17 @@ export function useCaseDeletedToast(): (
   deleted: Pick<CaseRecord, "id" | "name">
 ) => void {
   const { mutate: restore } = useRestoreCase();
-  return useCallback(
-    (deleted) => {
-      toast.add({
-        title: `\u201C${deleted.name}\u201D deleted`,
-        type: "success",
-        timeout: UNDO_TOAST_MS,
-        actionProps: {
-          children: "Restore",
-          onClick: () => {
-            restore(deleted);
-          },
+  return (deleted) => {
+    toast.add({
+      title: `\u201C${deleted.name}\u201D deleted`,
+      type: "success",
+      timeout: UNDO_TOAST_MS,
+      actionProps: {
+        children: "Restore",
+        onClick: () => {
+          restore(deleted);
         },
-      });
-    },
-    [restore]
-  );
+      },
+    });
+  };
 }

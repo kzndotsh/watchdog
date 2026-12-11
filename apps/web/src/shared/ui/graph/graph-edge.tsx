@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import { Eyebrow } from "@/shared/ui/display/eyebrow";
 import {
@@ -33,18 +33,16 @@ export function GraphEdgePath({
   const [isHovered, setIsHovered] = useState(false);
   const isSelected = edge.selected === true;
 
-  const geometry = useMemo(() => {
-    const params = getFloatingEdgeParams(
-      graphNodeRect(sourceNode),
-      graphNodeRect(targetNode)
-    );
-    const curvature = 0.18 + graphIdUnit(`${edge.id}:curve`) * 0.22;
-    const { path, midX, midY } = graphBezierPath({
-      ...params,
-      curvature,
-    });
-    return { path, midX, midY };
-  }, [edge.id, sourceNode, targetNode]);
+  const params = getFloatingEdgeParams(
+    graphNodeRect(sourceNode),
+    graphNodeRect(targetNode)
+  );
+  const curvature = 0.18 + graphIdUnit(`${edge.id}:curve`) * 0.22;
+  const { path, midX, midY } = graphBezierPath({
+    ...params,
+    curvature,
+  });
+  const geometry = { path, midX, midY };
 
   const stroke =
     edge.style?.stroke ??

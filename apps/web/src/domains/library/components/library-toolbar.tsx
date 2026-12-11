@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import type { libraryList } from "@/domains/library/lib/library-list";
 import type { InputKindOption, LibraryEntry } from "@/domains/library/types";
 import type { ListDisplay } from "@/shared/hooks/list/use-list-display";
@@ -23,16 +21,13 @@ export function LibraryToolbar({
   display,
   kindOptions,
 }: LibraryToolbarProps) {
-  const kindSource = useMemo(
-    () => ({
-      kind: "tags" as const,
-      options: kindOptions.map((option) => ({
-        value: option.value,
-        label: `${option.label} (${option.count})`,
-      })),
-    }),
-    [kindOptions]
-  );
+  const kindSource = {
+    kind: "tags" as const,
+    options: kindOptions.map((option) => ({
+      value: option.value,
+      label: `${option.label} (${option.count})`,
+    })),
+  };
   return (
     <PageToolbar
       center={

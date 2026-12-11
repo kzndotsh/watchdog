@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import { LibraryBody } from "@/domains/library/components/library-body";
 import {
   ALL_CATEGORIES,
@@ -71,35 +69,25 @@ export function LibraryBrowser({
   search,
   onSearchChange,
 }: LibraryBrowserProps) {
-  const kindIndex = useMemo(() => buildInputKindIndex(entries), [entries]);
-  const kindOptions = useMemo(() => inputKindOptions(kindIndex), [kindIndex]);
-  const picks = useMemo(
-    () => quickPickKinds(kindOptions, QUICK_PICK_COUNT),
-    [kindOptions]
-  );
-  const categories = useMemo(() => libraryCategories(entries), [entries]);
+  const kindIndex = buildInputKindIndex(entries);
+  const kindOptions = inputKindOptions(kindIndex);
+  const picks = quickPickKinds(kindOptions, QUICK_PICK_COUNT);
+  const categories = libraryCategories(entries);
   // The query is the list's canonical reading of the URL; the rows are the registry read the
   // page already holds, filtered here (a bounded list keeps its own data source).
-  const query = useMemo(() => opsOf(libraryList).queryOf(search), [search]);
-  const filtered = useMemo(
-    () => filterLibraryEntries(entries, query, kindIndex),
-    [entries, query, kindIndex]
-  );
-  const counts = useMemo(() => countByCategory(filtered), [filtered]);
+  const query = opsOf(libraryList).queryOf(search);
+  const filtered = filterLibraryEntries(entries, query, kindIndex);
+  const counts = countByCategory(filtered);
   // A category that no longer exists (a stale link) is All.
   const category = categories.some((c) => c.id === search.cat)
     ? (search.cat ?? null)
     : null;
-  const groups = useMemo(
-    () =>
-      groupLibraryEntries(
-        category === null
-          ? filtered
-          : filtered.filter((entry) => entry.category === category)
-      ),
-    [filtered, category]
+  const groups = groupLibraryEntries(
+    category === null
+      ? filtered
+      : filtered.filter((entry) => entry.category === category)
   );
-  const keyCount = useMemo(() => needsKeyCount(entries), [entries]);
+  const keyCount = needsKeyCount(entries);
 
   const list = useBoundedList(libraryList, {
     rows: filtered,

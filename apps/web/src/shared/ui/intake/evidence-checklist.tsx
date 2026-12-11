@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import { Checkbox } from "#ui/components/checkbox";
 import { Input } from "#ui/components/input";
 import { cn, couldnt } from "@/lib/utils";
@@ -80,7 +78,7 @@ export function EvidenceChecklist({
   onToggle,
   idPrefix,
 }: EvidenceChecklistProps) {
-  const selectedIdSet = useMemo(() => new Set(selectedIds), [selectedIds]);
+  const selectedIdSet = new Set(selectedIds);
   const rows = checklistRows(source, selectedIds);
 
   return (

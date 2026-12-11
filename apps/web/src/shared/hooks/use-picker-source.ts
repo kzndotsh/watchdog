@@ -4,7 +4,7 @@ import {
   useQuery,
   type UseQueryOptions,
 } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { PICKER_SEARCH_DEBOUNCE_MS } from "@/shared/lib/debounce";
@@ -107,7 +107,7 @@ export function useRecordsByIdsState<T extends { readonly id: string }>(
   ids: readonly string[]
 ): RecordsByIds<T> {
   const idsKey = ids.join("\n");
-  const chunks = useMemo(() => idChunks(idsKey.split("\n")), [idsKey]);
+  const chunks = idChunks(idsKey.split("\n"));
   return useQueries({
     queries: chunks.map((chunk) => ({
       ...port.byIds(chunk),

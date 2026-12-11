@@ -4,7 +4,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { invalidateAfterJobMutation } from "@/app/lib/query-invalidation";
 import { attemptChain } from "@/domains/jobs/lib/attempts";
@@ -71,10 +71,7 @@ export function useJobsWorkspace(
   const [error, setError] = useState<string | null>(null);
 
   const selectedId = scopeOptionalUuid(jobId) ?? null;
-  const selectedListRow = useMemo(
-    () => rowJobs.find((j) => j.id === selectedId) ?? null,
-    [rowJobs, selectedId]
-  );
+  const selectedListRow = rowJobs.find((j) => j.id === selectedId) ?? null;
   const detailQueryOptions = jobDetailQuery(caseId, selectedId ?? "");
   const detailQueryEnabled =
     Boolean(selectedId) && queryEnabledFlag(detailQueryOptions.enabled);
@@ -122,20 +119,16 @@ export function useJobsWorkspace(
     };
   }, []);
 
-  const stuckJobs = useMemo(
-    () =>
-      liveJobs.filter((j) => {
-        if (!isLiveJobStatus(j.status)) return false;
-        const anchor =
-          j.status === "running" && j.startedAt !== null && j.startedAt !== ""
-            ? j.startedAt
-            : jobActivityAt(j);
-        const started = Date.parse(anchor);
-        if (Number.isNaN(started)) return false;
-        return now - started >= STUCK_JOB_MS;
-      }),
-    [liveJobs, now]
-  );
+  const stuckJobs = liveJobs.filter((j) => {
+    if (!isLiveJobStatus(j.status)) return false;
+    const anchor =
+      j.status === "running" && j.startedAt !== null && j.startedAt !== ""
+        ? j.startedAt
+        : jobActivityAt(j);
+    const started = Date.parse(anchor);
+    if (Number.isNaN(started)) return false;
+    return now - started >= STUCK_JOB_MS;
+  });
 
   const startMutation = useMutation({
     mutationFn: async (vars: {
@@ -286,10 +279,7 @@ export function useJobsWorkspace(
       )
     : [];
 
-  const attempts = useMemo(
-    () => (selectedId === null ? [] : attemptChain(rowJobs, selectedId)),
-    [rowJobs, selectedId]
-  );
+  const attempts = selectedId === null ? [] : attemptChain(rowJobs, selectedId);
 
   return {
     selectedId,

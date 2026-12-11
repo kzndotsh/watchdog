@@ -1,5 +1,4 @@
 import { hashKey, useInfiniteQuery } from "@tanstack/react-query";
-import { useMemo } from "react";
 
 import { couldnt, errMessage } from "@/lib/utils";
 import { useListSearchDraft } from "@/shared/hooks/list/use-list-search-draft";
@@ -63,22 +62,21 @@ export function useList<
 
   const result = useInfiniteQuery(view.infinite(args.scope, query));
   const { data } = result;
-  const pages = useMemo(() => data?.pages ?? [], [data]);
+  const pages = data?.pages ?? [];
   // A moving sort (`activity`) can show a row on two pages: it dropped past the cursor and came
   // back. The first occurrence stays; any other sort has unique ids, so nothing is dropped.
   const isMoving = def.sorts[ops.sortParts(query.sort).key]?.moving === true;
   const { getId } = view;
-  const rows = useMemo(() => {
-    const all = pages.flatMap((page) => page.items);
-    if (!isMoving) return all;
-    const seen = new Set<string>();
-    return all.filter((item) => {
-      const id = getId(item);
-      if (seen.has(id)) return false;
-      seen.add(id);
-      return true;
-    });
-  }, [pages, isMoving, getId]);
+  const allRows = pages.flatMap((page) => page.items);
+  const seen = new Set<string>();
+  const rows = isMoving
+    ? allRows.filter((item) => {
+        const id = getId(item);
+        if (seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      })
+    : allRows;
   // A stale cursor restarts the view from page one (one implementation, shared with feeds).
   const isResetting = useListViewReset(view, args.scope, query, result);
   // Per-view state (the selection) is keyed by scope and view: another Case with the same

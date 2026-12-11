@@ -13,7 +13,7 @@
  *   <JsonView data={obj} defaultExpanded={2} />
  *   <JsonView data={obj} highlightPattern={/foo/gi} />
  */
-import { useCallback, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -137,9 +137,9 @@ function JsonNode({
   const [open, setOpen] = useState(level < defaultExpanded);
   const t = isDark ? TOKENS.dark : TOKENS.light;
 
-  const handleToggle = useCallback(() => {
+  const handleToggle = () => {
     setOpen((v) => !v);
-  }, []);
+  };
 
   const comma = isLast ? null : <span className={t.punctuation}>,</span>;
 
@@ -338,30 +338,27 @@ export function JsonView({
     document.documentElement.classList.contains("dark");
 
   /** Move focus between treeitem elements with arrow keys. */
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent<HTMLDivElement>) => {
-      const items = [
-        ...(rootRef.current?.querySelectorAll<HTMLElement>("[role=treeitem]") ??
-          []),
-      ];
-      const current = document.activeElement;
-      const idx = current instanceof HTMLElement ? items.indexOf(current) : -1;
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        items[Math.min(idx + 1, items.length - 1)]?.focus();
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        items[Math.max(idx - 1, 0)]?.focus();
-      } else if (e.key === "Home") {
-        e.preventDefault();
-        items[0]?.focus();
-      } else if (e.key === "End") {
-        e.preventDefault();
-        items.at(-1)?.focus();
-      }
-    },
-    []
-  );
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const items = [
+      ...(rootRef.current?.querySelectorAll<HTMLElement>("[role=treeitem]") ??
+        []),
+    ];
+    const current = document.activeElement;
+    const idx = current instanceof HTMLElement ? items.indexOf(current) : -1;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      items[Math.min(idx + 1, items.length - 1)]?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      items[Math.max(idx - 1, 0)]?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      items[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      items.at(-1)?.focus();
+    }
+  };
 
   return (
     <div
