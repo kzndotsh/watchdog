@@ -274,35 +274,32 @@ export async function seedBrine(kit: SeedKit, organizationId: string) {
   await kit.job({
     caseId,
     capabilityId: "network.urlscan.lookup",
-    input: { url: "https://brinecopper-pay.example/pay" },
+    input: { host: "brinecopper-pay.example" },
+    entityId: pay,
     status: "succeeded",
     playbookRunId: reputation,
     playbookStep: 0,
     at: hoursAgo(24 * 5),
-    finishedAt: hoursAgo(24 * 5 - 1),
-    resultSummary: "One public scan. Address 203.0.113.90.",
     evidenceIds: [page],
   });
   await kit.job({
     caseId,
     capabilityId: "web.url.unshorten",
     input: { url: "https://checkout-brine.example/c/441" },
+    entityId: pay,
     status: "succeeded",
     playbookRunId: reputation,
     playbookStep: 1,
     at: hoursAgo(24 * 5 - 1),
-    finishedAt: hoursAgo(24 * 5 - 2),
-    resultSummary: "Redirects to https://brinecopper-pay.example/pay.",
   });
   await kit.job({
     caseId,
     capabilityId: "threat.virustotal.lookup",
-    input: { url: "https://brinecopper-pay.example/pay" },
+    input: { query: "brinecopper-pay.example" },
+    entityId: pay,
     status: "failed",
     at: hoursAgo(24 * 4),
-    finishedAt: hoursAgo(24 * 4),
-    error: "No VirusTotal credential in the vault for this case.",
-    logs: ["credential lookup virustotal", "missing"],
+    missingCredential: true,
   });
 
   await kit.proposal({
@@ -616,25 +613,22 @@ export async function seedHalden(kit: SeedKit, organizationId: string) {
     caseId,
     capabilityId: "breach.hibp.lookup",
     input: { email: "nora.halden@halden-field.example" },
+    entityId: nora,
     status: "succeeded",
     playbookRunId: breach,
     playbookStep: 0,
     at: hoursAgo(24 * 6),
-    finishedAt: hoursAgo(24 * 6 - 1),
-    resultSummary:
-      "2 breaches. Count only. This vendor does not return passwords.",
     evidenceIds: [hibp],
   });
   await kit.job({
     caseId,
     capabilityId: "breach.hudsonrock.lookup",
-    input: { email: "nora.halden@halden-field.example" },
+    input: { query: "nora.halden@halden-field.example" },
+    entityId: nora,
     status: "succeeded",
     playbookRunId: breach,
     playbookStep: 1,
     at: hoursAgo(24 * 6 - 1),
-    finishedAt: hoursAgo(24 * 6 - 2),
-    resultSummary: "No stealer log for this address.",
   });
   await kit.proposal({
     caseId,
@@ -1028,10 +1022,7 @@ export async function seedPlover(kit: SeedKit, organizationId: string) {
     playbookRunId: capture,
     playbookStep: 0,
     at: hoursAgo(24 * 3),
-    finishedAt: hoursAgo(24 * 3 - 1),
-    resultSummary: "302 to landing-plover.example/offer.",
     evidenceIds: [hop],
-    pivots: { url: ["https://landing-plover.example/offer"] },
   });
   const harvested = await kit.job({
     caseId,
@@ -1041,8 +1032,6 @@ export async function seedPlover(kit: SeedKit, organizationId: string) {
     playbookRunId: capture,
     playbookStep: 1,
     at: hoursAgo(24 * 3 - 1),
-    finishedAt: hoursAgo(24 * 3 - 2),
-    resultSummary: "Email, offer URL, and a second host. Left for triage.",
     evidenceIds: [hop],
     suppressedCount: 1,
   });

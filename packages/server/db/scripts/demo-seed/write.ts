@@ -47,14 +47,23 @@ import type {
   EvidenceKind,
   IdentifierStatus,
   IdentifierType,
-  JobPivots,
   JobStatus,
+  JobStopCause,
   JsonObject,
   PlaybookRunStatus,
   QuestionStatus,
   TaskPriority,
   TaskStatus,
 } from "@watchdog/domain/schemas/shared";
+
+import { seedCap } from "./cap-run";
+import {
+  missingCredentialMessage,
+  recordCacheHit,
+  recordRun,
+  type CacheSource,
+  type RecordedRun,
+} from "./job-run";
 
 export type SeedTally = {
   cases: number;
@@ -93,6 +102,19 @@ export function hoursAgo(hours: number): Date {
   return new Date(Date.now() - hours * 60 * 60 * 1000);
 }
 
+/** A failed preflight is one database round trip: the Job never reaches a worker. */
+const PREFLIGHT_MS = 180;
+
+function cacheKey(
+  input: { caseId: string; capabilityId: string },
+  jobInput: JsonObject
+): string {
+  const sorted = Object.fromEntries(
+    Object.entries(jobInput).sort(([a], [b]) => a.localeCompare(b))
+  );
+  return `${input.caseId}\0${input.capabilityId}\0${JSON.stringify(sorted)}`;
+}
+
 function must<T>(label: string, row: T | null): T {
   if (row === null) {
     throw new Error(`demo seed: ${label} was not written`);
@@ -106,6 +128,8 @@ export class SeedKit {
   private readonly tally: SeedTally;
   /** The Case of every Entity this kit created: rows that hang off an Entity carry its Case id. */
   private readonly entityCase = new Map<string, string>();
+  /** Runs a later Job may reuse inside the Cap's cache TTL, by Case, Cap and input. */
+  private readonly runs = new Map<string, CacheSource>();
 
   constructor(exec: DbExec, actorId: string, tally: SeedTally) {
     this.exec = exec;
@@ -569,67 +593,109 @@ export class SeedKit {
     input: JsonObject;
     status: JobStatus;
     at: Date;
-    startedAt?: Date;
-    finishedAt?: Date;
-    resultSummary?: string;
-    error?: string;
-    interpretError?: string;
-    logs?: string[];
+    /** The Entity the run was started from: Cap input carries it, and interpret reads it. */
+    entityId?: string;
     playbookRunId?: string;
     playbookStep?: number;
-    pivots?: JobPivots;
     evidenceIds?: string[];
     proposalId?: string;
-    fromCache?: boolean;
     suppressedCount?: number;
+    /** Reused a run still inside the Cap's cache TTL: an earlier Job of this kit with the same input. */
+    fromCache?: boolean;
+    /** The vault holds no key for the Cap's slot: preflight fails the Job before a worker runs it. */
+    missingCredential?: boolean;
   }): Promise<string> {
+    const jobInput: JsonObject =
+      input.entityId === undefined
+        ? input.input
+        : { ...input.input, entityId: input.entityId };
+    const suppressedCount = input.suppressedCount ?? 0;
     const created = must(
       `job ${input.capabilityId}`,
       await jobsRepo.create(this.exec, {
         caseId: input.caseId,
         capabilityId: input.capabilityId,
-        input: input.input,
+        input: jobInput,
         status: input.status,
         actorId: this.actorId,
         actorLabel: null,
-        logs: input.logs ?? [],
+        logs: [],
         playbookRunId: input.playbookRunId ?? null,
         playbookStep: input.playbookStep ?? null,
         playbookFanIndex: 0,
-        pivots: input.pivots ?? null,
         evidenceIds: input.evidenceIds ?? null,
       })
     );
-    const updated = await jobsRepo.update(this.exec, created.id, {
-      resultSummary: input.resultSummary ?? null,
-      error: input.error ?? null,
-      interpretError: input.interpretError ?? null,
-      proposalId: input.proposalId ?? null,
-      fromCache: input.fromCache ?? false,
-      suppressedCount: input.suppressedCount ?? 0,
-      startedAt: input.startedAt ?? input.at,
-      finishedAt: input.finishedAt ?? null,
-    });
+    const base = { caseId: input.caseId, jobId: created.id, at: input.at };
+    let patch: Parameters<typeof jobsRepo.update>[2];
+    let errorCode: JobStopCause | null = null;
+    // A preflight failure ends the Job before a worker claims it: it never ran.
+    let ran = input.status !== "queued";
+    let startedAt: Date | undefined;
+    let finishedAt: Date | undefined;
+    if (input.missingCredential === true) {
+      if (input.status !== "failed") {
+        throw new Error("demo seed: a missing credential fails the Job");
+      }
+      ran = false;
+      finishedAt = new Date(input.at.getTime() + PREFLIGHT_MS);
+      errorCode = "preflight_failed";
+      patch = {
+        error: missingCredentialMessage(input.capabilityId),
+        finishedAt,
+      };
+    } else {
+      if (input.status !== "succeeded") {
+        throw new Error(
+          `demo seed: ${input.capabilityId} has no scripted run for status ${input.status}`
+        );
+      }
+      const source =
+        input.fromCache === true ? this.cached(input, jobInput) : null;
+      const run =
+        source === null
+          ? await recordRun(this.exec, {
+              ...base,
+              capabilityId: input.capabilityId,
+              input: jobInput,
+              suppressedCount,
+            })
+          : recordCacheHit({ ...input, input: jobInput }, source);
+      startedAt = run.startedAt;
+      finishedAt = run.finishedAt;
+      if (source === null) this.remember(input, jobInput, created.id, run);
+      patch = {
+        output: run.output,
+        logs: run.logs,
+        capVersion: run.capVersion,
+        resultSummary: run.resultSummary,
+        pivots: run.pivots,
+        fromCache: source !== null,
+        cacheSourceJobId: source?.jobId ?? null,
+        proposalId: input.proposalId ?? null,
+        suppressedCount,
+        startedAt,
+        finishedAt,
+      };
+    }
+    const updated = await jobsRepo.update(this.exec, created.id, patch);
     if (updated === null) {
       throw new Error(`demo seed: job update ${input.capabilityId}`);
     }
     await this.exec
       .update(jobs)
-      .set({ createdAt: input.at })
+      .set({ createdAt: input.at, errorCode })
       .where(eq(jobs.id, created.id));
     const lifecycle: { action: JobStatus; at: Date }[] = [
       { action: "queued", at: input.at },
     ];
-    if (input.status !== "queued") {
-      lifecycle.push({
-        action: "running",
-        at: input.startedAt ?? input.at,
-      });
+    if (ran) {
+      lifecycle.push({ action: "running", at: startedAt ?? input.at });
     }
     if (input.status !== "queued" && input.status !== "running") {
       lifecycle.push({
         action: input.status,
-        at: input.finishedAt ?? input.startedAt ?? input.at,
+        at: finishedAt ?? startedAt ?? input.at,
       });
     }
     for (const step of lifecycle) {
@@ -655,6 +721,43 @@ export class SeedKit {
     }
     this.tally.jobs += 1;
     return created.id;
+  }
+
+  /** The run a cached Job reuses; the seed names a Job that could not have been cached as a mistake. */
+  private cached(
+    input: { capabilityId: string; caseId: string; at: Date },
+    jobInput: JsonObject
+  ): CacheSource {
+    const source = this.runs.get(cacheKey(input, jobInput));
+    const ttl = seedCap(input.capabilityId).jobPolicy?.cacheTtlMs ?? 0;
+    if (
+      source === undefined ||
+      input.at.getTime() - source.finishedAt.getTime() > ttl
+    ) {
+      throw new Error(
+        `demo seed: no ${input.capabilityId} run inside its ${ttl}ms cache window for ${JSON.stringify(jobInput)}`
+      );
+    }
+    return source;
+  }
+
+  private remember(
+    input: { capabilityId: string; caseId: string },
+    jobInput: JsonObject,
+    jobId: string,
+    run: RecordedRun
+  ): void {
+    if ((seedCap(input.capabilityId).jobPolicy?.cacheTtlMs ?? 0) > 0) {
+      this.runs.set(cacheKey(input, jobInput), {
+        jobId,
+        output: run.output,
+        report: run.report,
+        callIds: run.callIds,
+        resultSummary: run.resultSummary,
+        pivots: run.pivots,
+        finishedAt: run.finishedAt,
+      });
+    }
   }
 
   async proposal(input: {
