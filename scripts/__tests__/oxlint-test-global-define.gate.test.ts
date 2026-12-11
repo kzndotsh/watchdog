@@ -49,6 +49,16 @@ const FAIL: Record<string, string> = {
   ),
 };
 
+/** 1-based line of the `defineProperty` call in each FAIL probe. */
+const FAIL_LINE: Record<string, number> = {
+  "navigator.test.ts": 1,
+  "member.test.ts": 1,
+  "bracket.test.ts": 1,
+  "bracket-callee.test.ts": 1,
+  "shadowed-elsewhere.test.ts": 5,
+  "global-this.test.ts": 1,
+};
+
 const OK: Record<string, string> = {
   "local-window.test.ts": lines(
     'const frame = document.createElement("iframe");',
@@ -66,6 +76,11 @@ const OK: Record<string, string> = {
     'Object.defineProperty(document, "x", { value: 1 });',
     "export {};"
   ),
+  "local-object.test.ts": lines(
+    "export function record(Object: { defineProperty: (...a: unknown[]) => void }) {",
+    '  Object.defineProperty(navigator, "x", { value: 1 });',
+    "}"
+  ),
   "plain-object.test.ts": lines(
     "const target = {};",
     'Object.defineProperty(target, "x", { value: 1 });',
@@ -73,10 +88,12 @@ const OK: Record<string, string> = {
   ),
 };
 
+const createFixture = oxlintFixtureFactory();
+
 let result: LintResult;
 
 beforeAll(() => {
-  const fixture = oxlintFixtureFactory()();
+  const fixture = createFixture();
   for (const [name, source] of Object.entries({ ...FAIL, ...OK })) {
     fixture.write(`${DIR}/${name}`, source);
   }
@@ -90,9 +107,15 @@ beforeAll(() => {
 const hits = (file: string) => findingsFor(result, file, RULE);
 
 describe("no-test-global-define", () => {
-  it.each(Object.keys(FAIL))("rejects %s", (name) => {
-    expect(hits(`${DIR}/${name}`)).toHaveLength(1);
-  });
+  it.each(Object.keys(FAIL))(
+    "rejects %s on the defineProperty line",
+    (name) => {
+      const findings = hits(`${DIR}/${name}`);
+      expect(findings).toHaveLength(1);
+      expect(findings[0]?.line).toBe(FAIL_LINE[name]);
+      expect(findings[0]?.message).toContain("vi.stubGlobal");
+    }
+  );
 
   it.each(Object.keys(OK))("allows %s", (name) => {
     expect(hits(`${DIR}/${name}`)).toHaveLength(0);
