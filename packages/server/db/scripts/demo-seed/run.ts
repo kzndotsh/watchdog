@@ -12,6 +12,8 @@
  */
 import { and, asc, eq, inArray } from "drizzle-orm";
 
+import { deleteCaseArtifactsEffect } from "#core/blob";
+import { runDomain } from "#core/infra";
 import {
   caseDeletionRecordsRepo,
   casesRepo,
@@ -26,6 +28,7 @@ import {
   setOrganizationContext,
   user,
 } from "#db";
+import { asCaseId } from "@watchdog/domain/schemas/shared";
 
 import { seedAshmere } from "./ashmere";
 import { DEMO_CASE_SLUGS } from "./slugs";
@@ -155,50 +158,69 @@ async function eraseDemoCase(
   await casesRepo.purgeDeleted(tx, old.id);
 }
 
+/** Remove every stored object of the given Cases: uploads, call bodies and exports. */
+async function deleteStoredObjects(caseIds: readonly string[]): Promise<void> {
+  for (const id of caseIds) {
+    // oxlint-disable-next-line eslint/no-await-in-loop -- one Case at a time
+    await runDomain(deleteCaseArtifactsEffect(asCaseId(id)));
+  }
+}
+
 async function main(): Promise<void> {
   const force = process.argv.includes("--force");
   const actor = await resolveActor(emailArg(process.argv));
   const tally = emptyTally();
 
-  await db.transaction(async (tx) => {
-    // The app role may not write the Graph with no history context (#352); the demo is the system.
-    await setGraphHistoryContext(tx, { channel: "system" });
-    // Row-level security (#718): the app role sees and writes the Cases of the transaction's
-    // organization only.
-    await setOrganizationContext(tx, actor.organizationId);
-    const existing = await tx
-      .select({
-        id: cases.id,
-        organizationId: cases.organizationId,
-        name: cases.name,
-        slug: cases.slug,
-      })
-      .from(cases)
-      .where(
-        and(
-          eq(cases.organizationId, actor.organizationId),
-          inArray(cases.slug, [...DEMO_CASE_SLUGS])
-        )
-      );
+  // Object-store keys live outside the transaction: a replaced Case's go after the commit, a
+  // failed run's new ones after the rollback.
+  const replaced: string[] = [];
+  let kit: SeedKit | undefined;
+  try {
+    await db.transaction(async (tx) => {
+      // The app role may not write the Graph with no history context (#352); the demo is the system.
+      await setGraphHistoryContext(tx, { channel: "system" });
+      // Row-level security (#718): the app role sees and writes the Cases of the transaction's
+      // organization only.
+      await setOrganizationContext(tx, actor.organizationId);
+      const existing = await tx
+        .select({
+          id: cases.id,
+          organizationId: cases.organizationId,
+          name: cases.name,
+          slug: cases.slug,
+        })
+        .from(cases)
+        .where(
+          and(
+            eq(cases.organizationId, actor.organizationId),
+            inArray(cases.slug, [...DEMO_CASE_SLUGS])
+          )
+        );
 
-    if (existing.length > 0 && !force) {
-      throw new AlreadySeededError(existing.map((row) => row.slug));
-    }
-    // The database refuses to delete a live Case (or any Case without its records), so the
-    // replaced demo Cases go through the same tombstone and purge records as a real delete.
-    for (const old of existing) {
-      // oxlint-disable-next-line eslint/no-await-in-loop -- one Case at a time, in the transaction
-      await eraseDemoCase(tx, old, actor.userId);
-    }
+      if (existing.length > 0 && !force) {
+        throw new AlreadySeededError(existing.map((row) => row.slug));
+      }
+      // The database refuses to delete a live Case (or any Case without its records), so the
+      // replaced demo Cases go through the same tombstone and purge records as a real delete.
+      for (const old of existing) {
+        // oxlint-disable-next-line eslint/no-await-in-loop -- one Case at a time, in the transaction
+        await eraseDemoCase(tx, old, actor.userId);
+        replaced.push(old.id);
+      }
 
-    const kit = new SeedKit(tx, actor.userId, tally);
-    await seedAshmere(kit, actor.organizationId);
-    await seedBrine(kit, actor.organizationId);
-    await seedHalden(kit, actor.organizationId);
-    await seedKeel(kit, actor.organizationId);
-    await seedPlover(kit, actor.organizationId);
-    await seedWestpier(kit, actor.organizationId);
-  });
+      kit = new SeedKit(tx, actor.userId, tally);
+      await seedAshmere(kit, actor.organizationId);
+      await seedBrine(kit, actor.organizationId);
+      await seedHalden(kit, actor.organizationId);
+      await seedKeel(kit, actor.organizationId);
+      await seedPlover(kit, actor.organizationId);
+      await seedWestpier(kit, actor.organizationId);
+    });
+  } catch (error) {
+    await deleteStoredObjects(kit?.createdCases ?? []);
+    throw error;
+  }
+  await deleteStoredObjects(replaced);
 
   console.log(
     `Seeded demo cases into ${actor.organizationName} as ${actor.userName}.`

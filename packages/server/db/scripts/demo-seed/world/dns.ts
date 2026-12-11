@@ -38,7 +38,7 @@ const FIELD: { [T in DnsRecordType]: (zone: Zone) => DnsAnswers[T] } = {
 };
 
 function answer<T extends DnsRecordType>(type: T, name: string) {
-  const zone = ZONES[name];
+  const zone = Object.hasOwn(ZONES, name) ? ZONES[name] : undefined;
   if (zone === undefined) {
     // Names under a registered domain (`_dmarc.`, `<selector>._domainkey.`) have no record.
     return { answers: FIELD[type]({}), rcode: 3 };
