@@ -754,6 +754,7 @@ export default defineConfig({
         "watchdog/no-internal-module-mock": "error",
         "watchdog/no-test-casts": "error",
         "watchdog/no-test-sleep": "error",
+        "watchdog/no-test-global-define": "error",
       },
     },
     {
