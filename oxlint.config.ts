@@ -187,6 +187,14 @@ const CLIENT_TABLE_NAMES = [
   "columnGroupingFeature",
 ];
 
+/** Web-wide: every override that replaces the web import restrictions keeps this entry. */
+const MANUAL_MEMO_BAN = {
+  name: "react",
+  importNames: ["useMemo", "useCallback"],
+  message:
+    "The React Compiler memoizes every component and hook it compiles (apps/web/react-compiler.ts), so a manual memo is dead weight. Where the compiler bails out, fix the component; if it can't be fixed, disable this line with the bailout reason.",
+};
+
 /**
  * `no-restricted-imports` options for web code; `extra` adds patterns for narrower trees.
  * `allowInfinite` is for the list machinery (see the overrides).
@@ -217,12 +225,7 @@ const webImportRestrictions = (
       message:
         "No client row models or filter features: the server sorts, filters and pages a list (ADR-0007); see docs/reference/web/lists.md.",
     })),
-    {
-      name: "react",
-      importNames: ["useMemo", "useCallback"],
-      message:
-        "The React Compiler memoizes every component and hook it compiles (apps/web/react-compiler.ts), so a manual memo is dead weight. Where the compiler bails out, fix the component; if it can't be fixed, disable this line with the bailout reason.",
-    },
+    MANUAL_MEMO_BAN,
   ],
   patterns: [
     {
@@ -828,6 +831,7 @@ export default defineConfig({
                 name: "@watchdog/server/db",
                 message: "UI wrappers never touch the database.",
               },
+              MANUAL_MEMO_BAN,
             ],
           },
         ],

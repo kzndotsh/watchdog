@@ -12,11 +12,6 @@ import { precompressPlugin } from "./src/build/precompress.ts";
 
 const srcRoot = path.join(import.meta.dirname, "src");
 
-/**
- * React Compiler trial (#48). `REACT_COMPILER=off` turns it off, `annotation` compiles only
- * functions marked "use memo", anything else (the default on this trial branch) is `infer`:
- * every client component and hook. The preset limits Babel to client files, so SSR skips it.
- */
 /** Packages only server code imports (see `optimizeDeps.exclude` below). */
 const SERVER_ONLY_DEPS = [
   "@ai-sdk/anthropic",
@@ -46,8 +41,6 @@ const warmupRouteFiles = [
   "!./src/routes/**/__tests__/**",
 ];
 
-const reactCompilerMode = process.env.REACT_COMPILER ?? "infer";
-
 const config = defineConfig({
   // Monorepo: load `.env` from repo root (DATABASE_URL, BETTER_AUTH_*)
   envDir: "../../",
@@ -66,17 +59,9 @@ const config = defineConfig({
     tailwindcss(),
     tanstackStart(),
     viteReact(),
-    ...(reactCompilerMode === "off"
-      ? []
-      : [
-          babel({
-            presets: [
-              reactCompilerBabelPreset(
-                reactCompilerMode === "annotation" ? "annotation" : "infer"
-              ),
-            ],
-          }),
-        ]),
+    // The React Compiler owns memoization (manual memos are banned). The preset limits Babel
+    // to client files, so SSR skips it.
+    babel({ presets: [reactCompilerBabelPreset()] }),
     createStripPlugin(["debug"]),
     createSourceLocationPlugin(),
     // brotli and gzip siblings of the client build, served by scripts/serve.mjs.
