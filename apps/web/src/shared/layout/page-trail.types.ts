@@ -17,10 +17,12 @@ export type TrailItem = {
 
 /** Last-crumb ids that may show `PageHeader count`. */
 export type CountOnTrailId =
+  | "cases"
   | "claims"
   | "deleted-cases"
   | "entities"
   | "identifiers"
+  | "library"
   | "tasks";
 
 export type PageTrailInput = {
