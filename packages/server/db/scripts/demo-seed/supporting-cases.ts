@@ -280,7 +280,6 @@ export async function seedBrine(kit: SeedKit, organizationId: string) {
     playbookRunId: reputation,
     playbookStep: 0,
     at: hoursAgo(24 * 5),
-    evidenceIds: [page],
   });
   await kit.job({
     caseId,
@@ -409,13 +408,35 @@ export async function seedHalden(kit: SeedKit, organizationId: string) {
     text: "Idris Cole — field. Mobile +1-555-0104. Left the sheet’s “current” column; the number was not reassigned in the PDF.",
     at: hoursAgo(24 * 16),
   });
-  const hibp = await kit.evidence({
+  const breach = await kit.playbook({
     caseId,
+    playbookId: "email-breach",
+    seed: { email: "nora.halden@halden-field.example" },
+    status: "finished",
+    at: hoursAgo(24 * 6),
+    finishedAt: hoursAgo(24 * 6 - 1),
+  });
+  const hibpJob = await kit.job({
+    caseId,
+    capabilityId: "breach.hibp.lookup",
+    input: { email: "nora.halden@halden-field.example" },
     entityId: nora,
-    label: "HIBP count for nora.halden@halden-field.example",
-    text: "Breach count: 2. Names only: a marketing list (2023) and a forum dump (2024). No passwords stored in this note.",
+    status: "succeeded",
+    playbookRunId: breach,
+    playbookStep: 0,
     at: hoursAgo(24 * 6),
   });
+  await kit.job({
+    caseId,
+    capabilityId: "breach.hudsonrock.lookup",
+    input: { query: "nora.halden@halden-field.example" },
+    entityId: nora,
+    status: "succeeded",
+    playbookRunId: breach,
+    playbookStep: 1,
+    at: hoursAgo(24 * 6 - 1),
+  });
+  const hibp = kit.landedOne(hibpJob);
 
   await kit.identifier({
     entityId: nora,
@@ -601,35 +622,6 @@ export async function seedHalden(kit: SeedKit, organizationId: string) {
     at: hoursAgo(24),
   });
 
-  const breach = await kit.playbook({
-    caseId,
-    playbookId: "email-breach",
-    seed: { email: "nora.halden@halden-field.example" },
-    status: "finished",
-    at: hoursAgo(24 * 6),
-    finishedAt: hoursAgo(24 * 6 - 1),
-  });
-  const hibpJob = await kit.job({
-    caseId,
-    capabilityId: "breach.hibp.lookup",
-    input: { email: "nora.halden@halden-field.example" },
-    entityId: nora,
-    status: "succeeded",
-    playbookRunId: breach,
-    playbookStep: 0,
-    at: hoursAgo(24 * 6),
-    evidenceIds: [hibp],
-  });
-  await kit.job({
-    caseId,
-    capabilityId: "breach.hudsonrock.lookup",
-    input: { query: "nora.halden@halden-field.example" },
-    entityId: nora,
-    status: "succeeded",
-    playbookRunId: breach,
-    playbookStep: 1,
-    at: hoursAgo(24 * 6 - 1),
-  });
   await kit.proposal({
     caseId,
     jobId: hibpJob,
@@ -912,19 +904,20 @@ export async function seedPlover(kit: SeedKit, organizationId: string) {
     at: hoursAgo(24 * 5),
   });
 
-  const dns = await kit.evidence({
+  const dnsJob = await kit.job({
     caseId,
+    capabilityId: "network.dns.lookup",
+    input: { host: "plover.example" },
     entityId: shortHost,
-    label: "DNS plover.example",
-    text: "A 203.0.113.120",
+    status: "succeeded",
     at: hoursAgo(24 * 5),
   });
+  const dns = kit.landedOne(dnsJob);
   const hop = await kit.evidence({
     caseId,
     entityId: shortHost,
     label: "Hop from /r/18",
     sourceUrl: "https://plover.example/r/18",
-    text: "302 Location: https://landing-plover.example/offer. Page title on the target: Plover spring offer. Contact hello@plover.example.",
     at: hoursAgo(24 * 3),
     processed: false,
   });
@@ -1017,7 +1010,7 @@ export async function seedPlover(kit: SeedKit, organizationId: string) {
   const enrich = await kit.job({
     caseId,
     capabilityId: "network.url.enrich",
-    input: { url: "https://plover.example/r/18" },
+    input: { url: "https://plover.example/r/18", sourceEvidenceId: hop },
     status: "succeeded",
     playbookRunId: capture,
     playbookStep: 0,
@@ -1144,6 +1137,7 @@ export async function seedWestpier(kit: SeedKit, organizationId: string) {
   const tip = await kit.evidence({
     caseId,
     entityId: clerk,
+    form: "attestation",
     label: "Phone tip, 14:10",
     text: "Caller said the afternoon clerk at Westpier signed two parcels addressed to Ashmere Fulfillment, box written as “N. Wharf 14”. Caller would not leave a name. No recording.",
     at: hoursAgo(8),

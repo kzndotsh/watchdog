@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 
+import { readArtifactBytesEffect } from "#core/blob";
 import { runDomain } from "#core/infra";
 import {
   formatCapAvailabilityError,
@@ -25,6 +26,7 @@ import {
   evidenceSnapshotSchema,
   type EvidenceSnapshot,
 } from "@watchdog/domain/schemas/evidence";
+import { ENRICHED_MD_ARTIFACT } from "@watchdog/domain/schemas/jobs";
 import {
   asCaseId,
   trimmedOrNull,
@@ -59,17 +61,33 @@ export type RecordedRun = {
 export type CacheSource = Pick<
   RecordedRun,
   "output" | "report" | "callIds" | "finishedAt" | "resultSummary" | "pivots"
-> & { jobId: string };
+> & { jobId: string; evidenceIds: string[] };
 
 function inputOf(cap: ReturnType<typeof seedCap>, raw: JsonObject) {
   return cap.input.parse(raw);
+}
+
+/** The text the packer reads: an attestation's body, or a text file's stored bytes. */
+async function evidenceText(
+  row: { text: string | null; uri: string | null },
+  enriched: JobArtifact[] | undefined
+): Promise<string> {
+  const enrichedMd = enriched?.find((art) => art.name === ENRICHED_MD_ARTIFACT);
+  if (enrichedMd !== undefined) {
+    const bytes = await runDomain(readArtifactBytesEffect(enrichedMd.uri));
+    return new TextDecoder().decode(bytes);
+  }
+  if (row.text !== null || row.uri === null) return row.text ?? "";
+  const bytes = await runDomain(readArtifactBytesEffect(row.uri));
+  return new TextDecoder().decode(bytes);
 }
 
 async function evidenceSnapshotFor(
   exec: DbExec,
   caseId: string,
   input: JsonObject,
-  packedAt: Date
+  packedAt: Date,
+  enriched: ReadonlyMap<string, JobArtifact[]>
 ): Promise<EvidenceSnapshot> {
   const evidenceId = input.evidenceId;
   if (typeof evidenceId !== "string") {
@@ -87,7 +105,7 @@ async function evidenceSnapshotFor(
     ...(row.entityId === null ? {} : { entityId: row.entityId }),
     kind: row.kind,
     ...(row.label === null ? {} : { label: row.label }),
-    text: row.text ?? "",
+    text: await evidenceText(row, enriched.get(row.id)),
     ...(row.mime === null ? {} : { mime: row.mime }),
     sha256: row.sha256,
     uri: row.uri,
@@ -158,12 +176,20 @@ export async function recordRun(
     input: JsonObject;
     at: Date;
     suppressedCount: number;
+    /** URL enrich output by the Evidence it read: a URL dump packs from `enriched.md`. */
+    enriched: ReadonlyMap<string, JobArtifact[]>;
   }
 ): Promise<RecordedRun> {
   const cap = seedCap(job.capabilityId);
   const startedAt = new Date(job.at.getTime() + CLAIM_DELAY_MS);
   const snapshot = cap.jobPolicy?.needsEvidenceSnapshot
-    ? await evidenceSnapshotFor(exec, job.caseId, job.input, startedAt)
+    ? await evidenceSnapshotFor(
+        exec,
+        job.caseId,
+        job.input,
+        startedAt,
+        job.enriched
+      )
     : undefined;
   const run = await runSeedCap({
     capabilityId: job.capabilityId,
