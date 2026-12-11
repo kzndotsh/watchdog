@@ -413,7 +413,7 @@ describe("check-boundaries gate", () => {
         'packages/server/worker/src/main.ts:1: "#db": code under packages/server/worker/ may not import #db'
       );
       expect(res.output).toContain(
-        'packages/server/db/src/index.ts:1: "#core": code under packages/server/db/ may not import #core'
+        'packages/server/db/src/index.ts:1: "#core": code under packages/server/db/src/ may not import #core'
       );
     });
 
