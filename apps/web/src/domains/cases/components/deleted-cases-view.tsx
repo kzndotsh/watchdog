@@ -137,45 +137,43 @@ export function DeletedCasesView({
       countOn="deleted-cases"
       toolbar={<ListToolbar list={list} display={display} />}
     >
-      <div className="flex max-w-3xl flex-col">
-        <ListBody
-          list={list}
-          skeleton={<QueueSkeleton />}
-          blankSlateAction={
-            <p className="text-muted-foreground max-w-md text-sm">
+      <ListBody
+        list={list}
+        skeleton={<QueueSkeleton />}
+        blankSlateAction={
+          <p className="text-muted-foreground max-w-md text-sm">
+            {windowDays === undefined
+              ? "A Case you delete waits here until it is purged."
+              : `A Case you delete waits here for ${daysLabel(windowDays)} before it is purged.`}
+          </p>
+        }
+      >
+        {(rows) => (
+          <div className="space-y-3">
+            <p className="text-muted-foreground text-xs">
               {windowDays === undefined
-                ? "A Case you delete waits here until it is purged."
-                : `A Case you delete waits here for ${daysLabel(windowDays)} before it is purged.`}
+                ? "A deleted Case can be restored until it is purged."
+                : `A deleted Case can be restored for ${daysLabel(windowDays)}. After that it is purged: its entities, evidence and files are erased and only a short deletion record stays.`}
             </p>
-          }
-        >
-          {(rows) => (
-            <div className="space-y-3">
-              <p className="text-muted-foreground text-xs">
-                {windowDays === undefined
-                  ? "A deleted Case can be restored until it is purged."
-                  : `A deleted Case can be restored for ${daysLabel(windowDays)}. After that it is purged: its entities, evidence and files are erased and only a short deletion record stays.`}
-              </p>
-              <ul className="divide-y">
-                {rows.map((deleted) => (
-                  <DeletedCaseRow
-                    key={deleted.id}
-                    deleted={deleted}
-                    isCompact={display.density === "compact"}
-                    isRestoring={
-                      restore.isPending && restore.variables?.id === deleted.id
-                    }
-                    onRestore={(row) => {
-                      restore.mutate(row);
-                    }}
-                    onPurge={setPurgeTarget}
-                  />
-                ))}
-              </ul>
-            </div>
-          )}
-        </ListBody>
-      </div>
+            <ul className="divide-y">
+              {rows.map((deleted) => (
+                <DeletedCaseRow
+                  key={deleted.id}
+                  deleted={deleted}
+                  isCompact={display.density === "compact"}
+                  isRestoring={
+                    restore.isPending && restore.variables?.id === deleted.id
+                  }
+                  onRestore={(row) => {
+                    restore.mutate(row);
+                  }}
+                  onPurge={setPurgeTarget}
+                />
+              ))}
+            </ul>
+          </div>
+        )}
+      </ListBody>
       {purgeTarget === null ? null : (
         <Suspense fallback={null}>
           <LoadedPurgeDialog

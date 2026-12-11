@@ -17,7 +17,11 @@ export function Library(props: LibraryProps) {
   const handleRetry = data.retry;
   return (
     <Page className="min-h-0 gap-0 overflow-hidden">
-      <PageHeader count={data.entries.length} countOn="library" />
+      <PageHeader
+        // A failed registry read leaves a partial catalog: no total until both reads land.
+        count={data.loadError === null ? data.entries.length : undefined}
+        countOn="library"
+      />
       <LibraryBrowser
         {...props}
         entries={data.entries}
