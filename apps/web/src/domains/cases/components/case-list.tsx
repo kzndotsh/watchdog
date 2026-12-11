@@ -40,6 +40,7 @@ import {
   CASE_CREATE_SHELL_CLASS,
 } from "@/shared/ui/shells/case-card-shell";
 import { CardGridSkeleton } from "@/shared/ui/skeletons";
+import { PAGE_LIMIT_MAX } from "@watchdog/domain/schemas/shared";
 
 type CaseCardProps = {
   caseRow: CaseRecord;
@@ -316,7 +317,13 @@ export function CaseList() {
 
   return (
     <Page density="split">
-      <PageHeader count={cases.length} countOn="cases" />
+      <PageHeader
+        // The page holds the first PAGE_LIMIT_MAX Cases by name; a full page may have more.
+        count={
+          cases.length < PAGE_LIMIT_MAX ? cases.length : <>{PAGE_LIMIT_MAX}+</>
+        }
+        countOn="cases"
+      />
 
       <PageToolbar
         center={
