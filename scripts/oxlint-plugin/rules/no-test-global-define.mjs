@@ -77,6 +77,7 @@ export const noTestGlobalDefine = {
           callee.type !== "MemberExpression" ||
           !isRecord(callee.object) ||
           callee.object.name !== "Object" ||
+          isDeclared(context, "Object", callee.object) ||
           propertyName(callee) !== "defineProperty" ||
           !Array.isArray(node.arguments)
         ) {
