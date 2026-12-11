@@ -17,7 +17,7 @@ export function Library(props: LibraryProps) {
   const handleRetry = data.retry;
   return (
     <Page className="min-h-0 gap-0 overflow-hidden">
-      <PageHeader />
+      <PageHeader count={data.entries.length} countOn="library" />
       <LibraryBrowser
         {...props}
         entries={data.entries}

@@ -16,10 +16,10 @@ import type { DeletedCaseRecord } from "@/domains/cases/types";
 import { cn } from "@/lib/utils";
 import { useList } from "@/shared/hooks/list/use-list";
 import { useListDisplay } from "@/shared/hooks/list/use-list-display";
-import { Page } from "@/shared/layout/page";
-import { PageHeader } from "@/shared/layout/page-header";
+import { ListScreen } from "@/shared/layout/list-screen";
 import { WithTooltip } from "@/shared/ui/display/with-tooltip";
-import { ListBody, ListCount, ListToolbar } from "@/shared/ui/list";
+import { ListBody } from "@/shared/ui/list/list-body";
+import { ListToolbar } from "@/shared/ui/list/list-toolbar";
 import { Button } from "@/shared/ui/primitives/button";
 import { QueueSkeleton } from "@/shared/ui/skeletons";
 import { LocalDateTime } from "@/shared/ui/time/local-date-time";
@@ -131,20 +131,13 @@ export function DeletedCasesView({
   const windowDays = policy?.restoreWindowDays;
 
   return (
-    <Page>
-      <PageHeader
-        count={
-          <ListCount
-            count={list.count}
-            noun={list.def.noun}
-            variant="compact"
-            isLive={false}
-          />
-        }
-        countOn="deleted-cases"
-      />
-      <div className="flex max-w-3xl flex-col gap-3">
-        <ListToolbar list={list} display={display} />
+    <ListScreen
+      count={list.count}
+      noun={list.def.noun}
+      countOn="deleted-cases"
+      toolbar={<ListToolbar list={list} display={display} />}
+    >
+      <div className="flex max-w-3xl flex-col">
         <ListBody
           list={list}
           skeleton={<QueueSkeleton />}
@@ -194,6 +187,6 @@ export function DeletedCasesView({
           />
         </Suspense>
       )}
-    </Page>
+    </ListScreen>
   );
 }

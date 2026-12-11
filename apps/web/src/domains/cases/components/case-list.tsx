@@ -129,18 +129,18 @@ function NewCaseCard({ onClick }: { onClick: () => void }) {
   );
 }
 
-type CaseListHeaderActionsProps = {
+type CaseListToolbarActionsProps = {
   activeId: string;
   /** Owner or admin: may open Deleted Cases. */
   canManage: boolean;
   onCreate: () => void;
 };
 
-function CaseListHeaderActions({
+function CaseListToolbarActions({
   activeId,
   canManage,
   onCreate,
-}: CaseListHeaderActionsProps) {
+}: CaseListToolbarActionsProps) {
   return (
     <div className="flex items-center gap-2">
       {canManage ? (
@@ -315,18 +315,8 @@ export function CaseList() {
   usePaletteCommands(paletteActions);
 
   return (
-    <Page className="min-h-0 overflow-hidden">
-      <PageHeader
-        actions={
-          <CaseListHeaderActions
-            activeId={activeId}
-            canManage={canManage}
-            onCreate={openCreate}
-          />
-        }
-      />
-
-      <FieldError>{submitError}</FieldError>
+    <Page density="split">
+      <PageHeader count={cases.length} countOn="cases" />
 
       <PageToolbar
         center={
@@ -337,7 +327,16 @@ export function CaseList() {
             aria-label="Search cases"
           />
         }
+        trailing={
+          <CaseListToolbarActions
+            activeId={activeId}
+            canManage={canManage}
+            onCreate={openCreate}
+          />
+        }
       />
+
+      <FieldError>{submitError}</FieldError>
 
       <CaseListGrid
         isPending={pending}
