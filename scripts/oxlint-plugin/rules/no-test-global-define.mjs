@@ -1,7 +1,8 @@
 import { isRecord } from "../lib/ast.mjs";
+import { propertyName } from "../lib/effect-calls.mjs";
 
 /**
- * @typedef {{ report: (diagnostic: { node: unknown, message: string }) => void }} RuleContext
+ * @typedef {import("../lib/scope.mjs").ScopeContext & { report: (diagnostic: { node: unknown, message: string }) => void }} RuleContext
  */
 
 const GLOBALS = new Set([
@@ -14,23 +15,40 @@ const GLOBALS = new Set([
 ]);
 
 /**
+ * True when `name` at `node` is declared in this file. Environment globals sit in the
+ * global scope with no definitions, so a variable without defs is still the global.
+ * @param {RuleContext} context
+ * @param {string} name
+ * @param {unknown} node
+ */
+const isDeclared = (context, name, node) => {
+  let scope = context.sourceCode?.getScope?.(node) ?? null;
+  while (scope) {
+    const variable = scope.set.get(name);
+    if (variable) return variable.defs.length > 0;
+    scope = scope.upper;
+  }
+  return false;
+};
+
+/**
  * The global a `defineProperty` target names: `navigator`, `globalThis.navigator`,
- * `window.history`. A file-local binding of the same name (an iframe's `window`) is not one.
+ * `window["history"]`. A name bound in scope (an iframe's `window`, a parameter) is not one.
+ * @param {RuleContext} context
  * @param {unknown} target
- * @param {Set<string>} locals
  * @returns {string | null}
  */
-const globalTarget = (target, locals) => {
+const globalTarget = (context, target) => {
   if (!isRecord(target)) return null;
   if (target.type === "Identifier" && typeof target.name === "string") {
-    return GLOBALS.has(target.name) && !locals.has(target.name)
+    return GLOBALS.has(target.name) && !isDeclared(context, target.name, target)
       ? target.name
       : null;
   }
   if (target.type === "MemberExpression") {
-    const root = globalTarget(target.object, locals);
-    const prop = isRecord(target.property) ? target.property.name : null;
-    return root === null || typeof prop !== "string" ? null : `${root}.${prop}`;
+    const root = globalTarget(context, target.object);
+    const prop = propertyName(target);
+    return root === null || prop === null ? null : `${root}.${prop}`;
   }
   return null;
 };
@@ -50,34 +68,25 @@ export const noTestGlobalDefine = {
   },
   /** @param {RuleContext} context */
   create(context) {
-    /** @type {Set<string>} */
-    const locals = new Set();
     return {
       /** @param {Record<string, unknown>} node */
-      VariableDeclarator(node) {
-        if (isRecord(node.id) && typeof node.id.name === "string") {
-          locals.add(node.id.name);
-        }
-      },
-      /** @param {Record<string, unknown>} node */
-      "CallExpression:exit"(node) {
+      CallExpression(node) {
         const { callee } = node;
         if (
           !isRecord(callee) ||
           callee.type !== "MemberExpression" ||
           !isRecord(callee.object) ||
           callee.object.name !== "Object" ||
-          !isRecord(callee.property) ||
-          callee.property.name !== "defineProperty" ||
+          propertyName(callee) !== "defineProperty" ||
           !Array.isArray(node.arguments)
         ) {
           return;
         }
-        const name = globalTarget(node.arguments[0], locals);
+        const name = globalTarget(context, node.arguments[0]);
         if (name === null) return;
         context.report({
           node,
-          message: `Object.defineProperty(${name}, ...) outlives the test: the shared worker's next file inherits it. Use vi.stubGlobal (restored after each test by unstubGlobals), e.g. vi.stubGlobal("navigator", { clipboard: { writeText } }).`,
+          message: `Object.defineProperty(${name}, ...) outlives the test: the shared worker's next file inherits it. Use vi.stubGlobal (restored after each test by unstubGlobals), e.g. vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } }).`,
         });
       },
     };

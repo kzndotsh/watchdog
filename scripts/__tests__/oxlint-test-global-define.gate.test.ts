@@ -27,6 +27,22 @@ const FAIL: Record<string, string> = {
     'Object.defineProperty(window.history, "state", { value: 1 });',
     "export {};"
   ),
+  "bracket.test.ts": lines(
+    'Object.defineProperty(globalThis["navigator"], "clipboard", { value: {} });',
+    "export {};"
+  ),
+  "bracket-callee.test.ts": lines(
+    'Object["defineProperty"](navigator, "clipboard", { value: {} });',
+    "export {};"
+  ),
+  "shadowed-elsewhere.test.ts": lines(
+    "function fakeTab() {",
+    "  const window = {};",
+    "  return window;",
+    "}",
+    'Object.defineProperty(window, "opener", { value: null });',
+    "export { fakeTab };"
+  ),
   "global-this.test.ts": lines(
     'Object.defineProperty(globalThis.navigator, "onLine", { value: false });',
     "export {};"
@@ -38,6 +54,16 @@ const OK: Record<string, string> = {
     'const frame = document.createElement("iframe");',
     "const window = frame.contentWindow;",
     'Object.defineProperty(window, "opener", { value: null });',
+    "export {};"
+  ),
+  "parameter.test.ts": lines(
+    "export function patch(navigator: object) {",
+    '  Object.defineProperty(navigator, "x", { value: 1 });',
+    "}"
+  ),
+  "destructured.test.ts": lines(
+    "const { document } = { document: {} };",
+    'Object.defineProperty(document, "x", { value: 1 });',
     "export {};"
   ),
   "plain-object.test.ts": lines(
