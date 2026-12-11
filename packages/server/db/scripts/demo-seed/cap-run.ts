@@ -89,7 +89,7 @@ function scriptedFetch(world: World, clock: RunClock, clockNow: () => number) {
         url: at,
         hop: index,
         method,
-        headers: [],
+        headers: [...new Headers(init.headers)],
         hasBody: init.body !== undefined && init.body !== null,
       });
       observer?.hop(at);
@@ -179,7 +179,6 @@ export async function runSeedCap(run: SeedRunInput): Promise<SeedRunOutput> {
         status: scripted.rcode ?? 0,
         body: encoder.encode(JSON.stringify(scripted.answers)),
       });
-      clock.ms = started + 1;
       return scripted.answers;
     });
   const egress = Egress.of({ ...recording, resolve });

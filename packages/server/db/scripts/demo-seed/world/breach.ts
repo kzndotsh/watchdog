@@ -40,7 +40,7 @@ export function hudsonrockRoute(
   if (
     method !== "POST" ||
     url.hostname !== "api.hudsonrock.com" ||
-    !url.pathname.startsWith("/json/v3/")
+    url.pathname !== "/json/v3/search-by-login/emails"
   ) {
     return undefined;
   }

@@ -62,6 +62,7 @@ import type {
 
 import { seedCap } from "./cap-run";
 import {
+  CLAIM_DELAY_MS,
   missingCredentialMessage,
   recordCacheHit,
   recordRun,
@@ -134,9 +135,15 @@ export class SeedKit {
   private readonly entityCase = new Map<string, string>();
   /** Runs a later Job may reuse inside the Cap's cache TTL, by Case, Cap and input. */
   private readonly runs = new Map<string, CacheSource>();
-  /** The Evidence each Job landed, for the seed to cite. */
   /** The artifacts of the URL enrich that read an Evidence URL: Process packs `enriched.md` from them. */
   private readonly enriched = new Map<string, JobArtifact[]>();
+  /** Playbook runs waiting for `finishPlaybook`, with the status they settle to. */
+  private readonly settling = new Map<string, PlaybookRunStatus>();
+  /** The latest Job finish of each playbook run. */
+  private readonly playbookEnd = new Map<string, Date>();
+  /** Every Case this kit created, so a failed run can drop their stored objects. */
+  readonly createdCases: string[] = [];
+  /** The Evidence each Job landed, for the seed to cite. */
   private readonly landedBy = new Map<string, string[]>();
 
   constructor(exec: DbExec, actorId: string, tally: SeedTally) {
@@ -180,6 +187,7 @@ export class SeedKit {
           : {}),
       })
       .where(eq(cases.id, created.id));
+    this.createdCases.push(created.id);
     this.tally.cases += 1;
     return created.id;
   }
@@ -608,6 +616,7 @@ export class SeedKit {
     seed: JsonObject;
     status: PlaybookRunStatus;
     at: Date;
+    /** Omit for a settled run: `finishPlaybook` ends it when its last Job did. */
     finishedAt?: Date;
   }): Promise<string> {
     const created = must(
@@ -621,7 +630,9 @@ export class SeedKit {
         actorLabel: null,
       })
     );
-    if (input.status !== "running") {
+    if (input.status !== "running" && input.finishedAt === undefined) {
+      this.settling.set(created.id, input.status);
+    } else if (input.status !== "running") {
       const finished = await playbookRunsRepo.setStatus(
         this.exec,
         created.id,
@@ -637,6 +648,25 @@ export class SeedKit {
       .set({ createdAt: input.at })
       .where(eq(playbookRuns.id, created.id));
     return created.id;
+  }
+
+  /** Settle a playbook run at the finish of its last Job. */
+  async finishPlaybook(runId: string): Promise<void> {
+    const status = this.settling.get(runId);
+    const end = this.playbookEnd.get(runId);
+    if (status === undefined || end === undefined) {
+      throw new Error(`demo seed: playbook ${runId} has no Job to settle on`);
+    }
+    const finished = await playbookRunsRepo.setStatus(
+      this.exec,
+      runId,
+      status,
+      end
+    );
+    if (finished === null) {
+      throw new Error(`demo seed: playbook status ${runId}`);
+    }
+    this.settling.delete(runId);
   }
 
   async job(input: {
@@ -794,6 +824,12 @@ export class SeedKit {
         .where(eq(activity.id, entry.id));
       this.tally.activity += 1;
     }
+    if (input.playbookRunId !== undefined && finishedAt !== undefined) {
+      const seen = this.playbookEnd.get(input.playbookRunId);
+      if (seen === undefined || seen < finishedAt) {
+        this.playbookEnd.set(input.playbookRunId, finishedAt);
+      }
+    }
     this.tally.jobs += 1;
     return created.id;
   }
@@ -853,7 +889,6 @@ export class SeedKit {
         .set({
           createdAt: input.run.finishedAt,
           capturedAt: input.run.finishedAt,
-          processedAt: input.run.finishedAt,
         })
         .where(eq(evidence.id, created.id));
       // oxlint-disable-next-line eslint/no-await-in-loop -- see above
@@ -885,9 +920,11 @@ export class SeedKit {
   ): CacheSource {
     const source = this.runs.get(cacheKey(input, jobInput));
     const ttl = seedCap(input.capabilityId).jobPolicy?.cacheTtlMs ?? 0;
+    const claimAt = input.at.getTime() + CLAIM_DELAY_MS;
     if (
       source === undefined ||
-      input.at.getTime() - source.finishedAt.getTime() > ttl
+      source.finishedAt.getTime() > claimAt ||
+      claimAt >= source.finishedAt.getTime() + ttl
     ) {
       throw new Error(
         `demo seed: no ${input.capabilityId} run inside its ${ttl}ms cache window for ${JSON.stringify(jobInput)}`

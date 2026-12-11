@@ -75,7 +75,7 @@ export async function seedBrine(kit: SeedKit, organizationId: string) {
     label: "Checkout page source",
     sourceUrl: "https://brinecopper-pay.example/pay",
     text: "Footer: Brine & Copper Payments. Wallet in the script: bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq. Form action https://secure-brinecopper.example/charge.",
-    at: hoursAgo(24 * 8),
+    at: hoursAgo(24 * 9),
   });
   const whois = await kit.evidence({
     caseId,
@@ -269,7 +269,6 @@ export async function seedBrine(kit: SeedKit, organizationId: string) {
     seed: { url: "https://brinecopper-pay.example/pay" },
     status: "finished",
     at: hoursAgo(24 * 5),
-    finishedAt: hoursAgo(24 * 5 - 2),
   });
   await kit.job({
     caseId,
@@ -291,6 +290,7 @@ export async function seedBrine(kit: SeedKit, organizationId: string) {
     playbookStep: 1,
     at: hoursAgo(24 * 5 - 1),
   });
+  await kit.finishPlaybook(reputation);
   await kit.job({
     caseId,
     capabilityId: "threat.virustotal.lookup",
@@ -413,8 +413,7 @@ export async function seedHalden(kit: SeedKit, organizationId: string) {
     playbookId: "email-breach",
     seed: { email: "nora.halden@halden-field.example" },
     status: "finished",
-    at: hoursAgo(24 * 6),
-    finishedAt: hoursAgo(24 * 6 - 1),
+    at: hoursAgo(24 * 6 + 4),
   });
   const hibpJob = await kit.job({
     caseId,
@@ -424,7 +423,7 @@ export async function seedHalden(kit: SeedKit, organizationId: string) {
     status: "succeeded",
     playbookRunId: breach,
     playbookStep: 0,
-    at: hoursAgo(24 * 6),
+    at: hoursAgo(24 * 6 + 3),
   });
   await kit.job({
     caseId,
@@ -434,8 +433,9 @@ export async function seedHalden(kit: SeedKit, organizationId: string) {
     status: "succeeded",
     playbookRunId: breach,
     playbookStep: 1,
-    at: hoursAgo(24 * 6 - 1),
+    at: hoursAgo(24 * 6 + 2),
   });
+  await kit.finishPlaybook(breach);
   const hibp = kit.landedOne(hibpJob);
 
   await kit.identifier({
@@ -705,7 +705,7 @@ export async function seedKeel(kit: SeedKit, organizationId: string) {
     label: "Contact page",
     sourceUrl: "https://keel-rowan.example/contact",
     text: "Accounts payable: Anika Shah, ap@keel-rowan.example, +1-555-0166.",
-    at: hoursAgo(24 * 34),
+    at: hoursAgo(24 * 40),
   });
 
   await kit.identifier({
@@ -910,7 +910,7 @@ export async function seedPlover(kit: SeedKit, organizationId: string) {
     input: { host: "plover.example" },
     entityId: shortHost,
     status: "succeeded",
-    at: hoursAgo(24 * 5),
+    at: hoursAgo(24 * 5 + 2),
   });
   const dns = kit.landedOne(dnsJob);
   const hop = await kit.evidence({
@@ -1005,7 +1005,6 @@ export async function seedPlover(kit: SeedKit, organizationId: string) {
     seed: { url: "https://plover.example/r/18" },
     status: "finished",
     at: hoursAgo(24 * 3),
-    finishedAt: hoursAgo(24 * 3 - 2),
   });
   const enrich = await kit.job({
     caseId,
@@ -1028,6 +1027,7 @@ export async function seedPlover(kit: SeedKit, organizationId: string) {
     evidenceIds: [hop],
     suppressedCount: 1,
   });
+  await kit.finishPlaybook(capture);
 
   await kit.proposal({
     caseId,

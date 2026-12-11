@@ -145,8 +145,7 @@ export async function seedAshmere(
     playbookId: "host-footprint",
     seed: { host: "ashmerefulfillment.example" },
     status: "finished",
-    at: hoursAgo(24 * 15 + 4),
-    finishedAt: hoursAgo(24 * 15),
+    at: hoursAgo(24 * 17 + 4 + 4),
   });
   // Run by hand a few minutes before the playbook reached the same Cap: the playbook's step is
   // then a cache hit on this run.
@@ -156,7 +155,7 @@ export async function seedAshmere(
     input: { host: "ashmerefulfillment.example" },
     entityId: apexDomain,
     status: "succeeded",
-    at: hoursAgo(24 * 15 + 2.3),
+    at: hoursAgo(24 * 17 + 4 + 2.3),
   });
   await kit.job({
     caseId,
@@ -164,7 +163,7 @@ export async function seedAshmere(
     input: { host: "ashmerefulfillment.example" },
     entityId: apexDomain,
     status: "succeeded",
-    at: hoursAgo(24 * 15 + 0.3),
+    at: hoursAgo(24 * 17 + 4 + 0.3),
   });
   const dnsJob = await kit.job({
     caseId,
@@ -172,7 +171,7 @@ export async function seedAshmere(
     input: { host: "ashmerefulfillment.example" },
     entityId: apexDomain,
     status: "succeeded",
-    at: hoursAgo(24 * 15 + 4),
+    at: hoursAgo(24 * 17 + 4 + 4),
     playbookRunId: footprint,
     playbookStep: 0,
   });
@@ -182,7 +181,7 @@ export async function seedAshmere(
     input: { host: "ashmerefulfillment.example" },
     entityId: apexDomain,
     status: "succeeded",
-    at: hoursAgo(24 * 15 + 3),
+    at: hoursAgo(24 * 17 + 4 + 3),
     playbookRunId: footprint,
     playbookStep: 1,
   });
@@ -192,7 +191,7 @@ export async function seedAshmere(
     input: { host: "ashmerefulfillment.example" },
     entityId: apexDomain,
     status: "succeeded",
-    at: hoursAgo(24 * 15 + 2),
+    at: hoursAgo(24 * 17 + 4 + 2),
     playbookRunId: footprint,
     playbookStep: 2,
     fromCache: true,
@@ -203,7 +202,7 @@ export async function seedAshmere(
     input: { host: "ashmerefulfillment.example" },
     entityId: apexDomain,
     status: "succeeded",
-    at: hoursAgo(24 * 15 + 1),
+    at: hoursAgo(24 * 17 + 4 + 1),
     playbookRunId: footprint,
     playbookStep: 3,
   });
@@ -213,19 +212,20 @@ export async function seedAshmere(
     input: { host: "ashmerefulfillment.example" },
     entityId: apexDomain,
     status: "succeeded",
-    at: hoursAgo(24 * 15),
+    at: hoursAgo(24 * 17 + 4),
     playbookRunId: footprint,
     playbookStep: 4,
     fromCache: true,
   });
 
+  await kit.finishPlaybook(footprint);
   const shipDnsJob = await kit.job({
     caseId,
     capabilityId: "network.dns.lookup",
     input: { host: "ship-ashmere.example" },
     entityId: ship,
     status: "succeeded",
-    at: hoursAgo(24 * 15 - 1),
+    at: hoursAgo(24 * 17 + 4 - 1),
   });
   const dns = kit.landedOne(dnsJob);
   const whois = kit.landedOne(whoisJob);
@@ -246,7 +246,7 @@ export async function seedAshmere(
     label: "GitHub commit on tracking template",
     sourceUrl: "https://git.example/marekellison/ship-ashmere-track",
     text: "Commit 4c1e9a on 2026-09-01 by marekellison: “tracking page, box lookup”. Author email marek.ellison@ship-ashmere.example. Profile links a recovery address billing@ashmerefulfillment.example.",
-    at: hoursAgo(24 * 6),
+    at: hoursAgo(24 * 7),
   });
   const page = await kit.evidence({
     caseId,
@@ -272,7 +272,7 @@ export async function seedAshmere(
     entityId: desk,
     label: "Headers from box-14 notice",
     text: "From: notices@ashmerefulfillment.example\nReply-To: lena.voss@ashmerefulfillment.example\nReceived: from desk.ashmerefulfillment.example (198.51.100.18)",
-    at: hoursAgo(24 * 5),
+    at: hoursAgo(24 * 14),
   });
 
   await kit.identifier({
