@@ -178,7 +178,7 @@ Job `container` (`docker`): builds the `web` and `worker` targets of the root `D
 
 **Hash masking.** Chunks name each other (imports, preload lists), and the 8-character hash in a chunk's file name changes whenever its content does. The hashes are random, so they do not compress: an unrelated route change used to move the shell's gzip size by a few bytes through the chunks that import it, enough to fail a shell with no headroom (#521). The gate masks every `-<hash>.js` and `-<hash>.css` reference with a constant of the same length before gzipping (`withoutHashes`); the import graph is still followed through the real names. Code growth counts in full, and `check-bundle-budget.gate.test.ts` pins both halves (equal measurement under different hashes, real growth still measured). Masking lowered every number by a few KB, so the baseline was re-measured with it.
 
-The baseline is measured on `main` with the React Compiler on (the default; `REACT_COMPILER=off` changes sizes). Two builds of the same commit are byte-identical, so the numbers do not move between runs; across machines the gzip output can differ slightly with the zlib build, which the 5% margin absorbs.
+The baseline is measured on `main` with the React Compiler on. Two builds of the same commit are byte-identical, so the numbers do not move between runs; across machines the gzip output can differ slightly with the zlib build, which the 5% margin absorbs.
 
 Baseline when the gate landed (gzip KB; routes are own chunks beyond the shell):
 

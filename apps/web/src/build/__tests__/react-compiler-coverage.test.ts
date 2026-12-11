@@ -37,6 +37,14 @@ const MUST_COMPILE = [
   { file: "shared/ui/list/parts/display-popover-body.tsx", component: "DisplayPopoverBody" },
   { file: "shared/ui/list/list-footer.tsx", component: "ListFooter" },
   { file: "shared/ui/list/list-count.tsx", component: "ListCount" },
+  // No manual memos: these keep identities stable only because they compile (#783).
+  { file: "shared/hooks/list/use-list-table.ts", component: "useListTable" },
+  { file: "shared/hooks/list/use-list-display.ts", component: "useListDisplay" },
+  { file: "shared/ui/graph/graph-canvas.tsx", component: "GraphCanvas" },
+  {
+    file: "domains/entities/components/case-graph/case-graph-canvas.tsx",
+    component: "CaseGraphCanvas",
+  },
 ] as const;
 
 type Outcome =
@@ -81,7 +89,7 @@ async function loadCompilerPlugin(): Promise<{
   pluginPath: string;
   options: object;
 }> {
-  const { preset } = reactCompilerBabelPreset("infer");
+  const { preset } = reactCompilerBabelPreset();
   if (Array.isArray(preset) && typeof preset[0] === "string") {
     const presetModule: unknown = await import(pathToFileURL(preset[0]).href);
     const build =

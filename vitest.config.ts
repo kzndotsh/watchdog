@@ -281,7 +281,7 @@ export default defineConfig({
         plugins: [
           react(),
           babel({
-            presets: [reactCompilerBabelPreset("infer")],
+            presets: [reactCompilerBabelPreset()],
           }),
         ],
         resolve: {
