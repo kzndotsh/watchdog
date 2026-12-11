@@ -2,7 +2,7 @@
 
 > Scope: `packages/caps`: Caps, Playbooks and the Cap SDK (`src/`, SDK in `src/sdk/`), the provider tools (`tools/`) and the model calls (`ai/`). Inherits the root [AGENTS.md](../../AGENTS.md).
 
-A Cap never writes the Graph: `run` collects, `interpret` returns Proposal ops, and Triage Accept applies them. A new Cap starts with `/create-cap`; naming, layers and the D1–D5 ship decisions are in [`caps-lexicon`](../../docs/reference/platform/caps-lexicon.md).
+A Cap never writes the Graph: `run` collects, `interpret` returns Proposal ops, and Triage Accept applies them. A new Cap's naming, layers and the D1–D5 ship decisions are in [`caps-lexicon`](../../docs/reference/platform/caps-lexicon.md).
 
 ## Rules
 
