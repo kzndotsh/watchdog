@@ -747,46 +747,55 @@ export async function seedAshmere(
     at: hoursAgo(24 * 15 + 4),
     finishedAt: hoursAgo(24 * 15),
   });
+  // Run by hand a few minutes before the playbook reached the same Cap: the playbook's step is
+  // then a cache hit on this run.
+  await kit.job({
+    caseId,
+    capabilityId: "network.domain.mail_config",
+    input: { host: "ashmerefulfillment.example" },
+    entityId: apexDomain,
+    status: "succeeded",
+    at: hoursAgo(24 * 15 + 2.3),
+  });
+  await kit.job({
+    caseId,
+    capabilityId: "network.certspotter.lookup",
+    input: { host: "ashmerefulfillment.example" },
+    entityId: apexDomain,
+    status: "succeeded",
+    at: hoursAgo(24 * 15 + 0.3),
+  });
   const dnsJob = await kit.job({
     caseId,
     capabilityId: "network.dns.lookup",
     input: { host: "ashmerefulfillment.example" },
+    entityId: apexDomain,
     status: "succeeded",
     at: hoursAgo(24 * 15 + 4),
-    finishedAt: hoursAgo(24 * 15 + 3),
     playbookRunId: footprint,
     playbookStep: 0,
-    resultSummary: "A 203.0.113.44, MX desk.ashmerefulfillment.example.",
-    logs: ["resolving ashmerefulfillment.example", "4 answers"],
     evidenceIds: [dns],
-    pivots: {
-      host: ["ashmerefulfillment.example", "desk.ashmerefulfillment.example"],
-      ip: ["203.0.113.44"],
-    },
   });
   const whoisJob = await kit.job({
     caseId,
     capabilityId: "network.whois.lookup",
     input: { host: "ashmerefulfillment.example" },
+    entityId: apexDomain,
     status: "succeeded",
     at: hoursAgo(24 * 15 + 3),
-    finishedAt: hoursAgo(24 * 15 + 2),
     playbookRunId: footprint,
     playbookStep: 1,
-    resultSummary: "Registrant Lena Voss, org Ashmere Fulfillment LLC, box 14.",
-    logs: ["whois ashmerefulfillment.example"],
     evidenceIds: [whois],
   });
   await kit.job({
     caseId,
     capabilityId: "network.domain.mail_config",
     input: { host: "ashmerefulfillment.example" },
+    entityId: apexDomain,
     status: "succeeded",
     at: hoursAgo(24 * 15 + 2),
-    finishedAt: hoursAgo(24 * 15 + 1),
     playbookRunId: footprint,
     playbookStep: 2,
-    resultSummary: "MX 10 desk.ashmerefulfillment.example. SPF is mx -all.",
     evidenceIds: [dns],
     fromCache: true,
   });
@@ -794,26 +803,21 @@ export async function seedAshmere(
     caseId,
     capabilityId: "network.ct.lookup",
     input: { host: "ashmerefulfillment.example" },
+    entityId: apexDomain,
     status: "succeeded",
     at: hoursAgo(24 * 15 + 1),
-    finishedAt: hoursAgo(24 * 15),
     playbookRunId: footprint,
     playbookStep: 3,
-    resultSummary:
-      "Certificates for ashmerefulfillment.example and desk.ashmerefulfillment.example. No other names.",
-    logs: ["ct ashmerefulfillment.example", "2 names"],
   });
   await kit.job({
     caseId,
     capabilityId: "network.certspotter.lookup",
     input: { host: "ashmerefulfillment.example" },
+    entityId: apexDomain,
     status: "succeeded",
     at: hoursAgo(24 * 15),
-    finishedAt: hoursAgo(24 * 15 - 1),
     playbookRunId: footprint,
     playbookStep: 4,
-    resultSummary:
-      "Same two names as the other certificate log. No extra hosts.",
     fromCache: true,
   });
 
@@ -823,30 +827,24 @@ export async function seedAshmere(
     input: { evidenceId: page },
     status: "succeeded",
     at: hoursAgo(26),
-    finishedAt: hoursAgo(25),
-    resultSummary:
-      "Harvested the lookup host and the footer org. Proposal is waiting in triage.",
     evidenceIds: [page],
   });
   await kit.job({
     caseId,
     capabilityId: "threat.virustotal.lookup",
-    input: { host: "ship-ashmere.example" },
+    input: { query: "ship-ashmere.example" },
+    entityId: ship,
     status: "failed",
     at: hoursAgo(22),
-    finishedAt: hoursAgo(22),
-    error: "No VirusTotal credential in the vault for this case.",
-    logs: ["credential lookup virustotal", "missing"],
+    missingCredential: true,
   });
   const urlscan = await kit.job({
     caseId,
     capabilityId: "network.urlscan.lookup",
     input: { host: "ship-ashmere.example" },
+    entityId: ship,
     status: "succeeded",
     at: hoursAgo(18),
-    finishedAt: hoursAgo(17),
-    resultSummary:
-      "One public scan. Same address as the apex. Proposal still pending.",
     evidenceIds: [shipDns],
   });
 
