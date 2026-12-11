@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import { Alert, AlertDescription, AlertTitle } from "#ui/components/alert";
 import { LazyEvidencePreviewDrawer } from "@/domains/triage/components/evidence-preview-drawer-lazy";
 import {
@@ -120,14 +118,10 @@ export function TriagePatchBody({
   const patch = proposalPatch(proposal);
   const invalidIdentifierOps = listInvalidIdentifierOps(patch);
   const hasInvalidIdentifierOps = invalidIdentifierOps.length > 0;
-  const citedEvidence = useMemo(
-    () =>
-      linkedIds.flatMap((id) => {
-        const row = evidenceById.get(id);
-        return row === undefined ? [] : [row];
-      }),
-    [linkedIds, evidenceById]
-  );
+  const citedEvidence = linkedIds.flatMap((id) => {
+    const row = evidenceById.get(id);
+    return row === undefined ? [] : [row];
+  });
 
   return (
     <>

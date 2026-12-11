@@ -1,5 +1,5 @@
 import { useQueries } from "@tanstack/react-query";
-import { useMemo, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import {
   ResizableHandle,
@@ -185,10 +185,7 @@ function DashboardActive({
   const dueTasks = tasksQuery.data?.items ?? EMPTY_TASKS;
   const counts = countsQuery.data;
 
-  const proposals = useMemo(
-    () => selectRecentProposals(pendingProposals),
-    [pendingProposals]
-  );
+  const proposals = selectRecentProposals(pendingProposals);
 
   const tiles = buildOverviewTiles(
     caseCount,

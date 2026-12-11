@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Navigate } from "@tanstack/react-router";
-import { useMemo, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { Alert, AlertDescription, AlertTitle } from "#ui/components/alert";
 import { FieldError } from "#ui/components/field";
@@ -92,22 +92,19 @@ function CollectWithCase({
     list.query.filters.entityId
   );
   // The `capability` filter's vocabulary is the Cap and playbook catalogs.
-  const capabilitySource = useMemo<ListTagSource>(
-    () => ({
-      kind: "tags",
-      options: [
-        ...caps.map((cap) => ({
-          value: cap.id,
-          label: capabilityLabel(cap.id),
-        })),
-        ...playbooks.map((playbook) => ({
-          value: playbook.id,
-          label: playbookLabel(playbook.id),
-        })),
-      ].sort((a, b) => a.label.localeCompare(b.label)),
-    }),
-    [caps, playbooks]
-  );
+  const capabilitySource: ListTagSource = {
+    kind: "tags",
+    options: [
+      ...caps.map((cap) => ({
+        value: cap.id,
+        label: capabilityLabel(cap.id),
+      })),
+      ...playbooks.map((playbook) => ({
+        value: playbook.id,
+        label: playbookLabel(playbook.id),
+      })),
+    ].sort((a, b) => a.label.localeCompare(b.label)),
+  };
   const handleDump = ws.setDumpModal;
   const handleRunModeChange = ws.setRunMode;
   const handleDumpOpenChange = ws.setDumpModal;

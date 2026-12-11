@@ -1,5 +1,4 @@
 import { createFileRoute, getRouteApi } from "@tanstack/react-router";
-import { useCallback } from "react";
 
 import { Library } from "@/domains/library/components/library";
 import {
@@ -14,15 +13,12 @@ const routeApi = getRouteApi("/_protected/library");
 function LibraryPage() {
   const search = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
-  const handleSearchChange = useCallback(
-    (patch: LibrarySearchPatch) => {
-      void navigate({
-        search: (prev) => ({ ...prev, ...patch }),
-        replace: true,
-      });
-    },
-    [navigate]
-  );
+  const handleSearchChange = (patch: LibrarySearchPatch) => {
+    void navigate({
+      search: (prev) => ({ ...prev, ...patch }),
+      replace: true,
+    });
+  };
   return <Library search={search} onSearchChange={handleSearchChange} />;
 }
 

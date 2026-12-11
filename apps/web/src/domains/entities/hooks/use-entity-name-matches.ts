@@ -1,5 +1,4 @@
 import { useQueries } from "@tanstack/react-query";
-import { useMemo } from "react";
 
 import { entityNameMatchesQuery } from "@/domains/entities/queries";
 import type { EntityOption } from "@/shared/ui/fields/entity-combobox";
@@ -34,10 +33,9 @@ export function useEntityNameMatches(
   retry: () => void;
 } {
   const namesKey = names.join("\n");
-  const batches = useMemo(
-    () => (isEnabled ? nameBatches(namesKey.split("\n").filter(Boolean)) : []),
-    [namesKey, isEnabled]
-  );
+  const batches = isEnabled
+    ? nameBatches(namesKey.split("\n").filter(Boolean))
+    : [];
   return useQueries({
     queries: batches.map((batch) => entityNameMatchesQuery(caseId, batch)),
     combine: (results) => ({

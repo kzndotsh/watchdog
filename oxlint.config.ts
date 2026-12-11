@@ -351,7 +351,8 @@ export default defineConfig({
     "react/button-has-type": "error",
     "react/display-name": "error",
     "react/jsx-handler-names": "error",
-    "react/jsx-no-constructed-context-values": "error",
+    // Off: the React Compiler memoizes a constructed context value, and web bans manual memos.
+    "react/jsx-no-constructed-context-values": "off",
     "react/jsx-no-useless-fragment": "error",
     "react/no-danger": "error",
     "react/no-object-type-as-default-prop": "error",

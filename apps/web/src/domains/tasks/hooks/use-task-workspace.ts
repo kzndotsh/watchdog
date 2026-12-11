@@ -4,7 +4,7 @@ import {
   useQueryClient,
   type QueryClient,
 } from "@tanstack/react-query";
-import { useCallback, useMemo, useState } from "react";
+import { useState } from "react";
 
 import { invalidateAfterTaskMutation } from "@/app/lib/query-invalidation";
 import { useTaskDeepLink } from "@/domains/tasks/hooks/use-task-deep-link";
@@ -154,10 +154,7 @@ export function useTaskWorkspace<K extends FilterKey<TaskListDef>>(
   );
   const board = boardQuery.data;
   const open = board?.items ?? EMPTY_ITEMS;
-  const tasks = useMemo(
-    () => boardItems(open, closed.done.rows, closed.dropped.rows),
-    [open, closed.done.rows, closed.dropped.rows]
-  );
+  const tasks = boardItems(open, closed.done.rows, closed.dropped.rows);
   const scopedEntityId = view.entityId;
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -175,16 +172,16 @@ export function useTaskWorkspace<K extends FilterKey<TaskListDef>>(
   const [formError, setFormError] = useState<string | null>(null);
   const [quickCreateError, setQuickCreateError] = useState<string | null>(null);
 
-  const openCreate = useCallback((status: TaskStatus = "backlog") => {
+  const openCreate = (status: TaskStatus = "backlog") => {
     setFormError(null);
     setCreateStatus(status);
     setIsCreateOpen(true);
-  }, []);
+  };
 
-  const selectTask = useCallback((task: TaskRecord) => {
+  const selectTask = (task: TaskRecord) => {
     setFormError(null);
     setPicked(task);
-  }, []);
+  };
 
   /** Close the open card: forget the pick, and drop the link that opened it. */
   function clearSelection() {

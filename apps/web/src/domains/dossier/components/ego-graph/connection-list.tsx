@@ -1,5 +1,4 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useMemo } from "react";
 
 import { RowHistory } from "@/domains/dossier/components/row-history";
 import { TargetActionsHost } from "@/domains/dossier/components/target-actions-host";
@@ -24,21 +23,17 @@ function ConnectionRow({ edge, onEdit, onRemove }: ConnectionRowProps) {
     name: edge.peerName,
     slug: edge.peerSlug,
   });
-  const actions = useMemo(
-    () =>
-      connectionRowActions(edge, {
-        onOpenPeer: (row) => {
-          void navigate({
-            to: "/cases/$caseSlug/entities/$entitySlug",
-            params: { caseSlug, entitySlug: row.peerSlug },
-            search: { tab: "connections" },
-          });
-        },
-        onEdit,
-        onRemove,
-      }),
-    [edge, navigate, caseSlug, onEdit, onRemove]
-  );
+  const actions = connectionRowActions(edge, {
+    onOpenPeer: (row) => {
+      void navigate({
+        to: "/cases/$caseSlug/entities/$entitySlug",
+        params: { caseSlug, entitySlug: row.peerSlug },
+        search: { tab: "connections" },
+      });
+    },
+    onEdit,
+    onRemove,
+  });
 
   return (
     <li className="group">

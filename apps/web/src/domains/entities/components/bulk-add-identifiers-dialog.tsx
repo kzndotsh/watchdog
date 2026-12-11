@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import { Field, FieldError, FieldLabel } from "#ui/components/field";
 import { Textarea } from "#ui/components/textarea";
 import { BulkAddMapStage } from "@/domains/entities/components/bulk-add-map-stage";
@@ -81,7 +79,7 @@ export function BulkAddIdentifiersDialog({
   });
 
   const busy = importMutation.isPending;
-  const entityPort = useMemo(() => entityPickerPort(caseId), [caseId]);
+  const entityPort = entityPickerPort(caseId);
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>

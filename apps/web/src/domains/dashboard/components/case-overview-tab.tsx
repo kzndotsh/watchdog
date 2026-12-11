@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { useMemo } from "react";
 
 import { ScrollArea } from "#ui/components/scroll-area";
 import { workHref } from "@/config/nav";
@@ -70,67 +69,56 @@ export function CaseOverviewTab({ caseId, caseRow }: CaseOverviewTabProps) {
     retry,
   } = useCaseOverviewData(caseId);
 
-  const tiles: MetricTile[] = useMemo(() => {
-    const pendingTone =
-      statsPending || counts === undefined ? "muted" : "default";
-    const value = (total: ListTotal | undefined) =>
-      statsPending || total === undefined ? "—" : tileCount(total);
-    return [
-      {
-        id: "entities",
-        label: "Entities",
-        value: value(counts?.entities),
-        to: workHref("entities", caseRow.slug),
-        tone: pendingTone,
-      },
-      {
-        id: "identifiers",
-        label: "Identifiers",
-        value: value(counts?.identifiers),
-        to: workHref("identifiers", caseRow.slug),
-        tone: pendingTone,
-      },
-      {
-        id: "connections",
-        label: "Connections",
-        value: value(counts?.connections),
-        to: workHref("graph", caseRow.slug),
-        tone: pendingTone,
-      },
-      {
-        id: "evidence",
-        label: "Evidence",
-        value: value(counts?.evidence),
-        to: workHref("collect", caseRow.slug),
-        tone: pendingTone,
-      },
-      {
-        id: "live",
-        label: "Live jobs",
-        value: value(counts?.liveJobs),
-        to: workHref("collect", caseRow.slug),
-        tone: pendingTone,
-      },
-      {
-        id: "inbox",
-        label: "Pending proposals",
-        value: statsPending ? "—" : pendingProposalLabel,
-        tone: inboxMetricTone(statsPending, pendingProposalCount),
-        to: workHref("triage", caseRow.slug),
-      },
-    ];
-  }, [
-    statsPending,
-    counts,
-    pendingProposalCount,
-    pendingProposalLabel,
-    caseRow.slug,
-  ]);
+  const pendingTone =
+    statsPending || counts === undefined ? "muted" : "default";
+  const value = (total: ListTotal | undefined) =>
+    statsPending || total === undefined ? "—" : tileCount(total);
+  const tiles: MetricTile[] = [
+    {
+      id: "entities",
+      label: "Entities",
+      value: value(counts?.entities),
+      to: workHref("entities", caseRow.slug),
+      tone: pendingTone,
+    },
+    {
+      id: "identifiers",
+      label: "Identifiers",
+      value: value(counts?.identifiers),
+      to: workHref("identifiers", caseRow.slug),
+      tone: pendingTone,
+    },
+    {
+      id: "connections",
+      label: "Connections",
+      value: value(counts?.connections),
+      to: workHref("graph", caseRow.slug),
+      tone: pendingTone,
+    },
+    {
+      id: "evidence",
+      label: "Evidence",
+      value: value(counts?.evidence),
+      to: workHref("collect", caseRow.slug),
+      tone: pendingTone,
+    },
+    {
+      id: "live",
+      label: "Live jobs",
+      value: value(counts?.liveJobs),
+      to: workHref("collect", caseRow.slug),
+      tone: pendingTone,
+    },
+    {
+      id: "inbox",
+      label: "Pending proposals",
+      value: statsPending ? "—" : pendingProposalLabel,
+      tone: inboxMetricTone(statsPending, pendingProposalCount),
+      to: workHref("triage", caseRow.slug),
+    },
+  ];
 
-  const activityGroups = useMemo(
-    () => groupActivityByKind(activity),
-    [activity]
-  );
+  const activityGroups = groupActivityByKind(activity);
 
   return (
     <div className="flex flex-col gap-6">

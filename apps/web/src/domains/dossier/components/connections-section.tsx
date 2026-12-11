@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import { FieldError } from "#ui/components/field";
 import { DossierSection } from "@/domains/dossier/components/dossier-section";
@@ -61,10 +61,7 @@ export function ConnectionsSection({
     onSearchChange,
   });
   const display = useListDisplay("dossier-connections");
-  const rows = useMemo(
-    () => list.rows.map((row) => edgeFromEntity(row, entityId)),
-    [list.rows, entityId]
-  );
+  const rows = list.rows.map((row) => edgeFromEntity(row, entityId));
   const editor = useConnectionEditor(scope);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 

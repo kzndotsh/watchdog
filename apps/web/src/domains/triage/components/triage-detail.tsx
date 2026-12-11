@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import { evidencePickerPort } from "@/domains/intake/queries";
 import { TriageDecideHeader } from "@/domains/triage/components/triage-decide-header";
@@ -38,7 +38,7 @@ export function TriageDetail({
   const { acceptForm, rejectForm, linkedIds, isRejecting, setRejecting } =
     useTriageDetailForms(proposal, onAccept, onReject);
 
-  const evidencePort = useMemo(() => evidencePickerPort(caseId), [caseId]);
+  const evidencePort = evidencePickerPort(caseId);
   const cited = useRecordsByIdsState(evidencePort, linkedIds);
   const isEvidenceLoading = cited.status === "pending";
   const evidenceLoadError =

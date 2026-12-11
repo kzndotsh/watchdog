@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { useMemo } from "react";
 
 import {
   capabilitiesListQuery,
@@ -30,17 +29,14 @@ export function useLibraryData() {
   const playbooks = playbooksQuery.data ?? EMPTY_PLAYBOOKS;
   const slots = credentialsQuery.data;
 
-  const configured = useMemo(() => {
-    if (slots === undefined) return null;
-    return new Set(
-      slots.filter((slot) => slot.configured).map((slot) => slot.name)
-    );
-  }, [slots]);
+  const configured =
+    slots === undefined
+      ? null
+      : new Set(
+          slots.filter((slot) => slot.configured).map((slot) => slot.name)
+        );
 
-  const entries = useMemo(
-    () => buildLibraryEntries({ caps, playbooks, configured }),
-    [caps, playbooks, configured]
-  );
+  const entries = buildLibraryEntries({ caps, playbooks, configured });
 
   const isPending =
     listPending(capsQuery) ||

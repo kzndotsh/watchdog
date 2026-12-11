@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useCollectRunForm } from "@/domains/collect/hooks/use-collect-run-form";
 import { useCollectRunInputs } from "@/domains/collect/hooks/use-collect-run-inputs";
@@ -61,20 +61,14 @@ export function useCollectWorkspace({
   runTarget,
 }: UseCollectWorkspaceOptions) {
   const queryClient = useQueryClient();
-  const catalog = useMemo(
-    () => collectCatalogFromPlaybooks(playbooks),
-    [playbooks]
-  );
+  const catalog = collectCatalogFromPlaybooks(playbooks);
 
   // The hidden view holds Evidence only: the selected id (a live row) means nothing there.
-  const handleListSearchChange = useCallback(
-    (patch: CollectSearchPatch) => {
-      onSearchChange(
-        patch.hidden === search.hidden ? patch : { ...patch, id: undefined }
-      );
-    },
-    [onSearchChange, search.hidden]
-  );
+  const handleListSearchChange = (patch: CollectSearchPatch) => {
+    onSearchChange(
+      patch.hidden === search.hidden ? patch : { ...patch, id: undefined }
+    );
+  };
   const list = useList(collectListView, {
     scope: { caseId },
     search,
@@ -82,9 +76,9 @@ export function useCollectWorkspace({
   });
   const isHiddenView = list.query.filters.hidden;
   const urlId = scopeOptionalUuid(search.id) ?? null;
-  const clearId = useCallback(() => {
+  const clearId = () => {
     onSearchChange({ id: undefined });
-  }, [onSearchChange]);
+  };
 
   // The row the user was on when they picked a Job inside it (a run's step, an attempt).
   const [anchorRowId, setAnchorRowId] = useState<string | null>(null);
@@ -98,31 +92,22 @@ export function useCollectWorkspace({
     onClear: clearId,
   });
   const selectedItem = selection.item;
-  const selected = useMemo(
-    () => (selectedItem === null ? null : collectRowOf(selectedItem, catalog)),
-    [selectedItem, catalog]
-  );
-  const rows = useMemo(
-    () => list.rows.map((item) => collectRowOf(item, catalog)),
-    [list.rows, catalog]
-  );
-  const liveJobs = useMemo(
-    () => list.rows.flatMap((item) => item.jobs),
-    [list.rows]
-  );
+  const selected =
+    selectedItem === null ? null : collectRowOf(selectedItem, catalog);
+  const rows = list.rows.map((item) => collectRowOf(item, catalog));
+  const liveJobs = list.rows.flatMap((item) => item.jobs);
 
   const [dumpModal, setDumpModal] = useState<DumpModal | null>(null);
-  const resolveSelectionAfterHide = useCallback(
-    (hiddenEvidenceId: string): string | null => {
-      const at = list.rows.findIndex(
-        (item) => item.evidence?.id === hiddenEvidenceId
-      );
-      if (at === -1) return null;
-      const next = list.rows[at + 1] ?? list.rows[at - 1] ?? null;
-      return next?.id ?? null;
-    },
-    [list.rows]
-  );
+  const resolveSelectionAfterHide = (
+    hiddenEvidenceId: string
+  ): string | null => {
+    const at = list.rows.findIndex(
+      (item) => item.evidence?.id === hiddenEvidenceId
+    );
+    if (at === -1) return null;
+    const next = list.rows[at + 1] ?? list.rows[at - 1] ?? null;
+    return next?.id ?? null;
+  };
 
   const intake = useIntakeActions({
     caseId,
@@ -140,30 +125,21 @@ export function useCollectWorkspace({
     },
   });
 
-  const handleQueueSelect = useCallback(
-    (next: string) => {
-      const picked = list.rows.find((item) => item.id === next);
-      if (picked?.evidence !== undefined && picked.evidence !== null) {
-        prefetchCollectEvidenceBlob(queryClient, caseId, picked.evidence);
-      }
-      setAnchorRowId(null);
-      onSearchChange({ id: next });
-    },
-    [caseId, list.rows, onSearchChange, queryClient]
-  );
+  const handleQueueSelect = (next: string) => {
+    const picked = list.rows.find((item) => item.id === next);
+    if (picked?.evidence !== undefined && picked.evidence !== null) {
+      prefetchCollectEvidenceBlob(queryClient, caseId, picked.evidence);
+    }
+    setAnchorRowId(null);
+    onSearchChange({ id: next });
+  };
   // A step or an attempt of the selected row: the row stays, the Job comes into focus.
-  const handleJobSelect = useCallback(
-    (jobId: string) => {
-      setAnchorRowId(selectedItem?.id ?? null);
-      onSearchChange({ id: jobId });
-    },
-    [onSearchChange, selectedItem]
-  );
+  const handleJobSelect = (jobId: string) => {
+    setAnchorRowId(selectedItem?.id ?? null);
+    onSearchChange({ id: jobId });
+  };
 
-  const rowJobs = useMemo<readonly JobListRecord[]>(
-    () => selectedItem?.jobs ?? [],
-    [selectedItem]
-  );
+  const rowJobs: readonly JobListRecord[] = selectedItem?.jobs ?? [];
   const jobsWs = useJobsWorkspace(caseId, {
     jobId: resolveCollectJobDetailId(selected, selection.focusJobId),
     onJobIdChange: (next) => {
@@ -188,9 +164,9 @@ export function useCollectWorkspace({
     prefetchCollectEvidenceBlob(queryClient, caseId, selectedEvidence);
   }, [caseId, queryClient, selectedEvidence]);
 
-  const recipeTotal = useMemo(
-    () => resolveCollectRecipeTotal(selected, catalog.recipeStepsByPlaybookId),
-    [selected, catalog]
+  const recipeTotal = resolveCollectRecipeTotal(
+    selected,
+    catalog.recipeStepsByPlaybookId
   );
 
   const detailIsJobRow =
@@ -207,14 +183,8 @@ export function useCollectWorkspace({
     evidence: {},
     entity: {},
   };
-  const evidenceTitleById = useMemo(
-    () => titleMap(selectedTitles.evidence),
-    [selectedTitles.evidence]
-  );
-  const entityTitleById = useMemo(
-    () => titleMap(selectedTitles.entity),
-    [selectedTitles.entity]
-  );
+  const evidenceTitleById = titleMap(selectedTitles.evidence);
+  const entityTitleById = titleMap(selectedTitles.entity);
 
   return {
     list,

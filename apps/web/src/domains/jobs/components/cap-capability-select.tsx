@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import { BreachDisabledNote } from "@/domains/jobs/components/breach-disabled-note";
 import {
@@ -110,14 +110,10 @@ export function CapCapabilitySelect({
   const [isOpen, setIsOpen] = useState(false);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
 
-  const groups: CapGroup[] = useMemo(
-    () =>
-      groupCapsByCategory(caps).map((g) => ({
-        value: g.label,
-        items: g.caps,
-      })),
-    [caps]
-  );
+  const groups: CapGroup[] = groupCapsByCategory(caps).map((g) => ({
+    value: g.label,
+    items: g.caps,
+  }));
 
   const scopedValue = trimmedOrUndefined(value) ?? "";
   const hasDisabledCaps = caps.some((cap) => isBreachDisabled(cap));

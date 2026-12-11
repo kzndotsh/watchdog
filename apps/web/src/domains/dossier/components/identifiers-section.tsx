@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { ListPlusIcon, PlusIcon } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { useState } from "react";
 
 import { FieldError } from "#ui/components/field";
 import { invalidateAfterEntityChanged } from "@/app/lib/query-invalidation";
@@ -91,10 +91,7 @@ export function IdentifiersSection({
   emptyPresentation = "inline",
   view,
 }: IdentifiersSectionProps) {
-  const scope = useMemo(
-    () => ({ caseId, entityId, entitySlug }),
-    [caseId, entityId, entitySlug]
-  );
+  const scope = { caseId, entityId, entitySlug };
   const queryClient = useQueryClient();
   const { search, onSearchChange } = useSectionListView(view, NO_SEARCH);
   const list = useList(identifierListView, {
@@ -104,16 +101,13 @@ export function IdentifiersSection({
     onSearchChange,
   });
   const display = useListDisplay("dossier-identifiers", DISPLAY_TOGGLES);
-  const evidencePort = useMemo(() => evidencePickerPort(caseId), [caseId]);
+  const evidencePort = evidencePickerPort(caseId);
   // The Evidence cell names each row's first link: titles of those ids on the loaded page only.
   const evidenceTitles = useRecordsByIds(
     evidencePort,
     list.rows.flatMap((row) => row.evidenceIds.slice(0, 1))
   );
-  const evidence = useMemo(
-    () => ({ port: evidencePort, titles: evidenceTitles }),
-    [evidencePort, evidenceTitles]
-  );
+  const evidence = { port: evidencePort, titles: evidenceTitles };
   const [isComposing, setIsComposing] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [updateError, setUpdateError] = useState<string | null>(null);
@@ -168,47 +162,44 @@ export function IdentifiersSection({
     void createForm.handleSubmit();
   }
 
-  const updateField = useCallback(
-    (target: IdentifierEditTarget, field: IdentifierFieldUpdate) => {
-      updateMutation.mutate({
-        ...scope,
-        patch: {
-          identifierId: target.id,
-          expectedVersion: target.version,
-          ...field,
-        },
-      });
-    },
-    [scope, updateMutation]
-  );
+  const updateField = (
+    target: IdentifierEditTarget,
+    field: IdentifierFieldUpdate
+  ) => {
+    updateMutation.mutate({
+      ...scope,
+      patch: {
+        identifierId: target.id,
+        expectedVersion: target.version,
+        ...field,
+      },
+    });
+  };
 
-  const saveEvidence = useCallback(
-    async (target: IdentifierEditTarget, evidenceIds: string[]) => {
-      await updateMutation.mutateAsync({
-        ...scope,
-        patch: {
-          identifierId: target.id,
-          expectedVersion: target.version,
-          evidenceIds,
-        },
-      });
-    },
-    [scope, updateMutation]
-  );
+  const saveEvidence = async (
+    target: IdentifierEditTarget,
+    evidenceIds: string[]
+  ) => {
+    await updateMutation.mutateAsync({
+      ...scope,
+      patch: {
+        identifierId: target.id,
+        expectedVersion: target.version,
+        evidenceIds,
+      },
+    });
+  };
 
-  const saveNotes = useCallback(
-    async (target: IdentifierEditTarget, notes: string) => {
-      await updateMutation.mutateAsync({
-        ...scope,
-        patch: {
-          identifierId: target.id,
-          expectedVersion: target.version,
-          notes,
-        },
-      });
-    },
-    [scope, updateMutation]
-  );
+  const saveNotes = async (target: IdentifierEditTarget, notes: string) => {
+    await updateMutation.mutateAsync({
+      ...scope,
+      patch: {
+        identifierId: target.id,
+        expectedVersion: target.version,
+        notes,
+      },
+    });
+  };
 
   function handleComposerKey(e: React.KeyboardEvent) {
     const values = createForm.state.values;
@@ -220,49 +211,34 @@ export function IdentifiersSection({
     })(e);
   }
 
-  const tableActions = useMemo<IdentifierTableActions>(
-    () => ({
-      updateField,
-      evidence,
-      onEvidenceClick,
-      saveEvidence,
-      saveNotes,
-      onCopyValue: (value) => {
-        void copyText(value, {
-          success: TOAST_COPIED,
-          failure: TOAST_COULDNT_COPY,
-        });
-      },
-      onDeleteIdentifier: (row) => {
-        setDeleteTarget({
-          id: row.id,
-          type: row.type,
-          value: row.value,
-          entityId,
-          entitySlug: entity.slug,
-        });
-      },
-      renderHistory: (row) => (
-        <RowHistory caseId={caseId} kind="identifier" rowId={row.id} />
-      ),
-    }),
-    [
-      caseId,
-      entity.slug,
-      entityId,
-      evidence,
-      onEvidenceClick,
-      saveEvidence,
-      saveNotes,
-      updateField,
-    ]
-  );
+  const tableActions: IdentifierTableActions = {
+    updateField,
+    evidence,
+    onEvidenceClick,
+    saveEvidence,
+    saveNotes,
+    onCopyValue: (value) => {
+      void copyText(value, {
+        success: TOAST_COPIED,
+        failure: TOAST_COULDNT_COPY,
+      });
+    },
+    onDeleteIdentifier: (row) => {
+      setDeleteTarget({
+        id: row.id,
+        type: row.type,
+        value: row.value,
+        entityId,
+        entitySlug: entity.slug,
+      });
+    },
+    renderHistory: (row) => (
+      <RowHistory caseId={caseId} kind="identifier" rowId={row.id} />
+    ),
+  };
 
-  const getRowActions = useCallback(
-    (row: IdentifierRecord): readonly AppAction[] =>
-      identifierRowActions(row, tableActions),
-    [tableActions]
-  );
+  const getRowActions = (row: IdentifierRecord): readonly AppAction[] =>
+    identifierRowActions(row, tableActions);
 
   const identifierColumns = dossierIdentifierColumns;
   const { table } = useListTable(list, {

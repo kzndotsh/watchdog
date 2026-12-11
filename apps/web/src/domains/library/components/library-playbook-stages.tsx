@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRightIcon } from "lucide-react";
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useState } from "react";
 
 import { LibraryFailurePicker } from "@/domains/library/components/library-failure-picker";
 import { LibraryKindText } from "@/domains/library/components/library-kind-text";
@@ -54,7 +54,7 @@ export function LibraryPlaybookStages({
   gets,
 }: LibraryPlaybookStagesProps) {
   const [failedIndex, setFailedIndex] = useState<number | null>(null);
-  const { nodes, columns } = useMemo(() => buildStageLayout(steps), [steps]);
+  const { nodes, columns } = buildStageLayout(steps);
   const failed = failedIndex === null ? undefined : nodes[failedIndex];
 
   return (

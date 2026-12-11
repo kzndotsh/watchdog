@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { useMemo } from "react";
 
 import {
   capabilitiesListQuery,
@@ -29,14 +28,12 @@ export function useCapDetail(capId: string): CapDetail | null {
   const playbooks = playbooksData ?? EMPTY_PLAYBOOKS;
   const hasPlaybooks = playbooksData !== undefined;
 
-  return useMemo(() => {
-    const cap = caps.find((candidate) => candidate.id === capId);
-    if (cap === undefined) return null;
-    const takenKinds = catalogTakenKinds(caps, playbooks);
-    return {
-      cap,
-      view: buildCapDetailView(cap, playbooks, takenKinds),
-      hasPlaybooks,
-    };
-  }, [caps, playbooks, hasPlaybooks, capId]);
+  const cap = caps.find((candidate) => candidate.id === capId);
+  if (cap === undefined) return null;
+  const takenKinds = catalogTakenKinds(caps, playbooks);
+  return {
+    cap,
+    view: buildCapDetailView(cap, playbooks, takenKinds),
+    hasPlaybooks,
+  };
 }

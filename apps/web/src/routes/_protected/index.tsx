@@ -1,5 +1,4 @@
 import { createFileRoute, getRouteApi } from "@tanstack/react-router";
-import { useCallback } from "react";
 import { z } from "zod";
 
 import {
@@ -18,18 +17,15 @@ const routeApi = getRouteApi("/_protected/");
 function DashboardPage() {
   const { activityCase } = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
-  const handleActivityCaseChange = useCallback(
-    (next: string | null) => {
-      void navigate({
-        search: (prev) => ({
-          ...prev,
-          activityCase: next ?? undefined,
-        }),
-        replace: true,
-      });
-    },
-    [navigate]
-  );
+  const handleActivityCaseChange = (next: string | null) => {
+    void navigate({
+      search: (prev) => ({
+        ...prev,
+        activityCase: next ?? undefined,
+      }),
+      replace: true,
+    });
+  };
   return (
     <DashboardHome
       activityCaseId={activityCase}

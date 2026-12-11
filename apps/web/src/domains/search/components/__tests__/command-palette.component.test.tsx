@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { useMemo, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { CaseRecord } from "@/domains/cases/types";
@@ -61,16 +61,13 @@ function SearchUiStub({
   children: ReactNode;
   paletteCommands?: readonly AppAction[];
 }) {
-  const value = useMemo(
-    () => ({
-      openPalette: vi.fn(),
-      togglePalette: vi.fn(),
-      openShortcuts: vi.fn(),
-      chromeActions: EMPTY_APP_ACTIONS,
-      paletteCommands,
-    }),
-    [paletteCommands]
-  );
+  const value = {
+    openPalette: vi.fn(),
+    togglePalette: vi.fn(),
+    openShortcuts: vi.fn(),
+    chromeActions: EMPTY_APP_ACTIONS,
+    paletteCommands,
+  };
 
   return (
     <SearchUiContext.Provider value={value}>

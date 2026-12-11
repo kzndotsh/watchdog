@@ -15,7 +15,7 @@ import {
   UsersIcon,
   WrenchIcon,
 } from "lucide-react";
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 import { z } from "zod";
 
 import { Spinner } from "#ui/components/spinner";
@@ -209,18 +209,15 @@ function SettingsPage() {
     (item) => item.id !== "users" || canManageUsers
   );
 
-  const handleSetTab = useCallback(
-    (next: SettingsTab) => {
-      void navigate({
-        search: (prev) => ({
-          ...prev,
-          tab: next === "account" ? undefined : next,
-        }),
-        replace: true,
-      });
-    },
-    [navigate]
-  );
+  const handleSetTab = (next: SettingsTab) => {
+    void navigate({
+      search: (prev) => ({
+        ...prev,
+        tab: next === "account" ? undefined : next,
+      }),
+      replace: true,
+    });
+  };
 
   useEffect(() => {
     const raw = new URLSearchParams(settledSearchStr).get("tab");

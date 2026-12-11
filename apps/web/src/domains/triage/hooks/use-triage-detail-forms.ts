@@ -1,5 +1,5 @@
 import { useForm } from "@tanstack/react-form";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import { collectProposalEvidenceIds } from "@/domains/triage/lib/evidence";
 import type { AcceptFormValues } from "@/domains/triage/types";
@@ -38,10 +38,7 @@ export function useTriageDetailForms(
     },
   });
 
-  const linkedIds = useMemo(
-    () => (proposal ? collectProposalEvidenceIds(proposal) : []),
-    [proposal]
-  );
+  const linkedIds = proposal ? collectProposalEvidenceIds(proposal) : [];
 
   return {
     acceptForm,

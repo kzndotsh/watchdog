@@ -1,5 +1,4 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useCallback, useMemo } from "react";
 
 import { cn } from "@/lib/utils";
 import { useWorkCase } from "@/shared/hooks/use-route-case";
@@ -34,83 +33,71 @@ export function EgoNeighborhoodCanvas({
   const navigate = useNavigate();
   const { slug: caseSlug } = useWorkCase();
 
-  const flow = useMemo(
-    () => edgesToEgoFlow({ center, edges }),
-    [center, edges]
-  );
+  const flow = edgesToEgoFlow({ center, edges });
 
-  const getNodeActions = useCallback(
-    (node: GraphNode): readonly AppAction[] => {
-      if (node.id === center.id) return [];
+  const getNodeActions = (node: GraphNode): readonly AppAction[] => {
+    if (node.id === center.id) return [];
 
-      const connections = flow.edges.flatMap((edge) => {
-        if (edge.source !== node.id && edge.target !== node.id) {
-          return [];
-        }
-        return [
-          {
-            edgeId: edge.data?.edgeId ?? edge.id,
-            label: predicateLabel(edge.data?.predicate ?? "", "out"),
-          },
-        ];
-      });
-
-      const target: AppAction[] = [
+    const connections = flow.edges.flatMap((edge) => {
+      if (edge.source !== node.id && edge.target !== node.id) {
+        return [];
+      }
+      return [
         {
-          id: "ego-open",
-          label: "Open dossier",
-          group: "target",
-          run: () => {
-            void navigate({
-              to: "/cases/$caseSlug/entities/$entitySlug",
-              params: { caseSlug, entitySlug: node.data.slug },
-              search: { tab: "connections" },
-            });
-          },
+          edgeId: edge.data?.edgeId ?? edge.id,
+          label: predicateLabel(edge.data?.predicate ?? "", "out"),
         },
       ];
+    });
 
-      if (onEditEdge) {
-        for (const connection of connections) {
-          target.push({
-            id: `ego-edit-${connection.edgeId}`,
-            label:
-              connections.length === 1
-                ? "Edit connection…"
-                : `Edit: ${connection.label}`,
-            group: "target",
-            run: () => {
-              onEditEdge(connection.edgeId);
-            },
+    const target: AppAction[] = [
+      {
+        id: "ego-open",
+        label: "Open dossier",
+        group: "target",
+        run: () => {
+          void navigate({
+            to: "/cases/$caseSlug/entities/$entitySlug",
+            params: { caseSlug, entitySlug: node.data.slug },
+            search: { tab: "connections" },
           });
-        }
+        },
+      },
+    ];
+
+    if (onEditEdge) {
+      for (const connection of connections) {
+        target.push({
+          id: `ego-edit-${connection.edgeId}`,
+          label:
+            connections.length === 1
+              ? "Edit connection…"
+              : `Edit: ${connection.label}`,
+          group: "target",
+          run: () => {
+            onEditEdge(connection.edgeId);
+          },
+        });
       }
+    }
 
-      return target;
-    },
-    [center.id, flow.edges, navigate, caseSlug, onEditEdge]
-  );
+    return target;
+  };
 
-  const handleNodeClick = useCallback(
-    (_event: React.MouseEvent, node: GraphNode) => {
-      if (node.id === center.id) {
-        return;
-      }
-      void navigate({
-        to: "/cases/$caseSlug/entities/$entitySlug",
-        params: { caseSlug, entitySlug: node.data.slug },
-        search: { tab: "connections" },
-      });
-    },
-    [center.id, navigate, caseSlug]
-  );
+  const handleNodeClick = (_event: React.MouseEvent, node: GraphNode) => {
+    if (node.id === center.id) {
+      return;
+    }
+    void navigate({
+      to: "/cases/$caseSlug/entities/$entitySlug",
+      params: { caseSlug, entitySlug: node.data.slug },
+      search: { tab: "connections" },
+    });
+  };
 
-  const handleEdgeClick = useCallback(
-    (_event: React.MouseEvent, edge: GraphEdge) => {
-      onEditEdge?.(edge.data?.edgeId ?? edge.id);
-    },
-    [onEditEdge]
-  );
+  const handleEdgeClick = (_event: React.MouseEvent, edge: GraphEdge) => {
+    onEditEdge?.(edge.data?.edgeId ?? edge.id);
+  };
 
   const shell = cn(
     "border-border relative overflow-hidden rounded-lg border",

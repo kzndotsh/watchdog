@@ -1,6 +1,6 @@
 import {
-  useCallback,
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
@@ -70,28 +70,26 @@ export function TypeScaleSpecimen({ className }: { className?: string }) {
   const [metrics, setMetrics] = useState<Record<string, RoleMetrics>>({});
   const sampleRefs = useRef(new Map<string, HTMLSpanElement>());
 
-  const measure = useCallback(() => {
+  const measure = useEffectEvent(() => {
     const root = parseCssPx(
       getComputedStyle(document.documentElement).fontSize
     );
     setRootPx(root);
     setMetrics(measureRoles(root, sampleRefs.current));
-  }, []);
+  });
 
-  const setSampleRef = useCallback(
-    (name: string) => (element: HTMLSpanElement | null) => {
-      if (element) {
-        sampleRefs.current.set(name, element);
-      } else {
-        sampleRefs.current.delete(name);
-      }
-    },
-    []
-  );
+  const setSampleRef = (name: string) => (element: HTMLSpanElement | null) => {
+    if (element) {
+      sampleRefs.current.set(name, element);
+    } else {
+      sampleRefs.current.delete(name);
+    }
+  };
 
+  // Re-measure when the display scale changes.
   useLayoutEffect(() => {
     measure();
-  }, [measure, scale]);
+  }, [scale]);
 
   useEffect(() => {
     const observer = new ResizeObserver(() => {
@@ -101,7 +99,7 @@ export function TypeScaleSpecimen({ className }: { className?: string }) {
     return () => {
       observer.disconnect();
     };
-  }, [measure]);
+  }, []);
 
   return (
     <div className={cn("flex w-full min-w-0 flex-col gap-3", className)}>

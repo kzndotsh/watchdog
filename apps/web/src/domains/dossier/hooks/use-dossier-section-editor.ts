@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 
 export function useDossierSectionEditor(opts?: { onResetCreate?: () => void }) {
   const onResetCreate = opts?.onResetCreate;
@@ -8,45 +8,39 @@ export function useDossierSectionEditor(opts?: { onResetCreate?: () => void }) {
     null
   );
 
-  const handleStartAdding = useCallback(() => {
+  const handleStartAdding = () => {
     setEdit(null);
     setIsAdding(true);
-  }, []);
+  };
 
-  const handleStopAdding = useCallback(() => {
+  const handleStopAdding = () => {
     onResetCreate?.();
     setIsAdding(false);
-  }, [onResetCreate]);
+  };
 
-  const handleToggleAdding = useCallback(() => {
+  const handleToggleAdding = () => {
     if (isAdding) {
       handleStopAdding();
       return;
     }
     handleStartAdding();
-  }, [isAdding, handleStartAdding, handleStopAdding]);
+  };
 
-  const handleOpenEdit = useCallback(
-    (id: string, version: number) => {
-      onResetCreate?.();
-      setIsAdding(false);
-      setEdit({ id, version });
-    },
-    [onResetCreate]
-  );
+  const handleOpenEdit = (id: string, version: number) => {
+    onResetCreate?.();
+    setIsAdding(false);
+    setEdit({ id, version });
+  };
 
-  const handleCloseEdit = useCallback(() => {
+  const handleCloseEdit = () => {
     setEdit(null);
-  }, []);
+  };
 
-  const handleError = useCallback((message: string | null) => {
+  const handleError = (message: string | null) => {
     setError(message);
-  }, []);
+  };
 
-  const isEmpty = useCallback(
-    (rowCount: number) => rowCount === 0 && !isAdding,
-    [isAdding]
-  );
+  const isEmpty = (rowCount: number) => rowCount === 0 && !isAdding;
 
   return {
     error,

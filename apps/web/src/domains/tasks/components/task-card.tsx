@@ -1,6 +1,6 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { useMemo, type MouseEvent, type PointerEvent } from "react";
+import type { MouseEvent, PointerEvent } from "react";
 
 import { TaskCardBody } from "@/domains/tasks/components/task-card-body";
 import { isTaskDueOverdue } from "@/domains/tasks/lib/due-date";
@@ -46,16 +46,12 @@ export function TaskCard({
   const entity = task.entity ?? undefined;
   const overdue = isTaskDueOverdue(task.dueDate, task.status);
 
-  const actions = useMemo(
-    () =>
-      onDelete
-        ? taskCardActions(task, {
-            onOpen: onSelect,
-            onDelete,
-          })
-        : [],
-    [onDelete, onSelect, task]
-  );
+  const actions = onDelete
+    ? taskCardActions(task, {
+        onOpen: onSelect,
+        onDelete,
+      })
+    : [];
   const dropdownActions = filterActionsForSurface(actions, "dropdown");
 
   const shellClassName = cn(

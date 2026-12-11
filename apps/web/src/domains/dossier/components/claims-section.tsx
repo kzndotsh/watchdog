@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import { FieldError } from "#ui/components/field";
 import {
@@ -209,7 +209,7 @@ export function ClaimsSection({
     onSearchChange,
   });
   const display = useListDisplay("dossier-claims");
-  const evidencePort = useMemo(() => evidencePickerPort(caseId), [caseId]);
+  const evidencePort = evidencePickerPort(caseId);
   // Titles of the Evidence the loaded Claims link: a by-ids read of exactly those ids (#559).
   const evidenceTitles = useRecordsByIds(
     evidencePort,

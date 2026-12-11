@@ -1,5 +1,5 @@
 import { PlusIcon } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { useState } from "react";
 
 import { FieldError } from "#ui/components/field";
 import { useLiveWorkCase } from "@/domains/cases/hooks/use-live-work-case";
@@ -42,7 +42,7 @@ function TasksActive({
   onSearchChange,
 }: Props & { active: CaseRecord }) {
   const { taskId, ...listSearch } = search;
-  const scope = useMemo(() => ({ caseId: active.id }), [active.id]);
+  const scope = { caseId: active.id };
   const done = useList(taskListView, {
     scope,
     fixed: DONE_COLUMN,
@@ -59,10 +59,10 @@ function TasksActive({
   // the URL takes to drop `taskId`.
   const [dismissedTaskId, setDismissedTaskId] = useState<string | null>(null);
   const linkedTaskId = taskId === dismissedTaskId ? undefined : taskId;
-  const handleClearLink = useCallback(() => {
+  const handleClearLink = () => {
     setDismissedTaskId(taskId ?? null);
     onSearchChange({ taskId: undefined });
-  }, [taskId, onSearchChange]);
+  };
   const ws = useTaskWorkspace(
     active.id,
     { done, dropped },
@@ -75,21 +75,18 @@ function TasksActive({
   );
   const { openCreate } = ws;
 
-  const paletteActions = useMemo<AppAction[]>(
-    () => [
-      {
-        id: "tasks-new",
-        label: "New task",
-        group: "page",
-        icon: PlusIcon,
-        keywords: "create add todo",
-        run: () => {
-          openCreate("backlog");
-        },
+  const paletteActions: AppAction[] = [
+    {
+      id: "tasks-new",
+      label: "New task",
+      group: "page",
+      icon: PlusIcon,
+      keywords: "create add todo",
+      run: () => {
+        openCreate("backlog");
       },
-    ],
-    [openCreate]
-  );
+    },
+  ];
   usePaletteCommands(paletteActions);
 
   const newTask = (

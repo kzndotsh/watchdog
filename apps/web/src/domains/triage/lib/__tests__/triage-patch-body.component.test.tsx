@@ -1,7 +1,6 @@
 import { useForm } from "@tanstack/react-form";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import userEvent from "@testing-library/user-event";
-import { useMemo } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import { TriagePatchBody } from "@/domains/triage/components/triage-patch-body";
@@ -52,9 +51,12 @@ function proposal(patch: ProposalRecord["patch"]): ProposalRecord {
 function Harness({
   row,
   confidence,
+  client,
 }: {
   row: ProposalRecord;
   confidence: "unverified" | "confirmed";
+  // Made by the test, so a form edit's re-render keeps the same cache.
+  client: QueryClient;
 }) {
   const acceptForm = useForm({
     defaultValues: {
@@ -70,7 +72,6 @@ function Harness({
     defaultValues: { rejectReason: "" },
     onSubmit: () => {},
   });
-  const client = useMemo(() => new QueryClient(), []);
   return (
     <QueryClientProvider client={client}>
       <TriagePatchBody
@@ -100,6 +101,7 @@ describe("TriagePatchBody", () => {
   it("disables Accept when confirmed has no evidence bundle", () => {
     render(
       <Harness
+        client={new QueryClient()}
         confidence="confirmed"
         row={proposal([
           {
@@ -120,6 +122,7 @@ describe("TriagePatchBody", () => {
   it("disables Accept when an identifier op is invalid", () => {
     render(
       <Harness
+        client={new QueryClient()}
         confidence="unverified"
         row={proposal([
           {
@@ -141,6 +144,7 @@ describe("TriagePatchBody", () => {
   it("enables Accept for unverified with a valid claim", () => {
     render(
       <Harness
+        client={new QueryClient()}
         confidence="unverified"
         row={proposal([
           {
@@ -161,6 +165,7 @@ describe("TriagePatchBody", () => {
   it("renders when proposal patch is missing", () => {
     render(
       <Harness
+        client={new QueryClient()}
         confidence="unverified"
         row={{
           ...proposal([]),
@@ -194,6 +199,7 @@ describe("TriagePatchBody", () => {
       const user = userEvent.setup();
       render(
         <Harness
+          client={new QueryClient()}
           confidence="unverified"
           row={proposal([entityOp, onEntity, invalid])}
         />
@@ -217,7 +223,11 @@ describe("TriagePatchBody", () => {
     it("unticks a change on an Entity with the Entity, and ticks the Entity back with it", async () => {
       const user = userEvent.setup();
       render(
-        <Harness confidence="unverified" row={proposal([entityOp, onEntity])} />
+        <Harness
+          client={new QueryClient()}
+          confidence="unverified"
+          row={proposal([entityOp, onEntity])}
+        />
       );
       const entityBox = screen.getByRole("checkbox", {
         name: /Accept: Entity/,
@@ -248,6 +258,7 @@ describe("TriagePatchBody", () => {
       };
       render(
         <Harness
+          client={new QueryClient()}
           confidence="unverified"
           row={proposal([entityOp, onEntity, second])}
         />
@@ -280,6 +291,7 @@ describe("TriagePatchBody", () => {
     it("shows which changes a decided partial Accept left or rejected, with no tick boxes", () => {
       render(
         <Harness
+          client={new QueryClient()}
           confidence="unverified"
           row={{
             ...proposal([entityOp, onEntity, invalid]),

@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { ListPlusIcon, PlusIcon } from "lucide-react";
-import { lazy, Suspense, useCallback, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 
 import { FieldError } from "#ui/components/field";
 import { invalidateAfterEntityChanged } from "@/app/lib/query-invalidation";
@@ -60,10 +60,8 @@ function IdentifiersActive({
   const queryClient = useQueryClient();
   const [isBulkOpen, setIsBulkOpen] = useState(false);
 
-  const getRowActions = useCallback(
-    (row: CaseIdentifierRecord) => identifierRowActions(row, tableActions),
-    [tableActions]
-  );
+  const getRowActions = (row: CaseIdentifierRecord) =>
+    identifierRowActions(row, tableActions);
 
   const addRow = (
     <DataTableAddRow

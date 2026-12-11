@@ -1,5 +1,4 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useCallback } from "react";
 
 import { invalidateAfterOrganizationChange } from "@/app/lib/query-invalidation";
 import { reloadIntoOrganization } from "@/domains/organization/lib/switch-organization";
@@ -14,8 +13,8 @@ import { reloadIntoOrganization } from "@/domains/organization/lib/switch-organi
  */
 export function useReloadIntoOrganization(): () => void {
   const queryClient = useQueryClient();
-  return useCallback(() => {
+  return () => {
     void invalidateAfterOrganizationChange(queryClient);
     reloadIntoOrganization();
-  }, [queryClient]);
+  };
 }

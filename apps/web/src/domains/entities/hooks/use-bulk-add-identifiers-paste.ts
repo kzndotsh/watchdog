@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useState } from "react";
 
 import { useEntityNameMatches } from "@/domains/entities/hooks/use-entity-name-matches";
 import {
@@ -69,77 +69,61 @@ export function useBulkAddIdentifiersPaste({
     clearPasteDerivedState();
   }
 
-  const table = useMemo(() => parseIdentifierPasteTable(paste), [paste]);
-  const mapping = useMemo(() => {
-    const suggested = table.suggestedMapping;
-    const base =
-      userMapping !== null && userMapping.length === suggested.length
-        ? userMapping
-        : suggested;
-    return effectiveMapping(base, lockEntity !== null);
-  }, [table.suggestedMapping, userMapping, lockEntity]);
+  const table = parseIdentifierPasteTable(paste);
+  const suggested = table.suggestedMapping;
+  const base =
+    userMapping !== null && userMapping.length === suggested.length
+      ? userMapping
+      : suggested;
+  const mapping = effectiveMapping(base, lockEntity !== null);
 
   // The Entities the rows can name: the server's matches for the pasted Entity column's names
   // (the map stage only), plus every Entity the user picked, a default or a row's.
-  const pickEntity = useCallback((entity: EntityOption | null) => {
+  const pickEntity = (entity: EntityOption | null) => {
     if (entity === null) return;
     setPickedEntities((prev) => new Map(prev).set(entity.id, entity));
-  }, []);
-  const pastedNames = useMemo(() => {
-    if (lockEntity !== null || !mapping.includes("entity")) return [];
-    const names = table.cells.map((row) =>
-      cellForTarget(row, mapping, "entity").trim()
-    );
-    return [...new Set(names.filter((name) => name !== ""))];
-  }, [table.cells, mapping, lockEntity]);
+  };
+  const pastedNames =
+    lockEntity !== null || !mapping.includes("entity")
+      ? []
+      : [
+          ...new Set(
+            table.cells
+              .map((row) => cellForTarget(row, mapping, "entity").trim())
+              .filter((name) => name !== "")
+          ),
+        ];
   const matches = useEntityNameMatches(
     caseId,
     pastedNames,
     stage === "map" && lockEntity === null
   );
 
-  const pasteEntities: IdentifierPasteEntity[] = useMemo(() => {
-    const byId = new Map<string, IdentifierPasteEntity>();
-    for (const entity of [...matches.entities, ...pickedEntities.values()]) {
-      byId.set(entity.id, {
-        id: entity.id,
-        name: entity.name,
-        slug: entity.slug ?? "",
-      });
-    }
-    return [...byId.values()];
-  }, [matches.entities, pickedEntities]);
+  const byId = new Map<string, IdentifierPasteEntity>();
+  for (const entity of [...matches.entities, ...pickedEntities.values()]) {
+    byId.set(entity.id, {
+      id: entity.id,
+      name: entity.name,
+      slug: entity.slug ?? "",
+    });
+  }
+  const pasteEntities: IdentifierPasteEntity[] = [...byId.values()];
 
-  const baseRows = useMemo(
-    () =>
-      resolveIdentifierPasteRows({
-        table,
-        mapping,
-        defaults: {
-          entityId: lockEntity?.id ?? defaultEntityId,
-          type: null,
-          platform: defaultPlatform,
-        },
-        entities: pasteEntities,
-        lockEntity,
-      }),
-    [
-      table,
-      mapping,
-      lockEntity,
-      defaultEntityId,
-      defaultPlatform,
-      pasteEntities,
-    ]
-  );
+  const baseRows = resolveIdentifierPasteRows({
+    table,
+    mapping,
+    defaults: {
+      entityId: lockEntity?.id ?? defaultEntityId,
+      type: null,
+      platform: defaultPlatform,
+    },
+    entities: pasteEntities,
+    lockEntity,
+  });
 
-  const rows = useMemo(
-    () =>
-      overlayServerErrors(
-        applyIdentifierPasteRowOverrides(baseRows, rowOverrides, pasteEntities),
-        serverErrors
-      ),
-    [baseRows, rowOverrides, pasteEntities, serverErrors]
+  const rows = overlayServerErrors(
+    applyIdentifierPasteRowOverrides(baseRows, rowOverrides, pasteEntities),
+    serverErrors
   );
 
   function setRowPatch(

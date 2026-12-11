@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { useCallback, useMemo, useState } from "react";
+import { useState } from "react";
 
 import type { CaseRecord } from "@/domains/cases/types";
 import {
@@ -41,6 +41,13 @@ export type IdentifiersTableSearch = {
  * Entity and Evidence pickers, the Entity filter and the Evidence cell read one small page each,
  * and linked Evidence titles come from a by-ids read of the loaded rows. No whole-Case read.
  */
+function onCopyValue(value: string) {
+  void copyText(value, {
+    success: TOAST_COPIED,
+    failure: TOAST_COULDNT_COPY,
+  });
+}
+
 export function useIdentifiersTable(
   active: CaseRecord,
   { search, onSearchChange }: IdentifiersTableSearch
@@ -71,53 +78,34 @@ export function useIdentifiersTable(
     list.query.filters.entityId
   );
 
-  const evidencePort = useMemo(
-    () => evidencePickerPort(active.id),
-    [active.id]
-  );
-  const entityPort = useMemo(() => entityPickerPort(active.id), [active.id]);
+  const evidencePort = evidencePickerPort(active.id);
+  const entityPort = entityPickerPort(active.id);
   // The Evidence cell names each row's first link: titles of those ids on the loaded page only.
   const evidenceTitles = useRecordsByIds(
     evidencePort,
     list.rows.flatMap((row) => row.evidenceIds.slice(0, 1))
   );
-  const evidence = useMemo(
-    () => ({ port: evidencePort, titles: evidenceTitles }),
-    [evidencePort, evidenceTitles]
-  );
+  const evidence = { port: evidencePort, titles: evidenceTitles };
 
   const mutations = useIdentifiersTableMutations(active.id, list.rows);
   const composer = useIdentifiersTableComposer(active.id, queryClient);
 
-  const onOpenSubject = useCallback(
-    (row: Pick<CaseIdentifierRecord, "entitySlug">) => {
-      void navigate({
-        to: "/cases/$caseSlug/entities/$entitySlug",
-        params: { caseSlug, entitySlug: row.entitySlug },
-        search: { tab: "identifiers" },
-      });
-    },
-    [navigate, caseSlug]
-  );
-  const onCopyValue = useCallback((value: string) => {
-    void copyText(value, {
-      success: TOAST_COPIED,
-      failure: TOAST_COULDNT_COPY,
+  const onOpenSubject = (row: Pick<CaseIdentifierRecord, "entitySlug">) => {
+    void navigate({
+      to: "/cases/$caseSlug/entities/$entitySlug",
+      params: { caseSlug, entitySlug: row.entitySlug },
+      search: { tab: "identifiers" },
     });
-  }, []);
-
-  const tableActions = useMemo(
-    (): IdentifiersTableActions => ({
-      evidence,
-      updateField: mutations.updateField,
-      saveEvidence: mutations.saveEvidence,
-      saveNotes: mutations.saveNotes,
-      onOpenSubject,
-      onCopyValue,
-      onDeleteIdentifier: setDeleteTarget,
-    }),
-    [mutations, evidence, onOpenSubject, onCopyValue]
-  );
+  };
+  const tableActions: IdentifiersTableActions = {
+    evidence,
+    updateField: mutations.updateField,
+    saveEvidence: mutations.saveEvidence,
+    saveNotes: mutations.saveNotes,
+    onOpenSubject,
+    onCopyValue,
+    onDeleteIdentifier: setDeleteTarget,
+  };
 
   return {
     ...composer,

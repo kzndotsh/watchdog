@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import { FieldError } from "#ui/components/field";
 import { dossierTasksFallback } from "@/domains/tasks/components/dossier-tasks-fallback";
 import { TaskBoard } from "@/domains/tasks/components/task-board";
@@ -29,7 +27,7 @@ export function DossierTasksSection({
   caseId,
   entityId,
 }: DossierTasksSectionProps) {
-  const scope = useMemo(() => ({ caseId }), [caseId]);
+  const scope = { caseId };
   const done = useList(taskListView, {
     scope,
     fixed: { status: ["done"], entityId },

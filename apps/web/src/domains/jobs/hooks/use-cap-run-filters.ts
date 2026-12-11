@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 
 import {
   categoryFilterOptions,
@@ -30,25 +30,21 @@ export function useCapRunFilters(
   }
 ) {
   const [search, onSearchChange] = useLocalListSearch<typeof capPickList>({});
-  const query = useMemo(() => opsOf(capPickList).queryOf(search), [search]);
-  const categoryOptions = useMemo(() => categoryFilterOptions(caps), [caps]);
-  const visibleCaps = useMemo(() => {
-    const matched = matchCaps(caps, {
-      kinds: query.filters.kind,
-      categories: query.filters.category,
-      intents: query.filters.intent,
-      isKeyOnlyNeeded: query.filters.needsKey,
-      paste,
-    });
-    if (
-      prefillCapId === undefined ||
-      matched.some((cap) => cap.id === prefillCapId)
-    ) {
-      return matched;
-    }
-    const pinned = caps.find((cap) => cap.id === prefillCapId);
-    return pinned === undefined ? matched : [pinned, ...matched];
-  }, [caps, query, paste, prefillCapId]);
+  const query = opsOf(capPickList).queryOf(search);
+  const categoryOptions = categoryFilterOptions(caps);
+  const matched = matchCaps(caps, {
+    kinds: query.filters.kind,
+    categories: query.filters.category,
+    intents: query.filters.intent,
+    isKeyOnlyNeeded: query.filters.needsKey,
+    paste,
+  });
+  // The prefilled Cap stays visible, pinned first, even when the filters hide it.
+  const pinned =
+    prefillCapId === undefined || matched.some((cap) => cap.id === prefillCapId)
+      ? undefined
+      : caps.find((cap) => cap.id === prefillCapId);
+  const visibleCaps = pinned === undefined ? matched : [pinned, ...matched];
 
   const list = useBoundedList(capPickList, {
     rows: visibleCaps,
@@ -57,12 +53,9 @@ export function useCapRunFilters(
     search,
     onSearchChange,
   });
-  const sources = useMemo(
-    () => ({
-      category: { kind: "tags" as const, options: categoryOptions },
-    }),
-    [categoryOptions]
-  );
+  const sources = {
+    category: { kind: "tags" as const, options: categoryOptions },
+  };
   const filtersButtonRef = useRef<HTMLButtonElement>(null);
   return { list, sources, filtersButtonRef, visibleCaps };
 }

@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import { Field, FieldGroup, FieldLabel } from "#ui/components/field";
 import { Input } from "#ui/components/input";
 import type { ConnectionComposerValues } from "@/domains/entities/lib/connection-composer";
@@ -90,14 +88,10 @@ export function ConnectionComposerFields({
     ANY_KIND_PEERS,
     values.peerKind ?? undefined
   );
-  const peerPort = useMemo(
-    () =>
-      entityPickerPort(caseId, {
-        kinds: peerKindsForPhrase(center.kind, values.phraseValue),
-      }),
-    [caseId, center.kind, values.phraseValue]
-  );
-  const excludeIds = useMemo(() => [center.id], [center.id]);
+  const peerPort = entityPickerPort(caseId, {
+    kinds: peerKindsForPhrase(center.kind, values.phraseValue),
+  });
+  const excludeIds = [center.id];
   const isNotesNeeded =
     parseEdgePhraseValue(values.phraseValue)?.predicate === "related_to";
 

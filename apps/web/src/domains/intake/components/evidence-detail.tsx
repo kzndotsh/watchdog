@@ -1,5 +1,5 @@
 import { DownloadIcon } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Tabs, TabsContent } from "#ui/components/tabs";
 import { EvidenceDetailHeader } from "@/domains/intake/components/evidence-detail-header";
@@ -284,10 +284,7 @@ export function EvidenceDetail({
 }: EvidenceDetailProps) {
   // Callers remount this component with `key={evidence.id}` on selection
   // change, so this only needs to compute the initial tab once per evidence.
-  const collectRow = useMemo(() => {
-    if (!evidence) return null;
-    return collectRowForEvidence(evidence, jobs);
-  }, [evidence, jobs]);
+  const collectRow = evidence ? collectRowForEvidence(evidence, jobs) : null;
   const [tab, setTab] = useState<DetailTab>(() => {
     if (!evidence) return "content";
     const row = collectRowForEvidence(evidence, jobs);
@@ -308,35 +305,18 @@ export function EvidenceDetail({
   const [focusedJobId, setFocusedJobId] = useState<string | null>(focusJobId);
   const isHidden = Boolean(evidence?.deletedAt);
 
-  const processJobs = useMemo(
-    () => jobsForRole(collectRow, "process"),
-    [collectRow]
-  );
-  const enrichJobs = useMemo(
-    () => jobsForRole(collectRow, "enrich"),
-    [collectRow]
-  );
-  const enrichOutput = useMemo(
-    () => latestEnrichOutput(enrichJobs),
-    [enrichJobs]
-  );
-  const enrichRunning = useMemo(
-    () => enrichJobs.some((j) => isLiveJobStatus(j.status)),
-    [enrichJobs]
-  );
+  const processJobs = jobsForRole(collectRow, "process");
+  const enrichJobs = jobsForRole(collectRow, "enrich");
+  const enrichOutput = latestEnrichOutput(enrichJobs);
+  const enrichRunning = enrichJobs.some((j) => isLiveJobStatus(j.status));
   const canEnrich = Boolean(evidence && evidenceHasEnrichableUrl(evidence));
-  const producingCap = useMemo(
-    () => producingCapFromRow(collectRow),
-    [collectRow]
+  const producingCap = producingCapFromRow(collectRow);
+  const fromCap = producingCap === null ? [] : [producingCap];
+  const ids = new Set(fromCap.map((j) => j.id));
+  const rest = [...enrichJobs, ...processJobs].filter((j) => !ids.has(j.id));
+  const relatedJobs = [...fromCap, ...rest].sort(
+    (a, b) => Date.parse(jobActivityAt(b)) - Date.parse(jobActivityAt(a))
   );
-  const relatedJobs = useMemo(() => {
-    const fromCap = producingCap === null ? [] : [producingCap];
-    const ids = new Set(fromCap.map((j) => j.id));
-    const rest = [...enrichJobs, ...processJobs].filter((j) => !ids.has(j.id));
-    return [...fromCap, ...rest].sort(
-      (a, b) => Date.parse(jobActivityAt(b)) - Date.parse(jobActivityAt(a))
-    );
-  }, [producingCap, enrichJobs, processJobs]);
 
   useEffect(() => {
     let frame = 0;

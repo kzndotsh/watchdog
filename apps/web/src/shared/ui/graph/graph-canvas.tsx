@@ -1,11 +1,9 @@
 "use client";
 
 import {
-  useCallback,
   useEffect,
   useEffectEvent,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -208,25 +206,20 @@ export function GraphCanvas({
     transformRef.current = transform;
   }, [transform]);
 
-  const applyTransform = useCallback(
-    (next: GraphTransform | ((current: GraphTransform) => GraphTransform)) => {
-      setTransform((current) => {
-        if (typeof next === "function") {
-          return next(current);
-        }
-        return next;
-      });
-    },
-    []
-  );
+  const applyTransform = (
+    next: GraphTransform | ((current: GraphTransform) => GraphTransform)
+  ) => {
+    setTransform((current) => {
+      if (typeof next === "function") {
+        return next(current);
+      }
+      return next;
+    });
+  };
 
-  const nodeLayoutKey = useMemo(
-    () =>
-      nodes
-        .map((node) => `${node.id}:${node.position.x},${node.position.y}`)
-        .join("|"),
-    [nodes]
-  );
+  const nodeLayoutKey = nodes
+    .map((node) => `${node.id}:${node.position.x},${node.position.y}`)
+    .join("|");
 
   // A new layout drops the drag overrides in the same render, not an effect later.
   const [overridesLayoutKey, setOverridesLayoutKey] = useState(nodeLayoutKey);
@@ -235,21 +228,14 @@ export function GraphCanvas({
     setPositionOverrides({});
   }
 
-  const displayNodes = useMemo(
-    () =>
-      nodes.map((node) => ({
-        ...node,
-        position: positionOverrides[node.id] ?? node.position,
-      })),
-    [nodes, positionOverrides]
-  );
+  const displayNodes = nodes.map((node) => ({
+    ...node,
+    position: positionOverrides[node.id] ?? node.position,
+  }));
 
-  const nodeMap = useMemo(
-    () => new Map(displayNodes.map((node) => [node.id, node])),
-    [displayNodes]
-  );
+  const nodeMap = new Map(displayNodes.map((node) => [node.id, node]));
 
-  const fitToContainer = useCallback(() => {
+  const fitToContainer = () => {
     const element = containerRef.current;
     if (!element) return null;
     const { width, height } = element.getBoundingClientRect();
@@ -272,13 +258,20 @@ export function GraphCanvas({
     });
     applyTransform(next);
     return next;
-  }, [applyTransform, fitPadding, minZoom, nodes]);
+  };
 
+  const applyTransformEvent = useEffectEvent(applyTransform);
+  const fitToContainerEvent = useEffectEvent(fitToContainer);
+
+  // Refit when the layout or the fit inputs change.
   useLayoutEffect(() => {
+    // Fitting measures the container, so it runs after layout, not during render.
+    // oxlint-disable-next-line react-doctor/no-adjust-state-on-prop-change -- DOM measurement
     setIsViewReady(false);
-    fitToContainer();
+    fitToContainerEvent();
+    // oxlint-disable-next-line react-doctor/no-adjust-state-on-prop-change -- DOM measurement
     setIsViewReady(true);
-  }, [fitToContainer, edges.length, nodeLayoutKey]);
+  }, [edges.length, nodeLayoutKey, nodes, fitPadding, minZoom]);
 
   useLayoutEffect(() => {
     const element = containerRef.current;
@@ -286,16 +279,13 @@ export function GraphCanvas({
       return;
     }
     const observer = new ResizeObserver(() => {
-      fitToContainer();
+      fitToContainerEvent();
     });
     observer.observe(element);
     return () => {
       observer.disconnect();
     };
-  }, [fitToContainer]);
-
-  const applyTransformEvent = useEffectEvent(applyTransform);
-  const fitToContainerEvent = useEffectEvent(fitToContainer);
+  }, []);
 
   useEffect(() => {
     const element = containerRef.current;
@@ -360,125 +350,107 @@ export function GraphCanvas({
     };
   }, [maxZoom, minZoom]);
 
-  const handleNodePointerDown = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>, node: GraphNode) => {
-      if (!canDragNodes || event.button !== 0) return;
-      if (
-        event.target instanceof Element &&
-        event.target.closest("[data-entity-menu], button, a")
-      ) {
-        return;
-      }
-      event.stopPropagation();
-      event.currentTarget.setPointerCapture(event.pointerId);
-      nodeDragRef.current = {
-        pointerId: event.pointerId,
-        nodeId: node.id,
-        startClientX: event.clientX,
-        startClientY: event.clientY,
-        originX: node.position.x,
-        originY: node.position.y,
-        hasMoved: false,
-      };
-    },
-    [canDragNodes]
-  );
+  const handleNodePointerDown = (
+    event: ReactPointerEvent<HTMLDivElement>,
+    node: GraphNode
+  ) => {
+    if (!canDragNodes || event.button !== 0) return;
+    if (
+      event.target instanceof Element &&
+      event.target.closest("[data-entity-menu], button, a")
+    ) {
+      return;
+    }
+    event.stopPropagation();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    nodeDragRef.current = {
+      pointerId: event.pointerId,
+      nodeId: node.id,
+      startClientX: event.clientX,
+      startClientY: event.clientY,
+      originX: node.position.x,
+      originY: node.position.y,
+      hasMoved: false,
+    };
+  };
 
-  const handleNodePointerMove = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
-      const drag = nodeDragRef.current;
-      if (!drag || drag.pointerId !== event.pointerId) return;
+  const handleNodePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = nodeDragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
 
-      const screenDx = event.clientX - drag.startClientX;
-      const screenDy = event.clientY - drag.startClientY;
-      if (Math.hypot(screenDx, screenDy) > 4) {
-        drag.hasMoved = true;
-      }
+    const screenDx = event.clientX - drag.startClientX;
+    const screenDy = event.clientY - drag.startClientY;
+    if (Math.hypot(screenDx, screenDy) > 4) {
+      drag.hasMoved = true;
+    }
 
-      const k = transformRef.current.k;
-      setPositionOverrides((current) => ({
-        ...current,
-        [drag.nodeId]: {
-          x: drag.originX + screenDx / k,
-          y: drag.originY + screenDy / k,
-        },
-      }));
-    },
-    []
-  );
+    const k = transformRef.current.k;
+    setPositionOverrides((current) => ({
+      ...current,
+      [drag.nodeId]: {
+        x: drag.originX + screenDx / k,
+        y: drag.originY + screenDy / k,
+      },
+    }));
+  };
 
-  const handleNodePointerUp = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
-      const drag = nodeDragRef.current;
-      if (!drag || drag.pointerId !== event.pointerId) return;
-      if (drag.hasMoved) {
-        suppressNodeClickRef.current = drag.nodeId;
-      }
-      nodeDragRef.current = null;
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    },
-    []
-  );
+  const handleNodePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = nodeDragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (drag.hasMoved) {
+      suppressNodeClickRef.current = drag.nodeId;
+    }
+    nodeDragRef.current = null;
+    event.currentTarget.releasePointerCapture(event.pointerId);
+  };
 
-  const handlePointerDown = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (event.button !== 0) return;
-      if (
-        event.target instanceof Element &&
-        event.target.closest("[data-graph-node]")
-      ) {
-        return;
-      }
-      event.currentTarget.setPointerCapture(event.pointerId);
-      panRef.current = {
-        pointerId: event.pointerId,
-        startX: event.clientX,
-        startY: event.clientY,
-        originX: transformRef.current.x,
-        originY: transformRef.current.y,
-      };
-    },
-    []
-  );
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
+    if (
+      event.target instanceof Element &&
+      event.target.closest("[data-graph-node]")
+    ) {
+      return;
+    }
+    event.currentTarget.setPointerCapture(event.pointerId);
+    panRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      originX: transformRef.current.x,
+      originY: transformRef.current.y,
+    };
+  };
 
-  const handlePointerMove = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (nodeDragRef.current) return;
-      const pan = panRef.current;
-      if (!pan || pan.pointerId !== event.pointerId) return;
-      applyTransform((current) => ({
-        ...current,
-        x: pan.originX + (event.clientX - pan.startX),
-        y: pan.originY + (event.clientY - pan.startY),
-      }));
-    },
-    [applyTransform]
-  );
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (nodeDragRef.current) return;
+    const pan = panRef.current;
+    if (!pan || pan.pointerId !== event.pointerId) return;
+    applyTransform((current) => ({
+      ...current,
+      x: pan.originX + (event.clientX - pan.startX),
+      y: pan.originY + (event.clientY - pan.startY),
+    }));
+  };
 
-  const handlePointerUp = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (nodeDragRef.current) return;
-      const pan = panRef.current;
-      if (!pan || pan.pointerId !== event.pointerId) return;
-      panRef.current = null;
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    },
-    []
-  );
+  const handlePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (nodeDragRef.current) return;
+    const pan = panRef.current;
+    if (!pan || pan.pointerId !== event.pointerId) return;
+    panRef.current = null;
+    event.currentTarget.releasePointerCapture(event.pointerId);
+  };
 
-  const handlePaneClick = useCallback(
-    (event: ReactMouseEvent<HTMLDivElement>) => {
-      if (
-        event.target instanceof Element &&
-        event.target.closest("[data-graph-node], path")
-      ) {
-        return;
-      }
-      setSelectedEdgeId(null);
-      onPaneClick?.();
-    },
-    [onPaneClick]
-  );
+  const handlePaneClick = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if (
+      event.target instanceof Element &&
+      event.target.closest("[data-graph-node], path")
+    ) {
+      return;
+    }
+    setSelectedEdgeId(null);
+    onPaneClick?.();
+  };
 
   const surfaceStyle = graphCanvasDotStyle(transform);
 

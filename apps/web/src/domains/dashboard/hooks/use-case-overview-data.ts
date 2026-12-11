@@ -1,5 +1,4 @@
 import { useQueries } from "@tanstack/react-query";
-import { useMemo } from "react";
 
 import { caseCountsQuery } from "@/domains/cases/queries";
 import {
@@ -48,25 +47,23 @@ export function useCaseOverviewData(caseId: string) {
   const evidence = evidenceQuery.data;
   const pendingProposals = pendingQuery.data?.items ?? NO_PROPOSALS;
 
-  const inputs = useMemo(() => jobs.map((job) => job.input), [jobs]);
-  const entityIds = useMemo(() => entityIdsFromJobInputs(inputs), [inputs]);
-  const evidenceIds = useMemo(() => evidenceIdsFromJobInputs(inputs), [inputs]);
+  const inputs = jobs.map((job) => job.input);
+  const entityIds = entityIdsFromJobInputs(inputs);
+  const evidenceIds = evidenceIdsFromJobInputs(inputs);
   const entitiesById = useRecordsByIds(entityPickerPort(caseId), entityIds);
   const evidenceById = useRecordsByIds(evidencePickerPort(caseId), evidenceIds);
 
-  const activity: ActivityItem[] = useMemo(() => {
-    const entityLabels = Object.fromEntries(
-      entityTitleMapForJobInputs([...entitiesById.values()], inputs)
-    );
-    return buildCaseOverviewActivity(
-      evidence ?? [],
-      jobs,
-      pendingProposals,
-      CASE_OVERVIEW_ACTIVITY_LIMIT,
-      [...evidenceById.values()],
-      entityLabels
-    );
-  }, [evidence, jobs, pendingProposals, inputs, entitiesById, evidenceById]);
+  const entityLabels = Object.fromEntries(
+    entityTitleMapForJobInputs([...entitiesById.values()], inputs)
+  );
+  const activity: ActivityItem[] = buildCaseOverviewActivity(
+    evidence ?? [],
+    jobs,
+    pendingProposals,
+    CASE_OVERVIEW_ACTIVITY_LIMIT,
+    [...evidenceById.values()],
+    entityLabels
+  );
 
   const isPending = results.some((query) => listPending(query));
   return {

@@ -1,5 +1,4 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useCallback } from "react";
 
 import { invalidateAfterEntityChanged } from "@/app/lib/query-invalidation";
 import {
@@ -29,24 +28,21 @@ export function useStaleVersionToast(): (
   target: StaleVersionTarget
 ) => boolean {
   const queryClient = useQueryClient();
-  return useCallback(
-    (error, { noun, caseId, entityId, onReload }) => {
-      if (!isStaleVersionError(error)) return false;
-      toast.add({
-        title: staleVersionMessage(noun),
-        type: "error",
-        actionProps: {
-          children: "Reload",
-          onClick: () => {
-            onReload?.();
-            void invalidateAfterEntityChanged(queryClient, caseId, {
-              entityId,
-            });
-          },
+  return (error, { noun, caseId, entityId, onReload }) => {
+    if (!isStaleVersionError(error)) return false;
+    toast.add({
+      title: staleVersionMessage(noun),
+      type: "error",
+      actionProps: {
+        children: "Reload",
+        onClick: () => {
+          onReload?.();
+          void invalidateAfterEntityChanged(queryClient, caseId, {
+            entityId,
+          });
         },
-      });
-      return true;
-    },
-    [queryClient]
-  );
+      },
+    });
+    return true;
+  };
 }

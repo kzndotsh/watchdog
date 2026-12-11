@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 
 import { claimListView } from "@/domains/entities/claims/queries";
 import { edgeListView } from "@/domains/entities/edges/queries";
@@ -79,9 +79,9 @@ export function useDossierShellQueries(caseId: string, entity: EntityRecord) {
   const [editError, setEditError] = useState<string | null>(null);
   const [renameError, setRenameError] = useState<string | null>(null);
 
-  const closeEvidencePreview = useCallback(() => {
+  const closeEvidencePreview = () => {
     setPreviewEvidenceId(null);
-  }, []);
+  };
 
   return {
     queryClient,

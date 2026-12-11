@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import { identifierListView } from "@/domains/entities/identifiers/queries";
 import type { IdentifierRecord } from "@/domains/entities/identifiers/types";
 import { useList } from "@/shared/hooks/list/use-list";
@@ -61,10 +59,7 @@ export function IdentifierTypeGroupTable({
     port,
     list.rows.flatMap((row) => row.evidenceIds.slice(0, 1))
   );
-  const actions = useMemo(
-    () => ({ ...sectionActions, evidence: { port, titles } }),
-    [sectionActions, port, titles]
-  );
+  const actions = { ...sectionActions, evidence: { port, titles } };
   const { table } = useListTable(list, {
     columns: dossierIdentifierColumns,
     sortColumns: {

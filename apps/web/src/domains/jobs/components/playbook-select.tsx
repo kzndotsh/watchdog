@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import { BreachDisabledNote } from "@/domains/jobs/components/breach-disabled-note";
 import {
@@ -113,13 +113,11 @@ export function PlaybookSelect({
   const [isOpen, setIsOpen] = useState(false);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
 
-  const groups: PlaybookGroup[] = useMemo(
-    () =>
-      groupPlaybooksBySeed(playbooks).map((group) => ({
-        value: group.label,
-        items: group.playbooks,
-      })),
-    [playbooks]
+  const groups: PlaybookGroup[] = groupPlaybooksBySeed(playbooks).map(
+    (group) => ({
+      value: group.label,
+      items: group.playbooks,
+    })
   );
 
   const scopedValue = trimmedOrUndefined(value) ?? "";

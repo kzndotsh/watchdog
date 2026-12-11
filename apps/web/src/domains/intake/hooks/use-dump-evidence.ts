@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 
 import { invalidateAfterEvidenceMutation } from "@/app/lib/query-invalidation";
 import { uploadFileEvidence } from "@/domains/intake/lib/upload-file";
@@ -33,9 +33,9 @@ export function useDumpEvidence({
   const [dumpError, setDumpError] = useState<string | null>(null);
   const [uploadStatus, setUploadStatus] = useState<string | null>(null);
 
-  const clearDumpError = useCallback(() => {
+  const clearDumpError = () => {
     setDumpError(null);
-  }, []);
+  };
 
   const targetEntityId =
     entityId === "" ? undefined : parseOptionalTrimmedUuid(entityId);

@@ -7,7 +7,6 @@ import {
   type RowSelectionState,
   type SortingState,
 } from "@tanstack/react-table";
-import { useMemo } from "react";
 
 import type { ListDisplay } from "@/shared/hooks/list/use-list-display";
 import { isSortValue } from "@/shared/lib/list/list-guards";
@@ -100,10 +99,7 @@ export function useListTable<
   // Stable across renders (a new array would rebuild every column): it changes only with the
   // screen's column definitions or its sortable column ids.
   const sortableIds = [...keyByColumn.keys()].sort().join("\n");
-  const columns = useMemo(
-    () => serverColumns(opts.columns, new Set(sortableIds.split("\n"))),
-    [opts.columns, sortableIds]
-  );
+  const columns = serverColumns(opts.columns, new Set(sortableIds.split("\n")));
 
   const current = ops.sortParts(list.query.sort);
   const currentColumn = sortColumns[current.key];

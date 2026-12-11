@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { CircleAlertIcon } from "lucide-react";
-import { useMemo } from "react";
 
 import { ScrollArea } from "#ui/components/scroll-area";
 import { useLiveWorkCase } from "@/domains/cases/hooks/use-live-work-case";
@@ -205,7 +204,7 @@ function ClaimsActive({ active, search, onSearchChange }: ClaimsActiveProps) {
     active.id,
     list.query.filters.entityId
   );
-  const entityPort = useMemo(() => entityPickerPort(active.id), [active.id]);
+  const entityPort = entityPickerPort(active.id);
   // Names of the Entities the loaded Claims are about: a by-ids read of exactly those ids.
   const entities = useRecordsByIds(
     entityPort,

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import { ScrollArea } from "#ui/components/scroll-area";
 import {
@@ -313,10 +313,7 @@ export function RecentActivity({
       ? selectedCaseId
       : null;
   const setCaseId = isControlled ? onActivityCaseChange : setInternalCaseId;
-  const caseSlugById = useMemo(
-    () => new Map(cases.map((c) => [c.id, c.slug] as const)),
-    [cases]
-  );
+  const caseSlugById = new Map(cases.map((c) => [c.id, c.slug] as const));
 
   return (
     <section

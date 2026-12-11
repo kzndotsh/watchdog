@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { useMemo } from "react";
 
 import {
   capabilitiesListQuery,
@@ -26,17 +25,15 @@ export function usePlaybookFlow(
 ): PlaybookFlow {
   const caps = useQuery(capabilitiesListQuery()).data;
   const playbooks = useQuery(playbooksListQuery()).data;
-  return useMemo(() => {
-    const takenKinds = catalogTakenKinds(caps ?? [], playbooks ?? []);
-    return {
-      gives: kindChipsFor(entry.inputKinds, takenKinds),
-      gets: kindChipsFor(
-        playbookOutputKinds(
-          entry.steps.map((step) => step.capId),
-          caps ?? []
-        ),
-        takenKinds
+  const takenKinds = catalogTakenKinds(caps ?? [], playbooks ?? []);
+  return {
+    gives: kindChipsFor(entry.inputKinds, takenKinds),
+    gets: kindChipsFor(
+      playbookOutputKinds(
+        entry.steps.map((step) => step.capId),
+        caps ?? []
       ),
-    };
-  }, [caps, playbooks, entry.inputKinds, entry.steps]);
+      takenKinds
+    ),
+  };
 }

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import { FieldError } from "#ui/components/field";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "#ui/components/tabs";
@@ -338,25 +338,22 @@ function JobDetailLoaded({
   const [tab, setTab] = useState<JobDetailTab>("log");
   const [isLogPinned, setIsLogPinned] = useState(false);
 
-  const playbookSteps = useMemo(() => {
-    if (job.playbookId === null || job.playbookId === "") {
-      return null;
-    }
-    const steps = [...runSiblings].sort(
-      (a, b) => (a.playbookStep ?? 0) - (b.playbookStep ?? 0)
-    );
-    if (steps.length === 0) return null;
-    return steps;
-  }, [job, runSiblings]);
+  const sortedSteps = [...runSiblings].sort(
+    (a, b) => (a.playbookStep ?? 0) - (b.playbookStep ?? 0)
+  );
+  const playbookSteps =
+    job.playbookId === null || job.playbookId === "" || sortedSteps.length === 0
+      ? null
+      : sortedSteps;
 
-  const waitingNote = useMemo(() => {
-    if (playbookSteps === null) return null;
-    return playbookWaitingMessage({
-      playbookSteps,
-      recipeTotal,
-      playbookRunStatus: job.playbookRunStatus,
-    });
-  }, [job.playbookRunStatus, playbookSteps, recipeTotal]);
+  const waitingNote =
+    playbookSteps === null
+      ? null
+      : playbookWaitingMessage({
+          playbookSteps,
+          recipeTotal,
+          playbookRunStatus: job.playbookRunStatus,
+        });
 
   const hasSpine = playbookSteps !== null || playbookRun !== null;
 
@@ -367,16 +364,10 @@ function JobDetailLoaded({
       ? "output"
       : tab;
 
-  const orderedOutput = useMemo(() => {
-    if (
-      job.output === null ||
-      job.output === undefined ||
-      job.output.length === 0
-    ) {
-      return [];
-    }
-    return orderJobArtifacts(job.output);
-  }, [job.output]);
+  const orderedOutput =
+    job.output === null || job.output === undefined || job.output.length === 0
+      ? []
+      : orderJobArtifacts(job.output);
 
   const view = buildJobDetailView({
     job,
