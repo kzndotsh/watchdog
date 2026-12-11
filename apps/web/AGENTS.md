@@ -9,7 +9,7 @@
 - The Query cache is the source of truth: a server read is a `useQuery` keyed by all its inputs; never copy loader or query data into state, never fetch in an effect. Loaders await identity only and warm lists with `void prefetchQuery`.
 - Lists read a page at a time through `listView` + `useList` (or `useListFeed` / `useListFirstPage`): no hand-built infinite query, no whole-list read, no tile count from `array.length` ([`lists.md`](../../docs/reference/web/lists.md)). A picker searches on the server through a `PickerPort`.
 - Invalidate through the named contracts in `app/lib/query-invalidation.ts`, never an ad-hoc `invalidateQueries` list.
-- Keep server code off the client graph. Browser code imports `@watchdog/domain/policy/patch-needs-confidence`, `@watchdog/domain/policy/confirmed-evidence` and `@watchdog/server/core/job-display`, never those package roots (no lint covers it).
+- Keep server code off the client graph. Browser code imports the narrow subpaths (`@watchdog/domain/policy/confirmed-evidence`, `@watchdog/domain/policy/patch-needs-confidence`), never a server or policy package root; server code belongs in `*.server.ts` files and `routes/api`. A server import in browser code still builds, with Vite's "externalized for browser compatibility" warnings, and `check:bundle` fails it on size ([`ci-gates`](../../docs/contributing/ci-gates.md#bundle-budget)).
 - Parse route, search, stored and SSE ids at the edge with `parseTrimmedCaseId` / `parseTrimmedUuid` and the Case id schemas; never cast a brand.
 
 ## Components and effects
