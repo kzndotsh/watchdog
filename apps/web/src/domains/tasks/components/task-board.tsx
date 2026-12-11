@@ -15,6 +15,7 @@ import {
   type DragStartEvent,
 } from "@dnd-kit/core";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
+// oxlint-disable-next-line eslint/no-restricted-imports -- TaskBoard is not compiled (try/catch value block); see byColumn
 import { useMemo, useRef, useState } from "react";
 
 import {
@@ -106,6 +107,8 @@ export function TaskBoard({
     pendingStatus
   );
   const displayItems = activeItem ? localItems : idleItems;
+  // The compiler skips TaskBoard (a value block inside try/catch in its drop handler), so this
+  // memo still saves a regroup per drag frame.
   const byColumn = useMemo(() => groupByStatus(displayItems), [displayItems]);
 
   const sensors = useSensors(
