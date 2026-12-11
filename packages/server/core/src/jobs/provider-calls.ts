@@ -54,7 +54,7 @@ const BODY_OBJECT_NAME = "provider-response";
  */
 const BODY_MIME = "application/octet-stream";
 
-function requestRow(
+export function providerCallRequestRow(
   scope: ProviderCallScope,
   call: ProviderCall
 ): NewProviderCall {
@@ -88,7 +88,8 @@ export function providerCallWriter(
   scope: ProviderCallScope
 ): (call: ProviderCall) => Promise<unknown> {
   // The ledger's hook is promise-typed (tools runs it inside its fetch door); the row is the point.
-  return (call) => providerCallsRepo.insertRequest(db, requestRow(scope, call));
+  return (call) =>
+    providerCallsRepo.insertRequest(db, providerCallRequestRow(scope, call));
 }
 
 const OUTCOMES: Record<ProviderCall["outcome"], ProviderCallOutcome> = {
@@ -152,7 +153,7 @@ function keptBytes(body: BodyRecord): Uint8Array | null {
   return null;
 }
 
-function outcomeRow(
+export function providerCallOutcomeRow(
   scope: ProviderCallScope,
   call: ProviderCall,
   blobKey: string | null,
@@ -189,7 +190,7 @@ function outcomeRow(
 }
 
 /** Stores the body, content-addressed under the Case's blob prefix; the key, or null for no body. */
-function storeBody(
+export function storeProviderCallBody(
   scope: ProviderCallScope,
   body: BodyRecord
 ): Effect.Effect<string | null, DomainTag, BlobStore> {
@@ -219,12 +220,14 @@ function persistCall(
   call: ProviderCall
 ): Effect.Effect<void, DomainTag, Db | BlobStore> {
   return Effect.gen(function* persistCallGen() {
-    const blobKey = yield* storeBody(scope, call.body);
+    const blobKey = yield* storeProviderCallBody(scope, call.body);
     const now = yield* nowDateEffect;
     // The write-ahead insert normally ran already; this one covers a call whose hook did not.
-    yield* providerCallsRepoFxDb.insertRequest(requestRow(scope, call));
+    yield* providerCallsRepoFxDb.insertRequest(
+      providerCallRequestRow(scope, call)
+    );
     yield* providerCallsRepoFxDb.insertOutcome(
-      outcomeRow(scope, call, blobKey, now)
+      providerCallOutcomeRow(scope, call, blobKey, now)
     );
   });
 }

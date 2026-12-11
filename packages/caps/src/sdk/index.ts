@@ -25,7 +25,7 @@ export {
 } from "./define";
 export { contact } from "./contacts";
 export { watchdogUserAgent } from "./user-agent";
-export { runCap } from "./run";
+export { runCap, runCapProvided } from "./run";
 export { optionalCapCredential } from "./optional-credential";
 export {
   BREACH_CAP_CATEGORY,

@@ -272,9 +272,9 @@ const DENY_LIST = [
     why: "auth sits below core: it takes its database handle as a parameter",
   },
   {
-    from: "packages/server/db/",
+    from: "packages/server/db/src/",
     deny: ["#core", "#api", "#auth", "#worker"],
-    why: "db holds the schema and the repos, below every service",
+    why: "db holds the schema and the repos, below every service; its scripts (the demo seed) run the services",
   },
   {
     from: "packages/server/env/",
