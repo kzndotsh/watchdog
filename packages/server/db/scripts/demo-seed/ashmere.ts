@@ -140,28 +140,97 @@ export async function seedAshmere(
     at: hoursAgo(24 * 13),
   });
 
-  const whois = await kit.evidence({
+  const footprint = await kit.playbook({
     caseId,
-    entityId: apexDomain,
-    label: "WHOIS ashmerefulfillment.example",
-    sourceUrl: "https://ashmerefulfillment.example/",
-    text: "Registrar: Example Registrar, Inc.\nCreated: 2026-03-02\nRegistrant name: Lena Voss\nRegistrant organization: Ashmere Fulfillment LLC\nRegistrant street: Northwharf Storage, Box 14\nName server: ns1.northwharf-storage.example",
-    at: hoursAgo(24 * 17),
+    playbookId: "host-footprint",
+    seed: { host: "ashmerefulfillment.example" },
+    status: "finished",
+    at: hoursAgo(24 * 15 + 4),
+    finishedAt: hoursAgo(24 * 15),
   });
-  const dns = await kit.evidence({
+  // Run by hand a few minutes before the playbook reached the same Cap: the playbook's step is
+  // then a cache hit on this run.
+  await kit.job({
     caseId,
+    capabilityId: "network.domain.mail_config",
+    input: { host: "ashmerefulfillment.example" },
     entityId: apexDomain,
-    label: "DNS ashmerefulfillment.example",
-    text: "A 203.0.113.44\nMX 10 desk.ashmerefulfillment.example\nTXT v=spf1 mx -all",
+    status: "succeeded",
+    at: hoursAgo(24 * 15 + 2.3),
+  });
+  await kit.job({
+    caseId,
+    capabilityId: "network.certspotter.lookup",
+    input: { host: "ashmerefulfillment.example" },
+    entityId: apexDomain,
+    status: "succeeded",
+    at: hoursAgo(24 * 15 + 0.3),
+  });
+  const dnsJob = await kit.job({
+    caseId,
+    capabilityId: "network.dns.lookup",
+    input: { host: "ashmerefulfillment.example" },
+    entityId: apexDomain,
+    status: "succeeded",
+    at: hoursAgo(24 * 15 + 4),
+    playbookRunId: footprint,
+    playbookStep: 0,
+  });
+  const whoisJob = await kit.job({
+    caseId,
+    capabilityId: "network.whois.lookup",
+    input: { host: "ashmerefulfillment.example" },
+    entityId: apexDomain,
+    status: "succeeded",
+    at: hoursAgo(24 * 15 + 3),
+    playbookRunId: footprint,
+    playbookStep: 1,
+  });
+  await kit.job({
+    caseId,
+    capabilityId: "network.domain.mail_config",
+    input: { host: "ashmerefulfillment.example" },
+    entityId: apexDomain,
+    status: "succeeded",
     at: hoursAgo(24 * 15 + 2),
+    playbookRunId: footprint,
+    playbookStep: 2,
+    fromCache: true,
   });
-  const shipDns = await kit.evidence({
+  await kit.job({
     caseId,
-    entityId: ship,
-    label: "DNS ship-ashmere.example",
-    text: "A 203.0.113.44\nCNAME none",
+    capabilityId: "network.ct.lookup",
+    input: { host: "ashmerefulfillment.example" },
+    entityId: apexDomain,
+    status: "succeeded",
     at: hoursAgo(24 * 15 + 1),
+    playbookRunId: footprint,
+    playbookStep: 3,
   });
+  await kit.job({
+    caseId,
+    capabilityId: "network.certspotter.lookup",
+    input: { host: "ashmerefulfillment.example" },
+    entityId: apexDomain,
+    status: "succeeded",
+    at: hoursAgo(24 * 15),
+    playbookRunId: footprint,
+    playbookStep: 4,
+    fromCache: true,
+  });
+
+  const shipDnsJob = await kit.job({
+    caseId,
+    capabilityId: "network.dns.lookup",
+    input: { host: "ship-ashmere.example" },
+    entityId: ship,
+    status: "succeeded",
+    at: hoursAgo(24 * 15 - 1),
+  });
+  const dns = kit.landedOne(dnsJob);
+  const whois = kit.landedOne(whoisJob);
+  const shipDns = kit.landedOne(shipDnsJob);
+
   const receipt = await kit.evidence({
     caseId,
     entityId: lena,
@@ -739,88 +808,6 @@ export async function seedAshmere(
     at: hoursAgo(20),
   });
 
-  const footprint = await kit.playbook({
-    caseId,
-    playbookId: "host-footprint",
-    seed: { host: "ashmerefulfillment.example" },
-    status: "finished",
-    at: hoursAgo(24 * 15 + 4),
-    finishedAt: hoursAgo(24 * 15),
-  });
-  // Run by hand a few minutes before the playbook reached the same Cap: the playbook's step is
-  // then a cache hit on this run.
-  await kit.job({
-    caseId,
-    capabilityId: "network.domain.mail_config",
-    input: { host: "ashmerefulfillment.example" },
-    entityId: apexDomain,
-    status: "succeeded",
-    at: hoursAgo(24 * 15 + 2.3),
-  });
-  await kit.job({
-    caseId,
-    capabilityId: "network.certspotter.lookup",
-    input: { host: "ashmerefulfillment.example" },
-    entityId: apexDomain,
-    status: "succeeded",
-    at: hoursAgo(24 * 15 + 0.3),
-  });
-  const dnsJob = await kit.job({
-    caseId,
-    capabilityId: "network.dns.lookup",
-    input: { host: "ashmerefulfillment.example" },
-    entityId: apexDomain,
-    status: "succeeded",
-    at: hoursAgo(24 * 15 + 4),
-    playbookRunId: footprint,
-    playbookStep: 0,
-    evidenceIds: [dns],
-  });
-  const whoisJob = await kit.job({
-    caseId,
-    capabilityId: "network.whois.lookup",
-    input: { host: "ashmerefulfillment.example" },
-    entityId: apexDomain,
-    status: "succeeded",
-    at: hoursAgo(24 * 15 + 3),
-    playbookRunId: footprint,
-    playbookStep: 1,
-    evidenceIds: [whois],
-  });
-  await kit.job({
-    caseId,
-    capabilityId: "network.domain.mail_config",
-    input: { host: "ashmerefulfillment.example" },
-    entityId: apexDomain,
-    status: "succeeded",
-    at: hoursAgo(24 * 15 + 2),
-    playbookRunId: footprint,
-    playbookStep: 2,
-    evidenceIds: [dns],
-    fromCache: true,
-  });
-  await kit.job({
-    caseId,
-    capabilityId: "network.ct.lookup",
-    input: { host: "ashmerefulfillment.example" },
-    entityId: apexDomain,
-    status: "succeeded",
-    at: hoursAgo(24 * 15 + 1),
-    playbookRunId: footprint,
-    playbookStep: 3,
-  });
-  await kit.job({
-    caseId,
-    capabilityId: "network.certspotter.lookup",
-    input: { host: "ashmerefulfillment.example" },
-    entityId: apexDomain,
-    status: "succeeded",
-    at: hoursAgo(24 * 15),
-    playbookRunId: footprint,
-    playbookStep: 4,
-    fromCache: true,
-  });
-
   const harvest = await kit.job({
     caseId,
     capabilityId: "evidence.harvest",
@@ -845,8 +832,8 @@ export async function seedAshmere(
     entityId: ship,
     status: "succeeded",
     at: hoursAgo(18),
-    evidenceIds: [shipDns],
   });
+  const scan = kit.landedOne(urlscan);
 
   await kit.proposal({
     caseId,
@@ -908,10 +895,10 @@ export async function seedAshmere(
       claimOp({
         entityId: ship,
         text: "A public urlscan result shows ship-ashmere.example on 203.0.113.44.",
-        evidenceIds: [shipDns],
+        evidenceIds: [scan],
       }),
     ],
-    evidenceIds: [shipDns],
+    evidenceIds: [scan],
     at: hoursAgo(17),
   });
   await kit.proposal({
